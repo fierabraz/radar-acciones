@@ -26,29 +26,56 @@
   };
   let lastBuy = null;
   const calcBuy = () => {
-    const cap = num('c-cap'), r = num('c-riesgo') / 100, p = num('c-precio'), s = num('c-stop') / 100, obj = num('c-obj'), tope = num('c-tope') / 100, com = num('c-com');
-    const out = $('c-res'); out.replaceChildren(); $('c-tramos').replaceChildren();
+    const clp = $('c-mon').value === 'CLP';
+    document.querySelectorAll('#herramientas .clp').forEach((l) => { l.style.display = clp ? '' : 'none'; });
+    const tcEf = num('c-tc') + num('c-spread');
+    const capIn = num('c-cap'), cap = clp ? (tcEf > 0 ? capIn / tcEf : 0) : capIn;
+    const r = num('c-riesgo') / 100, p = num('c-precio'), s = num('c-stop') / 100, obj = num('c-obj'), tope = num('c-tope') / 100;
+    const com = num('c-com'), cp = num('c-compct') / 100, frac = $('c-frac').checked;
+    const out = $('c-res'); out.replaceChildren(); $('c-tramos').replaceChildren(); $('c-plan').replaceChildren();
     if (!(cap > 0 && p > 0 && s > 0)) { out.append(el('p', 'warn', 'Completa capital, precio y stop-loss.')); return; }
-    const stopP = p * (1 - s), riesgoUsd = cap * r, porAccion = p - stopP;
-    const nRiesgo = Math.floor(Math.max(riesgoUsd - 2 * com, 0) / porAccion);
-    const nTope = Math.floor(cap * tope / p);
+    const stopP = p * (1 - s), riesgoUsd = cap * r;
+    const perdidaPorAccion = (p - stopP) + p * cp + stopP * cp;   // caída + comisión de compra y de venta
+    const redondear = (v) => frac ? Math.floor(v * 10000) / 10000 : Math.floor(v);
+    const nRiesgo = redondear(Math.max(riesgoUsd - 2 * com, 0) / perdidaPorAccion);
+    const nTope = redondear(cap * tope / (p * (1 + cp)));
     const n = Math.max(Math.min(nRiesgo, nTope), 0);
     const limit = nTope < nRiesgo ? 'el tope por posición' : 'tu riesgo máximo';
-    const monto = n * p, perdida = n * porAccion + 2 * com, gan = n * (obj - p) - 2 * com;
-    const rr = porAccion > 0 ? (obj - p) / porAccion : 0;
+    const monto = n * p, comCompra = monto * cp + com;
+    const perdida = n * perdidaPorAccion + 2 * com;
+    const gan = n * (obj - p) - monto * cp - n * obj * cp - 2 * com;
+    const rr = perdida > 0 ? gan / perdida : 0;
+    const nTxt = frac ? n.toLocaleString('es-CL', {maximumFractionDigits: 4}) : String(n);
+    const clpTxt = (usdv) => clp ? ` (≈ $${Math.round(usdv * tcEf).toLocaleString('es-CL')} CLP)` : '';
     out.append(
-      item('Acciones a comprar', String(n), 'big'),
-      item('Inversión', usd(monto) + ` (${(monto / cap * 100).toLocaleString('es-CL', {maximumFractionDigits: 1})}% del capital)`),
+      item('Acciones a comprar', nTxt, 'big'),
+      item('Inversión', usd(monto) + clpTxt(monto)),
+      item('% del capital', (monto / cap * 100).toLocaleString('es-CL', {maximumFractionDigits: 1}) + '%'),
+      item('Comisión de compra', usd(comCompra)),
       item('Precio stop-loss', usd(stopP)),
-      item('Pérdida si toca el stop', usd(perdida), 'bad'),
-      item('Ganancia si llega al objetivo', usd(gan), gan >= 0 ? 'ok' : 'bad'),
+      item('Pérdida si toca el stop', usd(perdida) + clpTxt(perdida), 'bad'),
+      item('Ganancia neta si llega al objetivo', usd(gan) + clpTxt(gan), gan >= 0 ? 'ok' : 'bad'),
       item('Relación ganancia / riesgo', rr.toLocaleString('es-CL', {maximumFractionDigits: 1}) + ' a 1', rr >= 2 ? 'ok' : rr >= 1 ? 'mid' : 'bad')
     );
     const notes = [`La cantidad la limita ${limit}.`];
+    if (clp) notes.push(`Tu capital equivale a ${usd(cap)} con un dólar efectivo de $${tcEf.toLocaleString('es-CL')} CLP (tipo de cambio + spread); el spread te cuesta ≈ $${Math.round(monto * num('c-spread')).toLocaleString('es-CL')} CLP en esta compra.`);
     if (rr < 2) notes.push('Ganas menos de 2 veces lo que arriesgas: muchos inversionistas esperan un mejor precio de entrada antes de comprar.');
-    if (n === 0) notes.push('Con estos valores no alcanza para una acción: sube el capital o el riesgo, o elige una acción más barata.');
+    if (n === 0) notes.push(frac ? 'Con estos valores no alcanza para comprar: sube el capital o el riesgo.' : 'No alcanza para una acción entera: activa "Permitir fracciones" o sube el capital o el riesgo.');
     out.append(el('p', 'warn', notes.join(' ')));
-    if (n >= 3) {
+    if (n > 0) {
+      const tk = $('c-tk').value, mitad = frac ? Math.floor(n / 2 * 10000) / 10000 : Math.ceil(n / 2), resto = Math.round((n - mitad) * 10000) / 10000;
+      const f = (v) => frac ? v.toLocaleString('es-CL', {maximumFractionDigits: 4}) : String(v);
+      const plan = $('c-plan'); plan.append(el('h3', null, `Plan de órdenes sugerido para ${tk}`));
+      const ol = el('ol');
+      ol.append(
+        el('li', null, `Orden límite de compra: ${f(n)} acciones a ${usd(p)} o menos.`),
+        el('li', null, `Stop-loss (orden stop): vender ${f(n)} acciones si el precio baja a ${usd(stopP)}.`),
+        el('li', null, `Toma de ganancia (orden límite de venta): vender ${f(mitad)} acciones a ${usd(obj)}.`),
+        el('li', null, `Trailing stop para el resto (${f(resto)} acciones): ${num('c-stop').toLocaleString('es-CL')}% bajo el precio más alto, una vez que se ejecute la toma de ganancia.`)
+      );
+      plan.append(ol, el('p', 'warn', 'Si tu app tiene órdenes bracket (OTO u OTOCO), puedes dejar la compra, el stop-loss y la toma de ganancia en una sola orden: al ejecutarse una salida, la otra se cancela.'));
+    }
+    if (!frac && n >= 3) {
       const t1 = Math.ceil(n / 3), t2 = Math.ceil((n - t1) / 2), t3 = n - t1 - t2;
       const tr = $('c-tramos'); tr.append(el('h3', null, 'Compra escalonada (opcional)'));
       const ul = el('ul');
@@ -60,7 +87,7 @@
     lastBuy = {ticker: $('c-tk').value, n, costo: p};
   };
   $('c-tk').addEventListener('change', () => { fillBuy(); calcBuy(); });
-  document.querySelectorAll('#herramientas .grid input').forEach((i) => i.addEventListener('input', () => { calcBuy(); calcSell(); }));
+  document.querySelectorAll('#herramientas .grid input, #herramientas .grid select').forEach((i) => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => { calcBuy(); calcSell(); }));
 
   // ---------- Venta ----------
   const sellAdvice = (n, costo, p, s, obj, cap, tope) => {
@@ -103,7 +130,8 @@
   const drawPort = () => {
     const l = load(), tb = document.querySelector('#p-tabla tbody'); tb.replaceChildren();
     const total = l.reduce((s, x) => s + x.n * (x.actual || by[x.ticker].precio), 0);
-    const cap = Math.max(total, num('c-cap'));
+    const capUsd = $('c-mon').value === 'CLP' ? num('c-cap') / Math.max(num('c-tc') + num('c-spread'), 1) : num('c-cap');
+    const cap = Math.max(total, capUsd);
     l.forEach((x, i) => {
       const a = by[x.ticker], p = x.actual || a.precio, v = x.n * p, g = p / x.costo - 1;
       const r = sellAdvice(x.n, x.costo, p, a.stopSug / 100, a.objetivo_mediano, cap, a.topeSug / 100);
@@ -126,6 +154,16 @@
   $('p-tk').addEventListener('change', () => { $('p-costo').value = by[$('p-tk').value].precio; });
   $('c-add').addEventListener('click', () => { if (lastBuy && lastBuy.n > 0) { const l = load(); l.push(lastBuy); save(l); drawPort(); document.getElementById('p-tabla').scrollIntoView({behavior: 'smooth'}); } });
   $('c-cap').addEventListener('input', drawPort);
+
+  // ---------- Favoritas ----------
+  const FK = 'radar-favoritas';
+  const favs = () => window.rxFav ? window.rxFav() : [];
+  document.querySelectorAll('.card[data-t] h3').forEach((h) => {
+    const t = h.parentElement.dataset.t, b = el('button', 'star', '★'); b.type = 'button';
+    const paint = () => { const on = favs().includes(t); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Quitar ' : 'Marcar ') + t + ' como favorita'); };
+    b.addEventListener('click', () => { const l = favs(); const i = l.indexOf(t); if (i >= 0) l.splice(i, 1); else l.push(t); localStorage.setItem(FK, JSON.stringify(l)); paint(); if (window.rxFiltrar) window.rxFiltrar(); });
+    paint(); h.prepend(b);
+  });
 
   fillBuy(); calcBuy(); fillSell(); calcSell(); $('p-costo').value = rows[0].precio; drawPort();
 })();

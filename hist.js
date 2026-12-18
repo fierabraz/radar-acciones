@@ -46,7 +46,7 @@
 
   const linea = (t, m) => {
     const box = $('h-linea'); box.replaceChildren();
-    const s = S[t]; $('h-linea-t').textContent = `Precio de cierre mes a mes: ${nombre[t] || t} (${t})`;
+    const n = +$('h-rango').value, s = n ? S[t].slice(-n) : S[t]; $('h-linea-t').textContent = `Precio de cierre mes a mes: ${nombre[t] || t} (${t})`;
     const W = box.clientWidth || 600, H2 = 230, ml = 56, mr = 16, mt = 14, mb = 28;
     const vals = s.map((r) => r.cierre), lo = Math.min(...s.map((r) => r.minimo)), hi = Math.max(...s.map((r) => r.maximo));
     const x = (i) => ml + (s.length === 1 ? 0 : i / (s.length - 1)) * (W - ml - mr);
@@ -88,6 +88,7 @@
   };
   $('h-mes').addEventListener('change', draw);
   $('h-tk').addEventListener('change', draw);
+  $('h-rango').addEventListener('change', draw);
   let w = 0; new ResizeObserver(() => { const nw = $('h-barras').clientWidth; if (nw !== w) { w = nw; draw(); } }).observe($('h-barras'));
   draw();
 })();

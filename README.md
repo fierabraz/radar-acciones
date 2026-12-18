@@ -11,3 +11,7 @@ Información educativa, no es asesoría financiera.
 - **Asistente de venta**: cuántas acciones vender (stop-loss, toma de ganancias, rebalanceo).
 - **Mi cartera**: posiciones guardadas solo en tu navegador, con sugerencias.
 - **Historial por mes**: rendimiento y precios de cada mes desde enero 2025 (fuente: statmuse.com).
+- **Costos reales**: capital en pesos o dólares (tipo de cambio + spread), comisión porcentual y compra fraccionada.
+- **Plan de órdenes**: orden límite, stop-loss, toma de ganancia y trailing stop (o una orden bracket).
+- **Favoritas**: marca acciones con ★ y fíltralas.
+- **Aprende**: glosario de órdenes y conceptos de riesgo.
