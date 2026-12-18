@@ -1,0 +1,16 @@
+<section id="historial" class="tools">
+<h2 class="pb">Historial por mes</h2>
+<p class="warn">Elige un mes para ver cómo le fue a cada acción. "Rendimiento" compara el cierre del mes con el cierre del mes anterior. Meses completos de enero 2025 a {HMES}.</p>
+<div class="grid">
+ <label>Mes<select id="h-mes"></select></label>
+ <label>Acción para el gráfico de precio<select id="h-tk"></select></label>
+ <label>Rango del gráfico<select id="h-rango"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="0" selected>Todo</option></select></label>
+</div>
+<div class="res" id="h-kpis"></div>
+<h3 class="sub">Rendimiento de cada acción en el mes</h3>
+<div id="h-barras" class="chart"></div>
+<h3 class="sub" id="h-linea-t">Precio de cierre mes a mes</h3>
+<div id="h-linea" class="chart"></div>
+<div class="tw"><table id="h-tabla"><thead><tr><th>Ticker</th><th>Apertura</th><th>Cierre</th><th>Máximo</th><th>Mínimo</th><th>Rendimiento</th><th>Rango del mes</th><th>Desde ese cierre hasta hoy</th></tr></thead><tbody></tbody></table></div>
+<p class="warn">"Rango del mes" es la distancia entre el máximo y el mínimo dividida por la apertura: mientras más alto, más se movió. "Desde ese cierre hasta hoy" usa el precio del {FCORTA}. Fuente: statmuse.com.</p>
+</section>

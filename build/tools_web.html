@@ -1,0 +1,42 @@
+<section id="comprar" class="tab tools" data-tab><div class="head"><h2>¿Cuántas acciones comprar?</h2><p>Calcula el tamaño de tu compra para que, si la acción cae hasta tu stop-loss, solo pierdas el porcentaje de tu capital que elijas.</p></div>
+<div class="card"><fieldset><legend>Tu capital</legend><div class="grid">
+ <label>Moneda de tu capital<select id="c-mon"><option value="USD">Dólares (USD)</option><option value="CLP">Pesos chilenos (CLP)</option></select></label>
+ <label>Capital total para invertir<input id="c-cap" type="number" min="0" step="100" value="10000"></label>
+ <label class="clp">Tipo de cambio (CLP por USD)<input id="c-tc" type="number" min="1" step="1" value="1016"></label>
+ <label class="clp">Spread de conversión (CLP por dólar)<input id="c-spread" type="number" min="0" step="0.5" value="8"></label>
+ <label>Riesgo máximo por operación (% del capital)<input id="c-riesgo" type="number" min="0.1" max="10" step="0.1" value="1"></label>
+</div></fieldset><fieldset><legend>La acción</legend><div class="grid">
+ <label>Acción<select id="c-tk"></select></label>
+ <label>Precio de entrada (USD)<input id="c-precio" type="number" min="0" step="0.01"></label>
+ <label>Stop-loss (% bajo la entrada)<input id="c-stop" type="number" min="1" max="50" step="0.5"></label>
+ <label>Precio objetivo (USD)<input id="c-obj" type="number" min="0" step="0.01"></label>
+ <label>Tope por posición (% del capital)<input id="c-tope" type="number" min="1" max="100" step="1"></label>
+</div></fieldset><fieldset><legend>Costos</legend><div class="grid">
+ <label>Comisión (% del monto, compra y venta)<input id="c-compct" type="number" min="0" step="0.05" value="0.3"></label>
+ <label>Comisión fija por operación (USD)<input id="c-com" type="number" min="0" step="0.5" value="0"></label>
+ <label class="chk"><input id="c-frac" type="checkbox"> Permitir fracciones de acción</label>
+</div></fieldset><p class="hint" id="c-sug"></p></div>
+<div class="card"><h3>Resultado</h3><div class="res" id="c-res"></div><div class="plan" id="c-plan"></div><div class="tramos" id="c-tramos"></div><div class="actions"><button class="btn" id="c-add" type="button">Agregar a Mi cartera</button></div></div>
+<p class="warn">El tipo de cambio de referencia es aprox. al 15 dic 2026; cámbialo por el de tu app. Reglas generales de manejo de riesgo, no una recomendación.</p></section>
+<section id="vender" class="tab tools" data-tab><div class="head"><h2>¿Cuánto vender?</h2><p>Según tus acciones, tu precio de compra y el precio actual, te sugiere cuántas vender y dónde dejar el stop-loss.</p></div>
+<div class="card"><fieldset><legend>Tu posición</legend><div class="grid">
+ <label>Acción<select id="v-tk"></select></label>
+ <label>Acciones que tienes<input id="v-n" type="number" min="0" step="1" value="10"></label>
+ <label>Precio promedio de compra (USD)<input id="v-costo" type="number" min="0" step="0.01"></label>
+ <label>Precio actual (USD)<input id="v-precio" type="number" min="0" step="0.01"></label>
+</div></fieldset><fieldset><legend>Tus reglas</legend><div class="grid">
+ <label>Stop-loss (% bajo la compra)<input id="v-stop" type="number" min="1" max="50" step="0.5"></label>
+ <label>Precio objetivo (USD)<input id="v-obj" type="number" min="0" step="0.01"></label>
+ <label>Capital total (USD, para revisar el peso)<input id="v-cap" type="number" min="0" step="100" value="10000"></label>
+ <label>Tope por posición (% del capital)<input id="v-tope" type="number" min="1" max="100" step="1"></label>
+</div></fieldset></div>
+<div class="card"><h3>Sugerencia</h3><div class="res" id="v-res"></div></div></section>
+<section id="cartera" class="tab tools" data-tab><div class="head"><h2>Mi cartera</h2><p>Se guarda solo en este navegador (nadie más la ve). Usa el precio del {FCORTA} salvo que escribas el precio actual.</p></div>
+<div class="card"><h3>Agregar posición</h3><div class="grid">
+ <label>Acción<select id="p-tk"></select></label>
+ <label>Acciones<input id="p-n" type="number" min="0" step="1"></label>
+ <label>Precio de compra (USD)<input id="p-costo" type="number" min="0" step="0.01"></label>
+ <label>Precio actual (opcional)<input id="p-actual" type="number" min="0" step="0.01"></label>
+</div><div class="actions"><button class="btn" id="p-add" type="button">Agregar posición</button></div></div>
+<div class="card"><div class="tw"><table id="p-tabla"><thead><tr><th>Ticker</th><th>Acciones</th><th>Compra</th><th>Actual</th><th>Valor</th><th>Resultado</th><th>Peso</th><th>Sugerencia</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="p-total"></p></div></section>
