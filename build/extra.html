@@ -1,0 +1,11 @@
+<section id="simulador" class="tab tools" data-tab><div class="head"><h2>Simulador de inversión mensual</h2><p>¿Cuánto tendrías hoy si hubieras invertido un monto fijo cada mes? Compra al cierre de cada mes y se valora al último precio.</p></div>
+<div class="card"><div class="grid">
+ <label>Monto mensual (USD)<input id="s-monto" type="number" min="1" step="10" value="200"></label>
+ <label>Desde el mes<select id="s-desde"></select></label>
+ <label>Invertir en<select id="s-tk"></select></label>
+ <label class="chk"><input id="s-spy" type="checkbox" checked> Comparar con el S&amp;P 500</label>
+</div></div>
+<div class="card"><h3>Resultado</h3><div class="res" id="s-res"></div><div id="s-chart" class="chart"></div><p class="warn">No incluye comisiones, dividendos ni tipo de cambio. Rentabilidades pasadas no garantizan resultados futuros.</p></div></section>
+<section id="eventos" class="tab" data-tab><div class="head"><h2>Resultados y dividendos</h2><p>Los días de resultados la acción suele moverse fuerte. Los dividendos son el pago trimestral por acción.</p></div>
+<div class="cards" id="ev-cards"></div>
+<p class="warn" id="ev-nota"></p></section>

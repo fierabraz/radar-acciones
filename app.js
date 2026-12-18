@@ -128,7 +128,7 @@
   const KEY = 'radar-acciones-cartera';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
   const save = (l) => localStorage.setItem(KEY, JSON.stringify(l));
-  const drawPort = () => {
+  const drawPort = window.rxDrawPort = () => {
     const l = load(), tb = document.querySelector('#p-tabla tbody'); tb.replaceChildren();
     const total = l.reduce((s, x) => s + x.n * (x.actual || by[x.ticker].precio), 0);
     const capUsd = $('c-mon').value === 'CLP' ? num('c-cap') / Math.max(num('c-tc') + num('c-spread'), 1) : num('c-cap');
@@ -145,7 +145,8 @@
       const tdb = el('td'); tdb.append(b); tr.append(tdb);
       tb.append(tr);
     });
-    $('p-total').textContent = l.length ? `Valor total: ${usd(total)}. La sugerencia usa el stop-loss y el tope según el riesgo de cada acción, sobre un capital de ${usd(cap)}.` : 'Aún no tienes posiciones. Agrega una arriba o desde la calculadora de compra.';
+    const divs = window.rxDividendos || {}; const divAnual = l.reduce((s, x) => s + x.n * ((divs[x.ticker] || {}).trimestral || 0) * 4, 0);
+    $('p-total').textContent = l.length ? `Valor total: ${usd(total)}. Dividendos estimados: ${usd(divAnual)} al año (${usd(divAnual / 4)} por trimestre).`+`  La sugerencia usa el stop-loss y el tope según el riesgo de cada acción, sobre un capital de ${usd(cap)}.` : 'Aún no tienes posiciones. Agrega una arriba o desde la calculadora de compra.';
   };
   $('p-add').addEventListener('click', () => {
     const n = Math.floor(num('p-n')), c = num('p-costo');
