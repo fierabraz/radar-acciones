@@ -117,3 +117,67 @@
   window.rxDividendos = E.dividendos;
   if (window.rxDrawPort) window.rxDrawPort();
 })();
+
+// ---------- ¿Qué comprar ahora? ----------
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  if (!$('sg-cards')) return;
+  let H, A, E;
+  try { [H, A, E] = await Promise.all(['historial.json', 'acciones.json', 'eventos.json'].map((f) => fetch(f).then((r) => r.json()))); } catch (e) { $('sg-top').textContent = 'No se pudieron cargar los datos.'; return; }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const pct = (v) => (v > 0 ? '+' : '') + v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const num = (v) => v.toLocaleString('es-CL', {maximumFractionDigits: 1});
+  const IDX = H.indice, ref12 = IDX.serie[IDX.serie.length - 13];
+  const spy12 = ref12 ? (IDX.precio / ref12.cierre - 1) * 100 : null;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const NIV = [
+    {min: 6, txt: 'Comprar', cls: 'ok', desc: 'Cumple la mayoría de los criterios.'},
+    {min: 4.5, txt: 'Comprar de a poco', cls: 'ok', desc: 'Buena, pero con algún punto débil: mejor comprar en partes.'},
+    {min: 3, txt: 'Esperar mejor precio', cls: 'mid', desc: 'Faltan razones para entrar ahora.'},
+    {min: -9, txt: 'Evitar por ahora', cls: 'bad', desc: 'La mayoría de los criterios no acompañan.'}];
+  const res = A.rows.map((a) => {
+    const tot = a.compra + a.mantener + a.venta, alza = (a.objetivo_mediano / a.precio - 1) * 100, cons = a.compra / tot * 100;
+    const de = Math.min(((a.mantener + a.venta) / tot) / 0.5, 1) * 100;
+    const mv = a.cambio_6m_pct == null ? null : Math.min(Math.abs(a.cambio_6m_pct) / 50, 1) * 100;
+    const rk = Math.round(mv == null ? de : 0.5 * mv + 0.5 * de);
+    const s = (H.series[a.ticker] || []), r12 = s[s.length - 12] && ref12 && s.find((x) => x.mes === ref12.mes);
+    const ret12 = r12 ? (a.precio / r12.cierre - 1) * 100 : null;
+    const c = [];
+    c.push({n: 'Potencial', p: alza >= 35 ? 2 : alza >= 20 ? 1 : 0, max: 2, v: `${pct(alza)} hasta el objetivo`});
+    c.push({n: 'Consenso', p: cons >= 90 ? 2 : cons >= 75 ? 1 : 0, max: 2, v: `${Math.round(cons)}% dice comprar`});
+    c.push({n: 'Riesgo', p: rk <= 20 ? 2 : rk <= 40 ? 1 : 0, max: 2, v: `índice ${rk}/100`});
+    const m1 = a.cambio_1m_pct;
+    c.push({n: 'Tendencia 1 mes', p: m1 == null ? 0 : m1 >= 0 ? 1 : m1 < -10 ? -1 : 0, max: 1, v: m1 == null ? 'sin dato' : `${pct(m1)} en el mes`});
+    c.push({n: 'vs. S&P 500 (12 m)', p: ret12 != null && spy12 != null && ret12 > spy12 ? 1 : 0, max: 1, v: ret12 == null ? 'sin dato' : `${pct(ret12)} vs ${pct(spy12)}`});
+    const total = c.reduce((t, x) => t + x.p, 0);
+    let lvl = NIV.findIndex((n) => total >= n.min);
+    const ev = (E.resultados || {})[a.ticker];
+    let dias = null;
+    if (ev) { dias = Math.round((new Date(ev.fecha + 'T00:00:00') - hoy) / 864e5); if (dias >= 0 && dias <= 7) lvl = Math.min(lvl + 1, NIV.length - 1); }
+    return {a, c, total, lvl, dias, alza};
+  }).sort((x, y) => y.total - x.total || y.alza - x.alza);
+
+  const top = res[0], tn = NIV[top.lvl];
+  const t = $('sg-top'); t.replaceChildren();
+  t.append(el('span', 'kicker', 'Mejor posicionada hoy'));
+  const h = el('h3'); h.append(el('span', 'tk big', top.a.ticker), document.createTextNode(' ' + top.a.empresa + ' '), el('span', 'pill ' + tn.cls, tn.txt)); t.append(h);
+  const fuertes = top.c.filter((x) => x.p >= x.max && x.p > 0).map((x) => x.n[0].toLowerCase() + x.n.slice(1));
+  const debiles = top.c.filter((x) => x.p <= 0).map((x) => x.n[0].toLowerCase() + x.n.slice(1));
+  t.append(el('p', null, `Suma ${num(top.total)} de 8 puntos.` + (fuertes.length ? ` A favor: ${fuertes.join(', ')}.` : '') + (debiles.length ? ` En contra: ${debiles.join(', ')}.` : '')));
+  const go = el('a', 'btn', 'Calcular cuántas comprar'); go.href = '#comprar'; go.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = top.a.ticker; s.dispatchEvent(new Event('change')); } }); t.append(go);
+
+  const cont = $('sg-cards'); cont.replaceChildren();
+  res.forEach((r, i) => {
+    const n = NIV[r.lvl], c = el('article', 'card co sg');
+    const h3 = el('h3'); h3.append(el('span', 'rank', '#' + (i + 1)), el('span', 'tk big', r.a.ticker), document.createTextNode(' ' + r.a.empresa)); c.append(h3);
+    const head = el('div', 'sg-head'); head.append(el('span', 'pill big ' + n.cls, n.txt), el('b', 'score', `${num(r.total)}/8`)); c.append(head);
+    const tr = el('div', 'track'); const fill = el('i'); fill.style.width = Math.max(0, r.total / 8 * 100) + '%'; fill.style.background = `var(--${n.cls})`; tr.append(fill); c.append(tr);
+    c.append(el('p', 'muted', n.desc));
+    const ul = el('ul', 'crit-list');
+    r.c.forEach((x) => { const li = el('li', x.p > 0 ? 'si' : x.p < 0 ? 'no' : 'neu'); li.append(el('span', 'ic', x.p > 0 ? '✓' : x.p < 0 ? '✗' : '•'), el('span', null, x.n + ': '), el('b', null, x.v), el('em', null, ` (${x.p > 0 ? '+' : ''}${x.p})`)); ul.append(li); });
+    c.append(ul);
+    if (r.dias != null && r.dias >= 0 && r.dias <= 7) c.append(el('p', 'hint', `Presenta resultados en ${r.dias} días: la señal bajó un nivel por precaución.`));
+    const b = el('a', 'btn ghost', 'Calcular cuántas comprar'); b.href = '#comprar'; b.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = r.a.ticker; s.dispatchEvent(new Event('change')); } }); c.append(b);
+    cont.append(c);
+  });
+})();

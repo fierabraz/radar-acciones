@@ -79,6 +79,7 @@ def card(a):
 cards=''.join(card(a) for a in ds)
 css=open(P('web.css')).read()
 extra=open(P('extra.html')).read()
+senal=open(P('senal.html')).read()
 import shutil; shutil.copy(P('eventos.json'),O('eventos.json'))
 tools=open(P('tools_web.html')).read().replace('{FCORTA}',FCORTA)
 hist=open(P('hist.html')).read().replace('{FCORTA}',FCORTA).replace('{HMES}',HMES).replace('<section id="historial" class="tools">','<section id="historial" class="tab tools" data-tab>').replace('<h2 class="pb">Historial por mes</h2>','<div class="head"><h2>Historial por mes</h2></div><div class="card">',1).replace('</section>','</div></section>')
@@ -89,7 +90,7 @@ apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y f
 <p class="muted">Fuentes: precios de stockscan.io (Robinhood Top 100, cierre {FCORTA}); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -105,6 +106,7 @@ page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="
 <div class="card"><h3>Mapa de potencial vs. riesgo</h3><p class="muted">Lo ideal está arriba a la izquierda: más alza esperada con menos riesgo. El tamaño del punto indica cuántos analistas la siguen y el color, su nivel de riesgo.</p>{scatter}</div>
 <div class="card"><h3>Comparativa</h3><div class="tw"><table><thead><tr><th>Empresa</th><th>Precio</th><th>Objetivo</th><th>Alza</th><th>Compra</th><th>1 mes</th><th>6 meses</th><th>Riesgo</th></tr></thead><tbody>{rows}</tbody></table></div></div>
 </section>
+{senal}
 <section id="empresas" class="tab" data-tab><div class="head"><h2>Empresas</h2><p>Potencial y riesgo de cada una. Marca con ★ tus favoritas para filtrarlas en el Resumen.</p></div>
 <div class="cards">{cards}</div></section>
 {tools}
