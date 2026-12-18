@@ -181,3 +181,73 @@
     cont.append(c);
   });
 })();
+
+// ---------- Proyección ----------
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  if (!$('pr-chart')) return;
+  let H, A, E;
+  try { [H, A, E] = await Promise.all(['historial.json', 'acciones.json', 'eventos.json'].map((f) => fetch(f).then((r) => r.json()))); } catch (e) { return; }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const item = (l, v, cls) => { const d = el('div', 'item'); d.append(el('div', 'l', l), el('div', 'v ' + (cls || ''), v)); return d; };
+  const usd = (v) => '$' + v.toLocaleString('es-CL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const pct = (v) => (v > 0 ? '+' : '') + v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const by = Object.fromEntries(A.rows.map((a) => [a.ticker, a]));
+  const tks = Object.keys(H.series).filter((t) => by[t]);
+  tks.forEach((t) => $('pr-tk').add(new Option(`${t} · ${by[t].empresa}`, t)));
+  const vol = (t) => {
+    const s = H.series[t]; const r = [];
+    for (let i = 1; i < s.length; i++) r.push(Math.log(s[i].cierre / s[i - 1].cierre));
+    const m = r.reduce((a, b) => a + b, 0) / r.length;
+    const sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1));
+    return sd / Math.sqrt(21);   // volatilidad diaria
+  };
+  const Phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  // días hábiles desde la fecha del precio
+  const habiles = (desde, n) => { const out = []; const d = new Date(desde + 'T12:00:00'); while (out.length < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) out.push(new Date(d)); } return out; };
+  const draw = () => {
+    const t = $('pr-tk').value, n = +$('pr-h').value, esc = +$('pr-esc').value, a = by[t], p0 = a.precio;
+    const sd = vol(t), mu = esc ? Math.log(a.objetivo_mediano / p0) / 252 : 0;
+    const dias = habiles(a.fecha_precio, n);
+    const pts = [{d: new Date(a.fecha_precio + 'T12:00:00'), c: p0, l50: p0, h50: p0, l90: p0, h90: p0}];
+    dias.forEach((d, i) => { const k = i + 1, m = mu * k, s = sd * Math.sqrt(k); pts.push({d, c: p0 * Math.exp(m), l50: p0 * Math.exp(m - 0.674 * s), h50: p0 * Math.exp(m + 0.674 * s), l90: p0 * Math.exp(m - 1.645 * s), h90: p0 * Math.exp(m + 1.645 * s)}); });
+    const f = pts[pts.length - 1], sN = sd * Math.sqrt(n), pUp = 1 - Phi((0 - mu * n) / sN);
+    const fin = dias[dias.length - 1].toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+    $('pr-t').textContent = `Rango probable de ${a.empresa} al ${fin}`;
+    const out = $('pr-res'); out.replaceChildren();
+    out.append(item('Precio actual', usd(p0)), item('Centro estimado', usd(f.c)), item('Rango 50%', `${usd(f.l50)} a ${usd(f.h50)}`), item('Rango 90%', `${usd(f.l90)} a ${usd(f.h90)}`), item('Prob. de terminar más arriba', Math.round(pUp * 100) + '%', pUp >= 0.5 ? 'ok' : 'bad'), item('Movimiento típico', '±' + pct(sN * 100).replace('+', ''), 'mid'));
+    const ev = (E.resultados || {})[t];
+    // gráfico: últimos 6 cierres mensuales + cono
+    const box = $('pr-chart'); box.replaceChildren();
+    const W = box.clientWidth || 640, Hh = 300, ml = 62, mr = 70, mt = 14, mb = 30;
+    const hist = H.series[t].slice(-6).map((r) => ({d: new Date(r.mes + '-28T12:00:00'), v: r.cierre}));
+    hist.push({d: pts[0].d, v: p0});
+    const t0 = hist[0].d.getTime(), t1 = pts[pts.length - 1].d.getTime();
+    const vals = [...hist.map((h) => h.v), f.l90, f.h90, ...pts.map((p) => p.h90)];
+    const lo = Math.min(...vals) * 0.97, hi = Math.max(...vals) * 1.03;
+    const tc = pts[0].d.getTime(), xc = ml + (W - ml - mr) * 0.35;
+    const x = (d) => { const v = d.getTime(); if (v <= tc) return ml + (v - t0) / (tc - t0) * (xc - ml); let i = pts.findIndex((p) => p.d.getTime() >= v); if (i < 0) i = pts.length - 1; return xc + i / (pts.length - 1) * (W - mr - xc); }, y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (Hh - mt - mb);
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${Hh}`, width: '100%', role: 'img', 'aria-label': `Cono de proyección de ${t}`});
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: '#eee'}), sv('text', {x: ml - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#6b7280'}, '$' + Math.round(v))); }
+    const area = (k1, k2, fill, op) => svg.append(sv('path', {d: 'M' + pts.map((p) => `${x(p.d)},${y(p[k1])}`).join('L') + 'L' + pts.slice().reverse().map((p) => `${x(p.d)},${y(p[k2])}`).join('L') + 'Z', fill, 'fill-opacity': op}));
+    area('h90', 'l90', '#2952cc', 0.12); area('h50', 'l50', '#2952cc', 0.25);
+    svg.append(sv('polyline', {points: pts.map((p) => `${x(p.d)},${y(p.c)}`).join(' '), fill: 'none', stroke: '#2952cc', 'stroke-width': 2, 'stroke-dasharray': '5 4'}));
+    svg.append(sv('polyline', {points: hist.map((h) => `${x(h.d)},${y(h.v)}`).join(' '), fill: 'none', stroke: '#111827', 'stroke-width': 2.2}));
+    svg.append(sv('line', {x1: x(pts[0].d), x2: x(pts[0].d), y1: mt, y2: Hh - mb, stroke: '#9ca3af', 'stroke-dasharray': '2 3'}));
+    svg.append(sv('text', {x: x(pts[0].d) + 4, y: mt + 22, 'font-size': 10, fill: '#6b7280'}, 'último precio'));
+    svg.append(sv('circle', {cx: x(pts[0].d), cy: y(p0), r: 4, fill: '#111827'}));
+    let evIn = false;
+    if (ev) { const fe = new Date(ev.fecha + 'T12:00:00'); if (fe > pts[0].d && fe <= pts[pts.length - 1].d) { evIn = true; svg.append(sv('line', {x1: x(fe), x2: x(fe), y1: mt, y2: Hh - mb, stroke: '#c27c0e', 'stroke-width': 1.5})); svg.append(sv('text', {x: x(fe) - 4, y: Hh - mb - 6, 'text-anchor': 'end', 'font-size': 10, fill: '#c27c0e', 'font-weight': 700}, 'resultados')); } }
+    [['h90', '90%'], ['h50', '50%'], ['l50', ''], ['l90', '']].forEach(([k]) => svg.append(sv('text', {x: W - mr + 6, y: y(f[k]) + 4, 'font-size': 10, fill: '#2952cc'}, usd(f[k]))));
+    const fmtD = (d) => d.toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+    [hist[0].d, pts[0].d, pts[Math.floor(pts.length / 2)].d, pts[pts.length - 1].d].forEach((d, i) => svg.append(sv('text', {x: x(d), y: Hh - 8, 'text-anchor': i === 0 ? 'start' : i === 3 ? 'end' : 'middle', 'font-size': 10, fill: '#6b7280'}, fmtD(d))));
+    svg.append(sv('text', {x: (ml + xc) / 2, y: mt + 10, 'text-anchor': 'middle', 'font-size': 10, fill: '#9ca3af'}, 'últimos meses'));
+    box.append(svg);
+    $('pr-leg').textContent = 'Negro: precio real (cierres mensuales y precio actual) · Azul punteado: centro estimado · Franja oscura: 50% de probabilidad · Franja clara: 90%' + (evIn ? ' · Línea naranja: fecha estimada de resultados, cuando el precio suele moverse más de lo normal.' : '');
+  };
+  ['pr-tk', 'pr-h', 'pr-esc'].forEach((id) => $(id).addEventListener('change', draw));
+  let w = 0; new ResizeObserver(() => { const nw = $('pr-chart').clientWidth; if (nw !== w) { w = nw; draw(); } }).observe($('pr-chart'));
+  draw();
+})();

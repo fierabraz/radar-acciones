@@ -96,7 +96,7 @@ legend{font-weight:700;font-size:14px;margin-bottom:10px;color:var(--pri);text-t
 table.crit td,table.crit th{text-align:left;white-space:normal}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -222,6 +222,18 @@ table.crit td,table.crit th{text-align:left;white-space:normal}
 <p class="warn">Rentabilidad desde el cierre del mes indicado hasta el último precio, contra el ETF SPY (que replica el S&amp;P 500).</p>
 <div class="tw"><table id="h-cmp"><thead><tr><th>Empresa</th><th id="h-c3">3 meses</th><th id="h-c6">6 meses</th><th id="h-c12">12 meses</th><th>vs. S&amp;P 500 (12 meses)</th></tr></thead><tbody></tbody></table></div>
 </div></section>
+
+<section id="proyeccion" class="tab tools" data-tab><div class="head"><h2>Proyección de los próximos días</h2><p>No es una predicción del precio: muestra entre qué valores se movería normalmente la acción, según cuánto ha variado en el pasado.</p></div>
+<div class="card"><div class="grid">
+ <label>Acción<select id="pr-tk"></select></label>
+ <label>Horizonte<select id="pr-h"><option value="5">1 semana (5 días hábiles)</option><option value="10" selected>2 semanas (10 días)</option><option value="21">1 mes (21 días)</option><option value="63">3 meses (63 días)</option></select></label>
+ <label>Escenario<select id="pr-esc"><option value="0">Neutro: sin tendencia</option><option value="1">Analistas: avanza hacia el precio objetivo</option></select></label>
+</div></div>
+<div class="card"><h3 id="pr-t">Rango probable</h3><div class="res" id="pr-res"></div><div id="pr-chart" class="chart"></div>
+<p class="warn" id="pr-leg"></p></div>
+<div class="card"><h3>Cómo se calcula</h3>
+<p class="muted">Se mide la volatilidad de la acción con sus rendimientos mensuales desde enero 2025 y se lleva a días hábiles. Con eso se dibuja un cono: la franja oscura es donde caería el precio la mitad de las veces (50%) y la clara, 9 de cada 10 veces (90%). En el escenario "Analistas" el centro del cono avanza hacia el precio objetivo de los analistas, como si lo alcanzara en un año. Supone un comportamiento "normal" del mercado: noticias inesperadas, resultados trimestrales o crisis pueden sacar al precio del cono. Es una estimación estadística, no asesoría financiera.</p></div>
+</section>
 
 <section id="simulador" class="tab tools" data-tab><div class="head"><h2>Simulador de inversión mensual</h2><p>¿Cuánto tendrías hoy si hubieras invertido un monto fijo cada mes? Compra al cierre de cada mes y se valora al último precio.</p></div>
 <div class="card"><div class="grid">
