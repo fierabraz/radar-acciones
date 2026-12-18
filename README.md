@@ -1,12 +1,12 @@
 # Radar de acciones: potencial y riesgo
 
-Página estática que muestra las 4 acciones con mayor alza esperada por los analistas, de 12 muy seguidas en Robinhood y eToro, según el potencial que ven los analistas y un índice de riesgo. Precios al cierre del 17 de diciembre de 2026.
+Página estática que muestra Meta, Alphabet, Microsoft y Amazon (elegidas entre 12 acciones muy seguidas en Robinhood y eToro) según el potencial que ven los analistas y un índice de riesgo. Precios al cierre del 17 de diciembre de 2026.
 
 Información educativa, no es asesoría financiera.
 
 ## Secciones
 
-- **Radar**: mapa de potencial vs. riesgo, tabla comparativa y fichas por empresa.
+- **Resumen y Empresas**: mapa de potencial vs. riesgo, comparativa y fichas por empresa.
 - **Calculadora de compra**: cuántas acciones comprar según capital, riesgo por operación, stop-loss y tope por posición.
 - **Asistente de venta**: cuántas acciones vender (stop-loss, toma de ganancias, rebalanceo).
 - **Mi cartera**: posiciones guardadas solo en tu navegador, con sugerencias.

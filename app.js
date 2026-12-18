@@ -15,6 +15,7 @@
   const by = Object.fromEntries(rows.map((a) => [a.ticker, a]));
   ['c-tk', 'v-tk', 'p-tk'].forEach((id) => rows.forEach((a) => $(id).add(new Option(`${a.ticker} · ${a.empresa}`, a.ticker))));
   const num = (id) => parseFloat($(id).value) || 0;
+  const ac = (v) => (v === 1 ? 'acción' : 'acciones');
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const item = (label, value, cls) => { const d = el('div', 'item'); d.append(el('div', 'l', label), el('div', 'v ' + (cls || ''), value)); return d; };
 
@@ -27,7 +28,7 @@
   let lastBuy = null;
   const calcBuy = () => {
     const clp = $('c-mon').value === 'CLP';
-    document.querySelectorAll('#herramientas .clp').forEach((l) => { l.style.display = clp ? '' : 'none'; });
+    document.querySelectorAll('.tools .clp').forEach((l) => { l.style.display = clp ? '' : 'none'; });
     const tcEf = num('c-tc') + num('c-spread');
     const capIn = num('c-cap'), cap = clp ? (tcEf > 0 ? capIn / tcEf : 0) : capIn;
     const r = num('c-riesgo') / 100, p = num('c-precio'), s = num('c-stop') / 100, obj = num('c-obj'), tope = num('c-tope') / 100;
@@ -68,10 +69,10 @@
       const plan = $('c-plan'); plan.append(el('h3', null, `Plan de órdenes sugerido para ${tk}`));
       const ol = el('ol');
       ol.append(
-        el('li', null, `Orden límite de compra: ${f(n)} acciones a ${usd(p)} o menos.`),
-        el('li', null, `Stop-loss (orden stop): vender ${f(n)} acciones si el precio baja a ${usd(stopP)}.`),
-        el('li', null, `Toma de ganancia (orden límite de venta): vender ${f(mitad)} acciones a ${usd(obj)}.`),
-        el('li', null, `Trailing stop para el resto (${f(resto)} acciones): ${num('c-stop').toLocaleString('es-CL')}% bajo el precio más alto, una vez que se ejecute la toma de ganancia.`)
+        el('li', null, `Orden límite de compra: ${f(n)} ${ac(n)} a ${usd(p)} o menos.`),
+        el('li', null, `Stop-loss (orden stop): vender ${f(n)} ${ac(n)} si el precio baja a ${usd(stopP)}.`),
+        el('li', null, `Toma de ganancia (orden límite de venta): vender ${f(mitad)} ${ac(mitad)} a ${usd(obj)}.`),
+        el('li', null, `Trailing stop para el resto (${f(resto)} ${ac(resto)}): ${num('c-stop').toLocaleString('es-CL')}% bajo el precio más alto, una vez que se ejecute la toma de ganancia.`)
       );
       plan.append(ol, el('p', 'warn', 'Si tu app tiene órdenes bracket (OTO u OTOCO), puedes dejar la compra, el stop-loss y la toma de ganancia en una sola orden: al ejecutarse una salida, la otra se cancela.'));
     }
@@ -79,15 +80,15 @@
       const t1 = Math.ceil(n / 3), t2 = Math.ceil((n - t1) / 2), t3 = n - t1 - t2;
       const tr = $('c-tramos'); tr.append(el('h3', null, 'Compra escalonada (opcional)'));
       const ul = el('ul');
-      ul.append(el('li', null, `Hoy: ${t1} acciones a ~${usd(p)}`),
-        el('li', null, `Si baja 5%: ${t2} acciones a ~${usd(p * 0.95)}`),
-        el('li', null, `Si baja 10% o confirma tendencia al alza: ${t3} acciones`));
+      ul.append(el('li', null, `Hoy: ${t1} ${ac(t1)} a ~${usd(p)}`),
+        el('li', null, `Si baja 5%: ${t2} ${ac(t2)} a ~${usd(p * 0.95)}`),
+        el('li', null, `Si baja 10% o confirma tendencia al alza: ${t3} ${ac(t3)}`));
       tr.append(ul, el('p', 'warn', 'Dividir la compra reduce el riesgo de entrar todo en un mal momento. Mantén el mismo stop-loss para el total.'));
     }
     lastBuy = {ticker: $('c-tk').value, n, costo: p};
   };
   $('c-tk').addEventListener('change', () => { fillBuy(); calcBuy(); });
-  document.querySelectorAll('#herramientas .grid input, #herramientas .grid select').forEach((i) => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => { calcBuy(); calcSell(); }));
+  document.querySelectorAll('.tools .grid input, .tools .grid select').forEach((i) => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => { calcBuy(); calcSell(); }));
 
   // ---------- Venta ----------
   const sellAdvice = (n, costo, p, s, obj, cap, tope) => {
@@ -152,7 +153,7 @@
     const l = load(); l.push({ticker: $('p-tk').value, n, costo: c, actual: num('p-actual') || null}); save(l); drawPort();
   });
   $('p-tk').addEventListener('change', () => { $('p-costo').value = by[$('p-tk').value].precio; });
-  $('c-add').addEventListener('click', () => { if (lastBuy && lastBuy.n > 0) { const l = load(); l.push(lastBuy); save(l); drawPort(); document.getElementById('p-tabla').scrollIntoView({behavior: 'smooth'}); } });
+  $('c-add').addEventListener('click', () => { if (lastBuy && lastBuy.n > 0) { const l = load(); l.push(lastBuy); save(l); drawPort(); location.hash = '#cartera'; } });
   $('c-cap').addEventListener('input', drawPort);
 
   // ---------- Favoritas ----------
@@ -162,7 +163,7 @@
     const t = h.parentElement.dataset.t, b = el('button', 'star', '★'); b.type = 'button';
     const paint = () => { const on = favs().includes(t); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Quitar ' : 'Marcar ') + t + ' como favorita'); };
     b.addEventListener('click', () => { const l = favs(); const i = l.indexOf(t); if (i >= 0) l.splice(i, 1); else l.push(t); localStorage.setItem(FK, JSON.stringify(l)); paint(); if (window.rxFiltrar) window.rxFiltrar(); });
-    paint(); h.prepend(b);
+    paint(); h.append(b);
   });
 
   fillBuy(); calcBuy(); fillSell(); calcSell(); $('p-costo').value = rows[0].precio; drawPort();

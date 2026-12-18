@@ -38,7 +38,7 @@
     rows.forEach((r, i) => {
       const y = 5 + i * rh, w = Math.abs(r.rend) * sc, pos = r.rend >= 0;
       svg.append(sv('text', {x: ml - 8, y: y + 15, 'text-anchor': 'end', 'font-size': 12, fill: '#333', 'font-weight': 'bold'}, r.ticker));
-      svg.append(sv('rect', {x: pos ? x0 : x0 - w, y: y + 3, width: Math.max(w, 1), height: rh - 8, rx: 3, fill: pos ? '#2e8b57' : '#c0392b'}));
+      svg.append(sv('rect', {x: pos ? x0 : x0 - w, y: y + 3, width: Math.max(w, 1), height: rh - 8, rx: 3, fill: pos ? '#12805c' : '#c4314b'}));
       svg.append(sv('text', {x: pos ? x0 + w + 4 : x0 - w - 4, y: y + 15, 'text-anchor': pos ? 'start' : 'end', 'font-size': 11, fill: '#444'}, pct(r.rend)));
     });
     box.append(svg);
@@ -56,7 +56,7 @@
     const step = Math.ceil(s.length / Math.max(2, Math.floor((W - ml - mr) / 60)));
     s.forEach((r, i) => { if ((i % step === 0 && s.length - 1 - i >= step / 2) || i === s.length - 1) svg.append(sv('text', {x: x(i), y: H2 - 8, 'text-anchor': 'middle', 'font-size': 10, fill: '#666'}, short(r.mes))); });
     s.forEach((r, i) => svg.append(sv('line', {x1: x(i), x2: x(i), y1: y(r.maximo), y2: y(r.minimo), stroke: '#c9d6f2', 'stroke-width': 4, 'stroke-linecap': 'round'})));
-    svg.append(sv('polyline', {points: s.map((r, i) => `${x(i)},${y(r.cierre)}`).join(' '), fill: 'none', stroke: '#3b6fd8', 'stroke-width': 2}));
+    svg.append(sv('polyline', {points: s.map((r, i) => `${x(i)},${y(r.cierre)}`).join(' '), fill: 'none', stroke: '#2952cc', 'stroke-width': 2}));
     const j = s.findIndex((r) => r.mes === m);
     if (j >= 0) { svg.append(sv('circle', {cx: x(j), cy: y(s[j].cierre), r: 5, fill: '#e67e22'})); svg.append(sv('text', {x: Math.min(Math.max(x(j), ml + 30), W - 40), y: y(s[j].cierre) - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 'bold', fill: '#e67e22'}, usd(s[j].cierre))); }
     box.append(svg);

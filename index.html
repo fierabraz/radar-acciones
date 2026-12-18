@@ -1,87 +1,185 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>
-@page{size:A4;margin:14mm}
-.wrap{max-width:900px;margin:0 auto;padding:16px}@media screen{body{font-size:14px}table{font-size:13px}.card p{font-size:13px}.card h3{font-size:15px}h1{font-size:30px}.tw{overflow-x:auto}}@media (max-width:640px){.cards{grid-template-columns:1fr}.kpis{flex-direction:column}}.bar{margin:8px 0}select{font:inherit;padding:4px}.hide{display:none}.tools .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.tools label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#555}.tools input,.tools select{font:inherit;font-size:14px;padding:6px;border:1px solid #ccc;border-radius:6px;color:#1a1a1a}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}.res .warn{grid-column:1/-1}.item{border:1px solid #ddd;border-radius:6px;padding:8px}.item .l{font-size:11px;color:#666}.item .v{font-size:16px;font-weight:bold}.item .v.big{font-size:26px;font-family:'DejaVu Serif',serif;font-weight:400}.tools button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid #3b6fd8;background:#3b6fd8;color:#fff;cursor:pointer}.tools button.x{background:none;color:#b3261e;border-color:#ddd;padding:2px 8px;font-size:12px}.tramos ul{margin:4px 0;padding-left:18px}.chart{min-height:120px;margin:6px 0}.sub{font-size:13px;margin:14px 0 4px}.chart{min-height:120px;margin:6px 0}.sub{font-size:13px;margin:14px 0 4px}.star{background:none;border:none;cursor:pointer;font-size:18px;color:#bbb;padding:0 4px;float:right}.star.on{color:#e6a700}.plan{border:1px solid #c9d6f2;background:#f5f8ff;border-radius:6px;padding:10px;margin:10px 0}.plan ol{margin:6px 0;padding-left:20px}.plan li{margin:4px 0}.chk{flex-direction:row!important;align-items:center;gap:6px!important}#aprende dt{font-weight:bold;margin-top:8px}#aprende dd{margin:2px 0 0 0;color:#333}.tramos h3{font-size:13px;margin:6px 0 2px}@media print{.tools{display:none}}@media print{.bar,.dl{display:none}}
-body{font-family:"DejaVu Sans",sans-serif;color:#1a1a1a;font-size:10.5px}
-h1{font-family:"DejaVu Serif",serif;font-weight:400;font-size:24px;margin:0 0 6px}
-h2{font-size:13px;margin:16px 0 6px}
-.warn{color:#666;font-size:9px}
-.kpis{display:flex;gap:8px;margin:10px 0}.kpi{flex:1;border:1px solid #ddd;border-radius:6px;padding:8px}
-.kpi .l{color:#666;font-size:9px}.kpi .v{font-family:"DejaVu Serif",serif;font-size:18px}
-table{border-collapse:collapse;width:100%;font-size:9.5px}th,td{padding:4px 6px;border-bottom:1px solid #e5e5e5;text-align:right}
-th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th{color:#666}
-.ok{color:#1e7d3a}.bad{color:#b3261e}.mid{color:#a86500}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid #ddd;border-radius:6px;padding:8px;break-inside:avoid}
-.card h3{margin:0 0 4px;font-size:11px}.card p{margin:4px 0 0;font-size:9.5px}
-.tag{display:inline-block;font-size:8.5px;color:#555;border:1px solid #ddd;border-radius:9px;padding:0 6px;margin:0 4px 2px 0}
-.pb{break-before:page}
-</style></head><body><div class="wrap">
-<h1>Radar de acciones: potencial y riesgo</h1>
-<p>Entre las 4 acciones con más potencial de las más seguidas en Robinhood y eToro, <b>Micron</b> tiene el mayor potencial según los analistas y <b>NVIDIA</b> el riesgo más alto en este radar.</p>
-<p class="warn">Se muestran solo las 4 empresas con mayor alza esperada por los analistas, de 12 acciones populares analizadas. Información educativa, no es asesoría financiera. Precios al cierre del 17 de diciembre de 2026.</p>
-<div class="bar"><label for="f">Plataforma: </label><select id="f"><option value="">Las 4 con más potencial</option><option value="rh">Robinhood: Top 100 más populares</option><option value="rhi">Robinhood: Investor Index top 5</option><option value="etoro">eToro: 10 más tenidas</option><option value="fav">★ Mis favoritas</option></select> <a class="dl" href="#herramientas">Calculadora de compra y venta</a> · <a class="dl" href="#historial">Historial por mes</a> · <a class="dl" href="#aprende">Aprende</a> · <a class="dl" href="radar-acciones.pdf">Descargar PDF</a></div>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>:root{--bg:#f4f6fb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e6e9f0;--pri:#2952cc;--pri-soft:#eef2ff;--ok:#12805c;--ok-soft:#e8f6f0;--bad:#c4314b;--bad-soft:#fdecef;--mid:#c27c0e;--mid-soft:#fff6e5;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--fg);text-decoration:none;white-space:nowrap}.logo{color:var(--pri)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--bg);color:var(--fg)}nav a.on{background:var(--pri);color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
+.tab{display:none}.tab.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tab.on{animation:none}}
+.hero h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+.lede{font-size:17px;margin:0 0 6px;max-width:760px}
+.note,.muted{color:var(--muted);font-size:13px}
+.head h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}.head p{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h3{margin:0 0 6px;font-size:17px}
+.filter{display:flex;align-items:center;gap:10px;margin:18px 0;flex-wrap:wrap}
+.filter label{font-weight:600;color:var(--muted);font-size:14px}
+select,input{font:inherit;font-size:15px;padding:9px 11px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:var(--fg);width:100%}
+.filter select{width:auto}
+select:focus,input:focus{outline:2px solid var(--pri);outline-offset:1px;border-color:var(--pri)}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--pri)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{margin:0;padding:16px}.kpi span{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.kpi b{display:block;font-size:30px;line-height:1.2;margin:4px 0;letter-spacing:-.02em}.kpi b em{font-style:normal;font-size:15px;color:var(--muted);font-weight:500}
+.kpi small{color:var(--fg);font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mid{color:var(--mid)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#fafbff}td.b{font-weight:700}
+.tk{display:inline-block;font-weight:800;font-size:12px;background:var(--pri-soft);color:var(--pri);padding:2px 7px;border-radius:6px;margin-right:4px}
+.tk.big{font-size:14px;padding:3px 9px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.ok{background:var(--ok-soft)}.pill.mid{background:var(--mid-soft)}.pill.bad{background:var(--bad-soft)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.co{margin:0;display:flex;flex-direction:column;gap:12px}
+.co h3{font-size:19px;display:flex;align-items:center;gap:6px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;color:#4b5563;background:var(--bg);border-radius:999px;padding:2px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg);border-radius:10px;padding:12px}
+.stats span{display:block;font-size:12px;color:var(--muted)}.stats b{font-size:18px;font-variant-numeric:tabular-nums}
+.meter .ml{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px;gap:8px}.meter .ml span:last-child{font-weight:600}
+.bar3,.track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar3 i.g{background:var(--ok)}.bar3 i.y{background:#e9b949}.bar3 i.r{background:var(--bad)}.track i{display:block;border-radius:99px}
+.pr{border-left:4px solid;padding:2px 0 2px 12px}.pr p{margin:2px 0 0;font-size:14px}
+.pr.up{border-color:var(--ok)}.pr.up b{color:var(--ok)}.pr.down{border-color:var(--bad)}.pr.down b{color:var(--bad)}
+.star{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:16px;color:#c3c8d2;padding:2px 9px}
+.star.on{color:#e6a700;border-color:#f3d27a;background:#fffbeb}
+/* herramientas */
+.tools .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+fieldset{border:none;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:14px;margin-bottom:10px;color:var(--pri);text-transform:uppercase;letter-spacing:.05em}
+.tools label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#374151;font-weight:600}
+.tools label.chk{flex-direction:row;align-items:center;gap:8px;align-self:end;padding-bottom:10px}
+.tools label.chk input{width:18px;height:18px}
+.hint{background:var(--pri-soft);color:#1e3a8a;border-radius:10px;padding:10px 14px;font-size:14px;margin:4px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0}
+.res>.warn{grid-column:1/-1;margin:0;font-size:14px;color:#374151;background:var(--bg);border-radius:10px;padding:10px 14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.item .l{font-size:12px;color:var(--muted);font-weight:600}.item .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.item .v.big{font-size:34px;line-height:1.15;color:var(--pri)}
+.item .v.big.ok{color:var(--ok)}.item .v.big.bad{color:var(--bad)}.item .v.big.mid{color:var(--mid)}
+.plan{border:1px solid #c7d4fb;background:var(--pri-soft);border-radius:12px;padding:16px 18px;margin:14px 0}
+.plan:empty,.tramos:empty{display:none}
+.plan h3{margin:0 0 6px;font-size:16px}.plan ol{margin:6px 0;padding-left:22px}.plan li{margin:5px 0}
+.tramos{margin:14px 0}.tramos h3{font-size:16px;margin:0 0 4px}.tramos ul{margin:4px 0;padding-left:20px}
+.warn{color:var(--muted);font-size:13px}
+.actions{margin-top:14px}
+.tools button.x{background:none;border:1px solid var(--line);color:var(--bad);border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer}
+.chart{min-height:140px;margin:6px 0 14px}.sub{font-size:16px;margin:18px 0 6px}
+#aprende dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px}
+#aprende dt{font-weight:700;margin-top:12px}#aprende dd{margin:2px 0 0;color:#374151;font-size:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+.hide{display:none!important}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}#aprende dl{grid-template-columns:1fr}.hero h1{font-size:25px}.top .in{gap:6px;padding:8px 14px}.wrap{padding:16px 14px 30px}.card{padding:16px}td,th{padding:9px 7px}}
+@media print{.top,.filter,.btn,.star,.tools{display:none!important}.tab{display:block!important}body{background:#fff;font-size:12px}.card{box-shadow:none;break-inside:avoid}#empresas{break-before:page}.kpis{grid-template-columns:repeat(4,1fr)}}
+#h-kpis{margin:16px 0 6px}
+@media print{.tw{overflow:visible}td,th{padding:6px 5px;font-size:11px}.card{padding:14px}}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#aprende">Aprende</a></nav></div></header>
+<main class="wrap">
+<section id="resumen" class="tab" data-tab>
+<div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
+<p class="lede">Cuatro gigantes tecnológicos entre las acciones más seguidas en Robinhood y eToro. Según los analistas, <b>Microsoft</b> tiene el mayor potencial de alza y <b>Alphabet</b> el riesgo más alto de las cuatro.</p>
+<p class="note">Precios al cierre del 17 de diciembre de 2026 · Información educativa, no es asesoría financiera</p></div>
+<div class="filter"><label for="f">Ver</label><select id="f"><option value="">Las 4 empresas</option><option value="rh">Robinhood: Top 100 más populares</option><option value="rhi">Robinhood: Investor Index top 5</option><option value="etoro">eToro: 10 más tenidas</option><option value="fav">★ Mis favoritas</option></select><a class="btn ghost" href="radar-acciones.pdf">Descargar PDF</a></div>
 <div class="kpis">
-<div class="kpi"><div class="l">Mayor potencial (alza al objetivo)</div><div class="v">MU +60,4%</div></div>
-<div class="kpi"><div class="l">Mayor consenso de compra</div><div class="v">TSM 100%</div></div>
-<div class="kpi"><div class="l">Menor índice de riesgo</div><div class="v">MU 21</div></div>
+<div class="card kpi"><span>Mayor potencial</span><b class="ok">+43,4%</b><small>Microsoft (MSFT)</small></div>
+<div class="card kpi"><span>Mayor consenso de compra</span><b>97%</b><small>Microsoft (MSFT)</small></div>
+<div class="card kpi"><span>Menor riesgo</span><b class="ok">9<em>/100</em></b><small>Amazon (AMZN)</small></div>
+<div class="card kpi"><span>Mayor riesgo</span><b class="bad">40<em>/100</em></b><small>Alphabet (GOOGL)</small></div>
 </div>
-<h2>Mapa de potencial vs. riesgo</h2>
-<p class="warn">Arriba a la izquierda: más alza esperada con menos riesgo. Tamaño del punto: número de analistas.</p>
-<svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" font-size="10"><line x1="50" x2="660" y1="300.0" y2="300.0" stroke="#e5e5e5"/><text x="44" y="303.0" text-anchor="end" fill="#666">0%</text><line x1="50" x2="660" y1="258.8571428571429" y2="258.8571428571429" stroke="#e5e5e5"/><text x="44" y="261.8571428571429" text-anchor="end" fill="#666">10%</text><line x1="50" x2="660" y1="217.71428571428572" y2="217.71428571428572" stroke="#e5e5e5"/><text x="44" y="220.71428571428572" text-anchor="end" fill="#666">20%</text><line x1="50" x2="660" y1="176.57142857142858" y2="176.57142857142858" stroke="#e5e5e5"/><text x="44" y="179.57142857142858" text-anchor="end" fill="#666">30%</text><line x1="50" x2="660" y1="135.42857142857144" y2="135.42857142857144" stroke="#e5e5e5"/><text x="44" y="138.42857142857144" text-anchor="end" fill="#666">40%</text><line x1="50" x2="660" y1="94.28571428571428" y2="94.28571428571428" stroke="#e5e5e5"/><text x="44" y="97.28571428571428" text-anchor="end" fill="#666">50%</text><line x1="50" x2="660" y1="53.14285714285717" y2="53.14285714285717" stroke="#e5e5e5"/><text x="44" y="56.14285714285717" text-anchor="end" fill="#666">60%</text><line x1="50" x2="660" y1="12.0" y2="12.0" stroke="#e5e5e5"/><text x="44" y="15.0" text-anchor="end" fill="#666">70%</text><text x="50.0" y="314" text-anchor="middle" fill="#666">0</text><text x="172.0" y="314" text-anchor="middle" fill="#666">20</text><text x="294.0" y="314" text-anchor="middle" fill="#666">40</text><text x="416.0" y="314" text-anchor="middle" fill="#666">60</text><text x="538.0" y="314" text-anchor="middle" fill="#666">80</text><text x="660.0" y="314" text-anchor="middle" fill="#666">100</text><line x1="355.0" x2="355.0" y1="12" y2="300" stroke="#999" stroke-dasharray="3 3"/><text x="355.0" y="334" text-anchor="middle" fill="#444">Índice de riesgo (0 a 100) →</text><text transform="translate(12,156.0) rotate(-90)" text-anchor="middle" fill="#444">Alza al objetivo →</text><g data-p="" data-t="MU"><circle cx="178.1" cy="51.49714285714285" r="9.7" fill="#3b6fd8" fill-opacity=".75"/><text x="190.7932802122726" y="54.99714285714285" font-weight="bold" fill="#222">MU</text></g><g data-p="rh" data-t="TSM"><circle cx="190.3" cy="69.6" r="6.6" fill="#3b6fd8" fill-opacity=".75"/><text x="199.87770876399966" y="73.1" font-weight="bold" fill="#222">TSM</text></g><g data-p="rhi" data-t="SPCX"><circle cx="324.5" cy="77.00571428571428" r="9.7" fill="#3b6fd8" fill-opacity=".75"/><text x="337.1932802122726" y="80.50571428571428" font-weight="bold" fill="#222">SPCX</text></g><g data-p="rh rhi etoro" data-t="NVDA"><circle cx="373.3" cy="90.17142857142858" r="10.8" fill="#3b6fd8" fill-opacity=".75"/><text x="387.0974354758472" y="93.67142857142858" font-weight="bold" fill="#222">NVDA</text></g></svg>
-<h2>Comparativa</h2>
-<div class="tw"><table><thead><tr><th>Ticker</th><th>Empresa</th><th>Precio</th><th>Objetivo</th><th>Alza</th><th>Compra</th><th>1 mes</th><th>6 meses</th><th>Riesgo</th></tr></thead><tbody><tr data-p="" data-t="MU"><td>MU</td><td>Micron</td><td>$841,57</td><td>$1.350,00</td><td class="ok">+60,4%</td><td>89%</td><td class="">—</td><td class="">—</td><td class="ok">21</td></tr><tr data-p="rh" data-t="TSM"><td>TSM</td><td>TSMC</td><td>$357,07</td><td>$557,00</td><td class="ok">+56,0%</td><td>100%</td><td class="bad">-1,5%</td><td class="bad">-22,7%</td><td class="ok">23</td></tr><tr data-p="rhi" data-t="SPCX"><td>SPCX</td><td>SpaceX</td><td>$152,41</td><td>$235,00</td><td class="ok">+54,2%</td><td>77%</td><td class="">—</td><td class="">—</td><td class="mid">45</td></tr><tr data-p="rh rhi etoro" data-t="NVDA"><td>NVDA</td><td>NVIDIA</td><td>$137,77</td><td>$208,00</td><td class="ok">+51,0%</td><td>82%</td><td class="bad">-8,7%</td><td class="bad">-34,6%</td><td class="mid">53</td></tr></tbody></table></div>
-<section id="herramientas" class="tools">
-<h2 class="pb">Calculadora de compra</h2>
-<p class="warn">El tipo de cambio de referencia es aprox. al 15 dic 2026; cámbialo por el de tu app. Te dice cuántas acciones comprar para que, si la acción cae hasta tu stop-loss, no pierdas más del porcentaje de tu capital que elegiste. Reglas generales de manejo de riesgo, no una recomendación.</p>
-<div class="grid">
+<div class="card"><h3>Mapa de potencial vs. riesgo</h3><p class="muted">Lo ideal está arriba a la izquierda: más alza esperada con menos riesgo. El tamaño del punto indica cuántos analistas la siguen y el color, su nivel de riesgo.</p><svg viewBox="0 0 700 330" width="100%" role="img" aria-label="Mapa de alza esperada contra índice de riesgo" font-family="inherit" font-size="11"><rect x="54.0" y="16" width="311.0" height="270" fill="#12805c" fill-opacity=".05"/><rect x="365.0" y="16" width="311.0" height="270" fill="#c4314b" fill-opacity=".05"/><text x="66.44" y="30" fill="#12805c" font-weight="600">Menos riesgo</text><text x="663.56" y="30" text-anchor="end" fill="#c4314b" font-weight="600">Más riesgo</text><line x1="54" x2="676" y1="286.0" y2="286.0" stroke="#e6e9f0"/><text x="46" y="290.0" text-anchor="end" fill="#6b7280">0%</text><line x1="54" x2="676" y1="247.42857142857144" y2="247.42857142857144" stroke="#e6e9f0"/><text x="46" y="251.42857142857144" text-anchor="end" fill="#6b7280">10%</text><line x1="54" x2="676" y1="208.85714285714286" y2="208.85714285714286" stroke="#e6e9f0"/><text x="46" y="212.85714285714286" text-anchor="end" fill="#6b7280">20%</text><line x1="54" x2="676" y1="170.28571428571428" y2="170.28571428571428" stroke="#e6e9f0"/><text x="46" y="174.28571428571428" text-anchor="end" fill="#6b7280">30%</text><line x1="54" x2="676" y1="131.71428571428572" y2="131.71428571428572" stroke="#e6e9f0"/><text x="46" y="135.71428571428572" text-anchor="end" fill="#6b7280">40%</text><line x1="54" x2="676" y1="93.14285714285714" y2="93.14285714285714" stroke="#e6e9f0"/><text x="46" y="97.14285714285714" text-anchor="end" fill="#6b7280">50%</text><line x1="54" x2="676" y1="54.571428571428584" y2="54.571428571428584" stroke="#e6e9f0"/><text x="46" y="58.571428571428584" text-anchor="end" fill="#6b7280">60%</text><line x1="54" x2="676" y1="16.0" y2="16.0" stroke="#e6e9f0"/><text x="46" y="20.0" text-anchor="end" fill="#6b7280">70%</text><text x="54.0" y="304" text-anchor="middle" fill="#6b7280">0</text><text x="178.4" y="304" text-anchor="middle" fill="#6b7280">20</text><text x="302.8" y="304" text-anchor="middle" fill="#6b7280">40</text><text x="427.2" y="304" text-anchor="middle" fill="#6b7280">60</text><text x="551.6" y="304" text-anchor="middle" fill="#6b7280">80</text><text x="676.0" y="304" text-anchor="middle" fill="#6b7280">100</text><text x="365.0" y="324" text-anchor="middle" fill="#374151">Índice de riesgo (0 a 100)</text><text transform="translate(14,151.0) rotate(-90)" text-anchor="middle" fill="#374151">Alza esperada</text><g data-p="rh etoro" data-t="GOOGL"><circle cx="302.8" cy="130.17142857142858" r="13.2" fill="#c27c0e" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="320.9554175279993" y="134.17142857142858" font-weight="700" fill="#111827" font-size="12">GOOGL</text></g><g data-p="rh etoro" data-t="MSFT"><circle cx="172.18" cy="118.6" r="13.0" fill="#12805c" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="190.22272674466362" y="122.6" font-weight="700" fill="#111827" font-size="12">MSFT</text></g><g data-p="rh rhi etoro" data-t="AMZN"><circle cx="109.97999999999999" cy="181.0857142857143" r="13.4" fill="#12805c" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="128.3556355658343" y="185.0857142857143" font-weight="700" fill="#111827" font-size="12">AMZN</text></g><g data-p="rh etoro" data-t="META"><circle cx="253.04" cy="205.77142857142857" r="13.4" fill="#12805c" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="271.4156355658343" y="209.77142857142857" font-weight="700" fill="#111827" font-size="12">META</text></g></svg></div>
+<div class="card"><h3>Comparativa</h3><div class="tw"><table><thead><tr><th>Empresa</th><th>Precio</th><th>Objetivo</th><th>Alza</th><th>Compra</th><th>1 mes</th><th>6 meses</th><th>Riesgo</th></tr></thead><tbody><tr data-p="rh etoro" data-t="MSFT"><td><span class="tk">MSFT</span> Microsoft</td><td>$439,20</td><td>$630,00</td><td class="ok b">+43,4%</td><td>97%</td><td class="bad">-13,6%</td><td class="ok">+15,8%</td><td><span class="pill ok">Bajo · 19</span></td></tr><tr data-p="rh etoro" data-t="GOOGL"><td><span class="tk">GOOGL</span> Alphabet</td><td>$279,92</td><td>$393,00</td><td class="ok b">+40,4%</td><td>84%</td><td class="bad">-0,9%</td><td class="bad">-23,9%</td><td><span class="pill mid">Medio · 40</span></td></tr><tr data-p="rh rhi etoro" data-t="AMZN"><td><span class="tk">AMZN</span> Amazon</td><td>$259,43</td><td>$330,00</td><td class="ok b">+27,2%</td><td>97%</td><td class="bad">-3,1%</td><td class="ok">+6,2%</td><td><span class="pill ok">Bajo · 9</span></td></tr><tr data-p="rh etoro" data-t="META"><td><span class="tk">META</span> Meta Platforms</td><td>$703,80</td><td>$850,00</td><td class="ok b">+20,8%</td><td>89%</td><td class="ok">+14,2%</td><td class="ok">+21,9%</td><td><span class="pill ok">Bajo · 32</span></td></tr></tbody></table></div></div>
+</section>
+<section id="empresas" class="tab" data-tab><div class="head"><h2>Empresas</h2><p>Potencial y riesgo de cada una. Marca con ★ tus favoritas para filtrarlas en el Resumen.</p></div>
+<div class="cards"><article class="card co" data-p="rh etoro" data-t="MSFT">
+<h3><span class="tk big">MSFT</span> Microsoft</h3>
+<div class="tags"><span class="tag">Software / nube</span><span class="tag">Robinhood #5</span><span class="tag">eToro top 10</span></div>
+<div class="stats"><div><span>Precio</span><b>$439,20</b></div><div><span>Objetivo</span><b>$630,00</b></div><div><span>Alza</span><b class="ok">+43,4%</b></div></div>
+<div class="meter"><div class="ml"><span>Analistas</span><span>31 comprar · 1 mantener · 0 vender</span></div><div class="bar3"><i class="g" style="width:96.9%"></i><i class="y" style="width:3.1%"></i><i class="r" style="width:0.0%"></i></div></div>
+<div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="ok">Bajo · 19/100</span></div><div class="track"><i style="width:19%;background:#12805c"></i></div></div>
+<div class="pr up"><b>Potencial</b><p>Casi unanimidad: 31 analistas recomiendan compra y solo 1 mantener.</p></div>
+<div class="pr down"><b>Riesgo</b><p>Bajó ~14% en el último mes; el gasto masivo en centros de datos de IA presiona márgenes.</p></div>
+</article><article class="card co" data-p="rh etoro" data-t="GOOGL">
+<h3><span class="tk big">GOOGL</span> Alphabet</h3>
+<div class="tags"><span class="tag">Internet / IA</span><span class="tag">Robinhood #2</span><span class="tag">eToro top 10</span></div>
+<div class="stats"><div><span>Precio</span><b>$279,92</b></div><div><span>Objetivo</span><b>$393,00</b></div><div><span>Alza</span><b class="ok">+40,4%</b></div></div>
+<div class="meter"><div class="ml"><span>Analistas</span><span>27 comprar · 5 mantener · 0 vender</span></div><div class="bar3"><i class="g" style="width:84.4%"></i><i class="y" style="width:15.6%"></i><i class="r" style="width:0.0%"></i></div></div>
+<div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="mid">Medio · 40/100</span></div><div class="track"><i style="width:40%;background:#c27c0e"></i></div></div>
+<div class="pr up"><b>Potencial</b><p>27 de 32 analistas recomiendan compra; su objetivo mediano está muy por encima del precio.</p></div>
+<div class="pr down"><b>Riesgo</b><p>Cayó cerca de 24% en 6 meses; la búsqueda enfrenta competencia de asistentes de IA y procesos antimonopolio.</p></div>
+</article><article class="card co" data-p="rh rhi etoro" data-t="AMZN">
+<h3><span class="tk big">AMZN</span> Amazon</h3>
+<div class="tags"><span class="tag">Comercio / nube</span><span class="tag">Robinhood #6</span><span class="tag">Robinhood Index top 5</span><span class="tag">eToro top 10</span></div>
+<div class="stats"><div><span>Precio</span><b>$259,43</b></div><div><span>Objetivo</span><b>$330,00</b></div><div><span>Alza</span><b class="ok">+27,2%</b></div></div>
+<div class="meter"><div class="ml"><span>Analistas</span><span>32 comprar · 1 mantener · 0 vender</span></div><div class="bar3"><i class="g" style="width:97.0%"></i><i class="y" style="width:3.0%"></i><i class="r" style="width:0.0%"></i></div></div>
+<div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="ok">Bajo · 9/100</span></div><div class="track"><i style="width:9%;background:#12805c"></i></div></div>
+<div class="pr up"><b>Potencial</b><p>AWS aceleró a 39% de crecimiento anual en el último trimestre.</p></div>
+<div class="pr down"><b>Riesgo</b><p>Planea ~$220.000M de inversión en capital este año, lo que presiona el flujo de caja.</p></div>
+</article><article class="card co" data-p="rh etoro" data-t="META">
+<h3><span class="tk big">META</span> Meta Platforms</h3>
+<div class="tags"><span class="tag">Internet / IA</span><span class="tag">Robinhood #8</span><span class="tag">eToro top 10</span></div>
+<div class="stats"><div><span>Precio</span><b>$703,80</b></div><div><span>Objetivo</span><b>$850,00</b></div><div><span>Alza</span><b class="ok">+20,8%</b></div></div>
+<div class="meter"><div class="ml"><span>Analistas</span><span>34 comprar · 4 mantener · 0 vender</span></div><div class="bar3"><i class="g" style="width:89.5%"></i><i class="y" style="width:10.5%"></i><i class="r" style="width:0.0%"></i></div></div>
+<div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="ok">Bajo · 32/100</span></div><div class="track"><i style="width:32%;background:#12805c"></i></div></div>
+<div class="pr up"><b>Potencial</b><p>Subió 22% en 6 meses y 14% en el último mes; 34 analistas recomiendan compra.</p></div>
+<div class="pr down"><b>Riesgo</b><p>Gasto elevado en IA y escrutinio regulatorio sobre privacidad y publicidad.</p></div>
+</article></div></section>
+<section id="comprar" class="tab tools" data-tab><div class="head"><h2>¿Cuántas acciones comprar?</h2><p>Calcula el tamaño de tu compra para que, si la acción cae hasta tu stop-loss, solo pierdas el porcentaje de tu capital que elijas.</p></div>
+<div class="card"><fieldset><legend>Tu capital</legend><div class="grid">
  <label>Moneda de tu capital<select id="c-mon"><option value="USD">Dólares (USD)</option><option value="CLP">Pesos chilenos (CLP)</option></select></label>
  <label>Capital total para invertir<input id="c-cap" type="number" min="0" step="100" value="10000"></label>
  <label class="clp">Tipo de cambio (CLP por USD)<input id="c-tc" type="number" min="1" step="1" value="1016"></label>
  <label class="clp">Spread de conversión (CLP por dólar)<input id="c-spread" type="number" min="0" step="0.5" value="8"></label>
  <label>Riesgo máximo por operación (% del capital)<input id="c-riesgo" type="number" min="0.1" max="10" step="0.1" value="1"></label>
+</div></fieldset><fieldset><legend>La acción</legend><div class="grid">
  <label>Acción<select id="c-tk"></select></label>
  <label>Precio de entrada (USD)<input id="c-precio" type="number" min="0" step="0.01"></label>
  <label>Stop-loss (% bajo la entrada)<input id="c-stop" type="number" min="1" max="50" step="0.5"></label>
  <label>Precio objetivo (USD)<input id="c-obj" type="number" min="0" step="0.01"></label>
  <label>Tope por posición (% del capital)<input id="c-tope" type="number" min="1" max="100" step="1"></label>
+</div></fieldset><fieldset><legend>Costos</legend><div class="grid">
  <label>Comisión (% del monto, compra y venta)<input id="c-compct" type="number" min="0" step="0.05" value="0.3"></label>
  <label>Comisión fija por operación (USD)<input id="c-com" type="number" min="0" step="0.5" value="0"></label>
  <label class="chk"><input id="c-frac" type="checkbox"> Permitir fracciones de acción</label>
-</div>
-<p class="warn" id="c-sug"></p>
-<div class="res" id="c-res"></div>
-<div class="plan" id="c-plan"></div>
-<div class="tramos" id="c-tramos"></div>
-<button id="c-add" type="button">Agregar a Mi cartera</button>
-
-<h2>Asistente de venta</h2>
-<p class="warn">Según cuántas acciones tienes, a qué precio las compraste y el precio actual, sugiere cuántas vender y dónde dejar el stop-loss.</p>
-<div class="grid">
+</div></fieldset><p class="hint" id="c-sug"></p></div>
+<div class="card"><h3>Resultado</h3><div class="res" id="c-res"></div><div class="plan" id="c-plan"></div><div class="tramos" id="c-tramos"></div><div class="actions"><button class="btn" id="c-add" type="button">Agregar a Mi cartera</button></div></div>
+<p class="warn">El tipo de cambio de referencia es aprox. al 15 dic 2026; cámbialo por el de tu app. Reglas generales de manejo de riesgo, no una recomendación.</p></section>
+<section id="vender" class="tab tools" data-tab><div class="head"><h2>¿Cuánto vender?</h2><p>Según tus acciones, tu precio de compra y el precio actual, te sugiere cuántas vender y dónde dejar el stop-loss.</p></div>
+<div class="card"><fieldset><legend>Tu posición</legend><div class="grid">
  <label>Acción<select id="v-tk"></select></label>
  <label>Acciones que tienes<input id="v-n" type="number" min="0" step="1" value="10"></label>
  <label>Precio promedio de compra (USD)<input id="v-costo" type="number" min="0" step="0.01"></label>
  <label>Precio actual (USD)<input id="v-precio" type="number" min="0" step="0.01"></label>
+</div></fieldset><fieldset><legend>Tus reglas</legend><div class="grid">
  <label>Stop-loss (% bajo la compra)<input id="v-stop" type="number" min="1" max="50" step="0.5"></label>
  <label>Precio objetivo (USD)<input id="v-obj" type="number" min="0" step="0.01"></label>
  <label>Capital total (USD, para revisar el peso)<input id="v-cap" type="number" min="0" step="100" value="10000"></label>
  <label>Tope por posición (% del capital)<input id="v-tope" type="number" min="1" max="100" step="1"></label>
-</div>
-<div class="res" id="v-res"></div>
-
-<h2>Mi cartera</h2>
-<p class="warn">Se guarda solo en este navegador (nadie más la ve). Usa el precio del 17 dic 2026 salvo que escribas el precio actual.</p>
-<div class="grid">
+</div></fieldset></div>
+<div class="card"><h3>Sugerencia</h3><div class="res" id="v-res"></div></div></section>
+<section id="cartera" class="tab tools" data-tab><div class="head"><h2>Mi cartera</h2><p>Se guarda solo en este navegador (nadie más la ve). Usa el precio del 17 dic 2026 salvo que escribas el precio actual.</p></div>
+<div class="card"><h3>Agregar posición</h3><div class="grid">
  <label>Acción<select id="p-tk"></select></label>
  <label>Acciones<input id="p-n" type="number" min="0" step="1"></label>
  <label>Precio de compra (USD)<input id="p-costo" type="number" min="0" step="0.01"></label>
  <label>Precio actual (opcional)<input id="p-actual" type="number" min="0" step="0.01"></label>
-</div>
-<button id="p-add" type="button">Agregar posición</button>
-<div class="tw"><table id="p-tabla"><thead><tr><th>Ticker</th><th>Acciones</th><th>Compra</th><th>Actual</th><th>Valor</th><th>Resultado</th><th>Peso</th><th>Sugerencia</th><th></th></tr></thead><tbody></tbody></table></div>
-<p class="warn" id="p-total"></p>
-</section>
-<section id="historial" class="tools">
-<h2 class="pb">Historial por mes</h2>
-<p class="warn">Elige un mes para ver cómo le fue a cada acción. "Rendimiento" compara el cierre del mes con el cierre del mes anterior. Meses completos de enero 2025 a octubre 2026; SpaceX cotiza desde junio 2026.</p>
+</div><div class="actions"><button class="btn" id="p-add" type="button">Agregar posición</button></div></div>
+<div class="card"><div class="tw"><table id="p-tabla"><thead><tr><th>Ticker</th><th>Acciones</th><th>Compra</th><th>Actual</th><th>Valor</th><th>Resultado</th><th>Peso</th><th>Sugerencia</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="p-total"></p></div></section>
+<section id="historial" class="tab tools" data-tab>
+<div class="head"><h2>Historial por mes</h2></div><div class="card">
+<p class="warn">Elige un mes para ver cómo le fue a cada acción. "Rendimiento" compara el cierre del mes con el cierre del mes anterior. Meses completos de enero 2025 a octubre 2026.</p>
 <div class="grid">
  <label>Mes<select id="h-mes"></select></label>
  <label>Acción para el gráfico de precio<select id="h-tk"></select></label>
@@ -94,10 +192,11 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th{color:#666}
 <div id="h-linea" class="chart"></div>
 <div class="tw"><table id="h-tabla"><thead><tr><th>Ticker</th><th>Apertura</th><th>Cierre</th><th>Máximo</th><th>Mínimo</th><th>Rendimiento</th><th>Rango del mes</th><th>Desde ese cierre hasta hoy</th></tr></thead><tbody></tbody></table></div>
 <p class="warn">"Rango del mes" es la distancia entre el máximo y el mínimo dividida por la apertura: mientras más alto, más se movió. "Desde ese cierre hasta hoy" usa el precio del 17 dic 2026. Fuente: statmuse.com.</p>
-</section>
-<section id="aprende" class="tools">
-<h2 class="pb">Aprende: conceptos clave</h2>
-<p class="warn">Lo básico para usar la calculadora y entender las órdenes que ofrecen las apps de inversión.</p>
+</div></section>
+
+<section id="aprende" class="tab" data-tab>
+<div class="head"><h2>Aprende</h2><p>Conceptos clave para usar la calculadora y entender las órdenes de las apps de inversión.</p></div><div class="card">
+
 <dl>
 <dt>Orden de mercado</dt><dd>Compra o vende de inmediato al mejor precio disponible. Es rápida, pero no controlas el precio exacto.</dd>
 <dt>Orden límite</dt><dd>Compra solo a tu precio o más barato (o vende a tu precio o más caro). Controlas el precio, pero puede no ejecutarse.</dd>
@@ -112,15 +211,20 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th{color:#666}
 <dt>Diversificación y rebalanceo</dt><dd>No concentrar demasiado en una sola acción, y vender parte de la que creció mucho para volver a tu peso objetivo.</dd>
 <dt>Precio objetivo de analistas</dt><dd>Lo que los analistas creen que valdrá la acción en unos 12 meses. Es una opinión, no una garantía.</dd>
 </dl>
-</section>
+</div><div class="card"><h3>Metodología y fuentes</h3>
+<p><b>Alza:</b> precio objetivo mediano de los analistas (últimos 3 meses) dividido entre el precio actual, menos 1.</p>
+<p><b>Índice de riesgo (0 a 100):</b> la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo).</p>
+<p class="muted">Fuentes: precios de stockscan.io (Robinhood Top 100, cierre 17 dic 2026); objetivos y recomendaciones de price-target.com (17 dic 2026); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>
 
-<h2 class="pb">Potenciales y riesgos por acción</h2>
-<div class="cards"><div class="card" data-p="" data-t="MU"><h3>Micron (MU)</h3><div><span class="tag">Semiconductores / memoria</span></div><p><b class="ok">Potencial:</b> La demanda de memoria para IA impulsa el sector; 25 de 28 analistas recomiendan compra.</p><p><b class="bad">Riesgo:</b> El negocio de memoria es cíclico: los precios pueden caer con fuerza cuando la oferta alcanza a la demanda.</p></div><div class="card" data-p="rh" data-t="TSM"><h3>TSMC (TSM)</h3><div><span class="tag">Semiconductores</span><span class="tag">Robinhood #7</span></div><p><b class="ok">Potencial:</b> Fabricante dominante de chips avanzados; todos los analistas con calificación (13) recomiendan compra.</p><p><b class="bad">Riesgo:</b> Cayó ~23% en 6 meses; riesgo geopolítico por su concentración en Taiwán.</p></div><div class="card" data-p="rhi" data-t="SPCX"><h3>SpaceX (SPCX)</h3><div><span class="tag">Espacio / telecom</span><span class="tag">Robinhood Index top 5</span></div><p><b class="ok">Potencial:</b> Starlink tiene 13,6 millones de suscriptores de pago; se espera crecimiento alto de ingresos.</p><p><b class="bad">Riesgo:</b> Salió a bolsa en junio con una valoración de $1,77 billones; se espera flujo de caja libre negativo y tiene poca historia en bolsa.</p></div><div class="card" data-p="rh rhi etoro" data-t="NVDA"><h3>NVIDIA (NVDA)</h3><div><span class="tag">Semiconductores / IA</span><span class="tag">Robinhood #4</span><span class="tag">Robinhood Index top 5</span><span class="tag">eToro top 10</span></div><p><b class="ok">Potencial:</b> Sus ingresos se duplicaron a $115.800M en el último trimestre; 32 de 39 analistas recomiendan compra.</p><p><b class="bad">Riesgo:</b> Cayó ~35% en 6 meses tras la renuncia de su CEO el 12 de noviembre (fue restituido el 23); alta volatilidad.</p></div></div>
-<h2>Metodología y fuentes</h2>
-<p><b>Alza</b>: precio objetivo mediano de los analistas (últimos 3 meses) dividido entre el precio actual, menos 1.</p>
-<p><b>Índice de riesgo</b> (0 a 100): la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo). SpaceX y Micron no tienen dato de 6 meses, así que solo cuenta el desacuerdo.</p>
-<p>Fuentes: precios y cambios de stockscan.io (Robinhood Top 100, cierre 17 dic 2026; SpaceX y Micron de price-target.com); objetivos y recomendaciones de price-target.com (17 dic 2026); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 acciones más tenidas en eToro al cierre del 2T 2026 (comunicado de eToro, 6 jul 2026). Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p>
-<p class="warn">Generado el 18 de diciembre de 2026.</p></div>
-<script>window.rxFav=()=>{try{return JSON.parse(localStorage.getItem('radar-favoritas'))||[]}catch(e){return []}};window.rxFiltrar=()=>{const v=document.getElementById('f').value,fav=window.rxFav();document.querySelectorAll('[data-p]').forEach(n=>n.classList.toggle('hide',v==='fav'?!fav.includes(n.dataset.t):(!!v&&!n.dataset.p.split(' ').includes(v))))};document.getElementById('f').addEventListener('change',window.rxFiltrar)</script>
+<footer class="foot">Generado el 18 de diciembre de 2026 · Información educativa, no es asesoría financiera.</footer>
+</main>
+<script>
+window.rxFav=()=>{try{return JSON.parse(localStorage.getItem('radar-favoritas'))||[]}catch(e){return []}};
+window.rxFiltrar=()=>{const v=document.getElementById('f').value,fav=window.rxFav();document.querySelectorAll('[data-p]').forEach(n=>n.classList.toggle('hide',v==='fav'?!fav.includes(n.dataset.t):(!!v&&!n.dataset.p.split(' ').includes(v))))};
+document.getElementById('f').addEventListener('change',window.rxFiltrar);
+(()=>{const tabs=[...document.querySelectorAll('[data-tab]')],links=[...document.querySelectorAll('#nav a')];
+const show=()=>{const id=(location.hash||'#resumen').slice(1);const t=tabs.find(x=>x.id===id)||tabs[0];tabs.forEach(x=>x.classList.toggle('on',x===t));links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+t.id));window.dispatchEvent(new Event('resize'));};
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});show();})();
+</script>
 <script src="app.js"></script><script src="hist.js"></script>
 </body></html>
