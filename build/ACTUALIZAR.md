@@ -9,19 +9,17 @@ y escribe `index.html`, `acciones.json` e `historial.json` en la raíz.
 
 ## Actualización diaria (después del cierre de EE.UU.)
 
-Para cada ticker de `SELECCION`, actualizar en `build/acciones_full.json`:
-
-| Campo | Fuente |
-|---|---|
-| `precio`, `cap_mercado_miles_millones`, `cambio_1m_pct`, `cambio_6m_pct`, `rank_robinhood_top100` | https://stockscan.io/100-popular-stocks-robinhood |
-| `objetivo_mediano`, `analistas_con_objetivo`, `compra`, `mantener`, `venta` | https://price-target.com/ai/ (páginas de Meta, Alphabet, Microsoft y Amazon) |
-| `fecha_precio` | fecha del cierre usado (AAAA-MM-DD) |
-
-Si un dato no está disponible, dejar el valor anterior. Si `potencial` o `riesgo` (textos) quedaron desactualizados por noticias importantes, reescribirlos en una oración corta y factual.
-
-## Al empezar un mes nuevo
-
-Agregar a `build/historial_full.json` el mes que acaba de terminar para cada ticker (fuente: statmuse.com, por ejemplo https://www.statmuse.com/money/ask/microsoft-monthly). Solo meses completos.
+1. `python3 build/actualizar_precios.py` (lee statmuse.com, que responde a descargas directas):
+   - `precio`, `fecha_precio`, `cambio_1m_pct` (últimos 30 días) y `cambio_6m_pct` de cada ticker de `SELECCION`; `cap_mercado_miles_millones` se ajusta en proporción al precio.
+   - Precio del S&P 500 (SPY) en `historial_full.json`.
+   - Meses completos que falten en `historial_full.json` (selección y SPY).
+   - Dólar en pesos (`build/mercado.json`), que usa la calculadora.
+   - Antes de cambiar precios guarda la foto anterior en `build/anterior.json` para la franja "Qué cambió".
+   - Si una página no responde o no trae un cierre más nuevo, deja el valor anterior. Imprime la lista de cambios ("ninguno" si no hubo).
+2. Objetivo mediano y recomendaciones (`objetivo_mediano`, `analistas_con_objetivo`, `compra`, `mantener`, `venta`) desde https://price-target.com/ai/ con WebFetch (curl recibe el bloqueo de Cloudflare). Solo cambiarlos si la página muestra el precio del mismo cierre que `fecha_precio` (si trae un precio distinto, es una copia vieja).
+3. `rank_robinhood_top100` desde https://stockscan.io/100-popular-stocks-robinhood con WebFetch, solo si la página trae precios del mismo cierre.
+4. Noticias (`build/noticias.json`): 2 titulares recientes por empresa (WebSearch + WebFetch para confirmar fecha). Cada uno: `fecha`, `titulo` (una oración factual en español, sin recomendaciones), `fuente`, `url`. Cambiar `actualizado`.
+5. Si `potencial` o `riesgo` (textos) citan cifras que cambiaron (por ejemplo "cayó 24% en 6 meses"), corregirlas.
 
 ## Publicar
 
@@ -33,7 +31,7 @@ Agregar a `build/historial_full.json` el mes que acaba de terminar para cada tic
 
 Una vez por semana, o cuando una fecha de resultados ya pasó: actualizar la próxima fecha de resultados de cada empresa (marcar `confirmado: true` cuando la empresa la anuncie) y el dividendo trimestral si cambió. Cambiar `actualizado` a la fecha del día.
 
-El S&P 500 (`indice` en `build/historial_full.json`) se actualiza igual que las acciones: precio de SPY desde stockscan.io y meses completos desde statmuse.com (spy-monthly).
+El S&P 500 (`indice` en `build/historial_full.json`) lo actualiza `actualizar_precios.py`.
 
 ## Alertas (`build/alertas.json`)
 
@@ -42,4 +40,4 @@ Reglas para avisar a Oscar en su celular:
 1. Una acción de la selección sube o baja más de `movimiento_diario_pct` % en el día.
 2. El precio alcanza o supera el precio objetivo mediano de los analistas.
 3. Faltan `aviso_resultados_dias` días o menos para sus resultados.
-4. Si `posiciones` tiene datos de Oscar para un ticker (`{"precio_compra": 0, "stop": 0, "objetivo": 0, "acciones": 0}`): el precio toca su stop-loss o su objetivo.
+4. Si `posiciones` tiene datos de Oscar (él puede generarlos en Mi cartera con "Generar texto para alertas") para un ticker (`{"precio_compra": 0, "stop": 0, "objetivo": 0, "acciones": 0}`): el precio toca su stop-loss o su objetivo.

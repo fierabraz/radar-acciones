@@ -64,6 +64,13 @@ def tags(a):
     if a['robinhood_investor_index_top5']: t.append('Robinhood Index top 5')
     if a['etoro_top10_mas_tenidas']: t.append('eToro top 10')
     return ''.join(f'<span class="tag">{e(x)}</span>' for x in t)
+_nt=json.load(open(P('noticias.json'))) if os.path.exists(P('noticias.json')) else {'noticias':{}}
+def noticias(a):
+    l=_nt['noticias'].get(a['ticker'],[])[:3]
+    if not l: return ''
+    fc=lambda s:f"{int(s[8:])} {MESES[int(s[5:7])-1][:3]}"
+    li=''.join(f'<li><span class="muted">{fc(n["fecha"])} · {e(n["fuente"])}</span> <a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["titulo"])}</a></li>' for n in l)
+    return f'<div class="news"><b>Noticias recientes</b><ul>{li}</ul></div>'
 def card(a):
     tot=a['compra']+a['mantener']+a['venta']
     w=lambda n: f'{n/tot*100:.1f}%'
@@ -75,20 +82,27 @@ def card(a):
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="{riskcls(a["rk"])}">{risktxt(a["rk"])} · {a["rk"]}/100</span></div><div class="track"><i style="width:{a["rk"]}%;background:{RC[riskcls(a["rk"])]}"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>{e(a["potencial"])}</p></div>
 <div class="pr down"><b>Riesgo</b><p>{e(a["riesgo"])}</p></div>
+{noticias(a)}
 </article>'''
 cards=''.join(card(a) for a in ds)
 css=open(P('web.css')).read()
 extra=open(P('extra.html')).read()
 senal=open(P('senal.html')).read()
 proy=open(P('proy.html')).read()
-import shutil; shutil.copy(P('eventos.json'),O('eventos.json'))
-tools=open(P('tools_web.html')).read().replace('{FCORTA}',FCORTA)
+import shutil
+for _f in ['eventos.json','anterior.json']:
+    if os.path.exists(P(_f)): shutil.copy(P(_f),O(_f))
+_m=json.load(open(P('mercado.json'))) if os.path.exists(P('mercado.json')) else {}
+TC=round(_m.get('usd_clp',1016)); _tf=datetime.date.fromisoformat(_m.get('fecha_usd_clp','2026-12-15'))
+TCF=f"{_tf.day} {MESES[_tf.month-1][:3]} {_tf.year}"
+TCTXT=f"{TC:,}".replace(',','.')
+tools=open(P('tools_web.html')).read().replace('{FCORTA}',FCORTA).replace('value="1016"',f'value="{TC}"').replace('El tipo de cambio de referencia es aprox. al 15 dic 2026; cámbialo por el de tu app.',f'El tipo de cambio viene del dólar al cierre del {TCF} (${TCTXT} CLP) y se actualiza solo; cámbialo por el de tu app si es distinto.')
 hist=open(P('hist.html')).read().replace('{FCORTA}',FCORTA).replace('{HMES}',HMES).replace('<section id="historial" class="tools">','<section id="historial" class="tab tools" data-tab>').replace('<h2 class="pb">Historial por mes</h2>','<div class="head"><h2>Historial por mes</h2></div><div class="card">',1).replace('</section>','</div></section>')
 apr=open(P('aprende.html')).read().replace('<section id="aprende" class="tools">','<section id="aprende" class="tab" data-tab>').replace('<h2 class="pb">Aprende: conceptos clave</h2>','<div class="head"><h2>Aprende</h2><p>Conceptos clave para usar la calculadora y entender las órdenes de las apps de inversión.</p></div><div class="card">',1).replace('<p class="warn">Lo básico para usar la calculadora y entender las órdenes que ofrecen las apps de inversión.</p>','')
 apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y fuentes</h3>
 <p><b>Alza:</b> precio objetivo mediano de los analistas (últimos 3 meses) dividido entre el precio actual, menos 1.</p>
 <p><b>Índice de riesgo (0 a 100):</b> la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo).</p>
-<p class="muted">Fuentes: precios de stockscan.io (Robinhood Top 100, cierre {FCORTA}); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
+<p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre {FCORTA}); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
 <nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
@@ -96,7 +110,8 @@ page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
 <p class="lede">Cuatro gigantes tecnológicos entre las acciones más seguidas en Robinhood y eToro. Según los analistas, <b>{e(top["empresa"])}</b> tiene el mayor potencial de alza y <b>{e(risk["empresa"])}</b> el riesgo más alto de las cuatro.</p>
-<p class="note">Precios al cierre del {FECHA} · Información educativa, no es asesoría financiera</p></div>
+<p class="note">Precios al cierre del {FECHA} · Dólar ${TCTXT} CLP ({TCF}) · Información educativa, no es asesoría financiera</p></div>
+<div class="card" id="cambios"></div>
 <div class="filter"><label for="f">Ver</label><select id="f"><option value="">Las {N_TOP} empresas</option><option value="rh">Robinhood: Top 100 más populares</option><option value="rhi">Robinhood: Investor Index top 5</option><option value="etoro">eToro: 10 más tenidas</option><option value="fav">★ Mis favoritas</option></select><a class="btn ghost" href="radar-acciones.pdf">Descargar PDF</a></div>
 <div class="kpis">
 <div class="card kpi"><span>Mayor potencial</span><b class="ok">{pct(top["alza"])}</b><small>{e(top["empresa"])} ({top["ticker"]})</small></div>

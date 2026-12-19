@@ -1,0 +1,22 @@
+{
+ "actualizado": "2026-12-19",
+ "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa.",
+ "noticias": {
+  "META": [
+   {"fecha": "2026-12-17", "titulo": "Subió 4,2%: cumplió antes de tiempo su meta anual de capacidad en centros de datos y la IA en sus apps ayuda a los precios de publicidad.", "fuente": "TradingKey", "url": "https://www.tradingkey.com/news/market-movers/262353238-market-movers-meta-20261217"},
+   {"fecha": "2026-12-11", "titulo": "Saltó 5,4% al volver los compradores a tecnológicas tras la caída del día anterior por dudas sobre el financiamiento de centros de datos de IA.", "fuente": "StockStory", "url": "https://stockstory.org/us/stocks/nasdaq/meta/news/why-up-down/why-are-meta-shares-soaring-today"}
+  ],
+  "GOOGL": [
+   {"fecha": "2026-12-17", "titulo": "Subió cerca de 4,7% en un rebote amplio de acciones de tecnología e IA después de un mes de fuertes caídas.", "fuente": "StockStory", "url": "https://stockstory.org/us/stocks/nasdaq/googl/news/why-up-down/why-alphabet-stock-is-trading-up-today-2"},
+   {"fecha": "2026-12-14", "titulo": "Subió con el rebote de las acciones de IA; Google lanzó un agente Gemini gratuito y se informó de planes de chips TPU hasta 2029.", "fuente": "Benzinga", "url": "https://www.benzinga.com/node/64133954"}
+  ],
+  "MSFT": [
+   {"fecha": "2026-12-17", "titulo": "Subió 4,3% por compras de institucionales, avances de Azure y Copilot, alzas de precio objetivo y tasas de bonos más bajas.", "fuente": "TradingKey", "url": "https://www.tradingkey.com/news/market-movers/262353239-market-movers-msft-20261217"},
+   {"fecha": "2026-12-15", "titulo": "Tocó su mínimo en 19 semanas ($427,94), con una caída de 17% en cuatro semanas.", "fuente": "Trading Economics", "url": "https://tradingeconomics.com/msft:us/news/609876"}
+  ],
+  "AMZN": [
+   {"fecha": "2026-12-17", "titulo": "Subió cerca de 3,6% en el segundo día seguido de compras en acciones de EE.UU. tras un mes de caídas.", "fuente": "StockStory", "url": "https://stockstory.org/us/stocks/nasdaq/amzn/news/why-up-down/why-amazon-stock-is-trading-up-today"},
+   {"fecha": "2026-12-14", "titulo": "AWS creció 39% en el tercer trimestre, hasta $45.980 millones en ingresos.", "fuente": "TradingNews", "url": "https://www.tradingnews.com/news/amzn-holds-25381-as-aws-runs-39-and-the-anthropic-stake-tops-225b-270-usd-next"}
+  ]
+ }
+}

@@ -156,6 +156,15 @@
   $('p-tk').addEventListener('change', () => { $('p-costo').value = by[$('p-tk').value].precio; });
   $('c-add').addEventListener('click', () => { if (lastBuy && lastBuy.n > 0) { const l = load(); l.push(lastBuy); save(l); drawPort(); location.hash = '#cartera'; } });
   $('c-cap').addEventListener('input', drawPort);
+  $('p-alertas').addEventListener('click', () => {
+    const pos = {};
+    load().forEach((x) => { const p = pos[x.ticker] || (pos[x.ticker] = {acciones: 0, costo: 0}); p.acciones += x.n; p.costo += x.n * x.costo; });
+    const out = {};
+    Object.entries(pos).forEach(([t, p]) => { const a = by[t], pc = p.costo / p.acciones; out[t] = {precio_compra: +pc.toFixed(2), stop: +(pc * (1 - a.stopSug / 100)).toFixed(2), objetivo: a.objetivo_mediano, acciones: p.acciones}; });
+    const ta = $('alertas-txt'); ta.hidden = false;
+    ta.value = Object.keys(out).length ? 'Mis posiciones para las alertas del radar:\n' + JSON.stringify(out, null, 1) : 'Primero agrega tus posiciones arriba.';
+    ta.select(); if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(() => {});
+  });
 
   // ---------- Favoritas ----------
   const FK = 'radar-favoritas';

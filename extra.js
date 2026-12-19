@@ -118,24 +118,18 @@
   if (window.rxDrawPort) window.rxDrawPort();
 })();
 
-// ---------- ¿Qué comprar ahora? ----------
-(async () => {
-  const $ = (id) => document.getElementById(id);
-  if (!$('sg-cards')) return;
-  let H, A, E;
-  try { [H, A, E] = await Promise.all(['historial.json', 'acciones.json', 'eventos.json'].map((f) => fetch(f).then((r) => r.json()))); } catch (e) { $('sg-top').textContent = 'No se pudieron cargar los datos.'; return; }
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// ---------- Señal por empresa (usada en "Qué comprar" y "Qué cambió") ----------
+const RX_NIV = [
+  {min: 6, txt: 'Comprar', cls: 'ok', desc: 'Cumple la mayoría de los criterios.'},
+  {min: 4.5, txt: 'Comprar de a poco', cls: 'ok', desc: 'Buena, pero con algún punto débil: mejor comprar en partes.'},
+  {min: 3, txt: 'Esperar mejor precio', cls: 'mid', desc: 'Faltan razones para entrar ahora.'},
+  {min: -9, txt: 'Evitar por ahora', cls: 'bad', desc: 'La mayoría de los criterios no acompañan.'}];
+function rxSenal(a, H, E) {
   const pct = (v) => (v > 0 ? '+' : '') + v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
-  const num = (v) => v.toLocaleString('es-CL', {maximumFractionDigits: 1});
   const IDX = H.indice, ref12 = IDX.serie[IDX.serie.length - 13];
   const spy12 = ref12 ? (IDX.precio / ref12.cierre - 1) * 100 : null;
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  const NIV = [
-    {min: 6, txt: 'Comprar', cls: 'ok', desc: 'Cumple la mayoría de los criterios.'},
-    {min: 4.5, txt: 'Comprar de a poco', cls: 'ok', desc: 'Buena, pero con algún punto débil: mejor comprar en partes.'},
-    {min: 3, txt: 'Esperar mejor precio', cls: 'mid', desc: 'Faltan razones para entrar ahora.'},
-    {min: -9, txt: 'Evitar por ahora', cls: 'bad', desc: 'La mayoría de los criterios no acompañan.'}];
-  const res = A.rows.map((a) => {
+  const NIV = RX_NIV;
     const tot = a.compra + a.mantener + a.venta, alza = (a.objetivo_mediano / a.precio - 1) * 100, cons = a.compra / tot * 100;
     const de = Math.min(((a.mantener + a.venta) / tot) / 0.5, 1) * 100;
     const mv = a.cambio_6m_pct == null ? null : Math.min(Math.abs(a.cambio_6m_pct) / 50, 1) * 100;
@@ -155,7 +149,19 @@
     let dias = null;
     if (ev) { dias = Math.round((new Date(ev.fecha + 'T00:00:00') - hoy) / 864e5); if (dias >= 0 && dias <= 7) lvl = Math.min(lvl + 1, NIV.length - 1); }
     return {a, c, total, lvl, dias, alza};
-  }).sort((x, y) => y.total - x.total || y.alza - x.alza);
+}
+
+// ---------- ¿Qué comprar ahora? ----------
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  if (!$('sg-cards')) return;
+  let H, A, E;
+  try { [H, A, E] = await Promise.all(['historial.json', 'acciones.json', 'eventos.json'].map((f) => fetch(f).then((r) => r.json()))); } catch (e) { $('sg-top').textContent = 'No se pudieron cargar los datos.'; return; }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const pct = (v) => (v > 0 ? '+' : '') + v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const num = (v) => v.toLocaleString('es-CL', {maximumFractionDigits: 1});
+  const NIV = RX_NIV;
+  const res = A.rows.map((a) => rxSenal(a, H, E)).sort((x, y) => y.total - x.total || y.alza - x.alza);
 
   const top = res[0], tn = NIV[top.lvl];
   const t = $('sg-top'); t.replaceChildren();
@@ -250,4 +256,36 @@
   ['pr-tk', 'pr-h', 'pr-esc'].forEach((id) => $(id).addEventListener('change', draw));
   let w = 0; new ResizeObserver(() => { const nw = $('pr-chart').clientWidth; if (nw !== w) { w = nw; draw(); } }).observe($('pr-chart'));
   draw();
+})();
+
+// ---------- Qué cambió desde la actualización anterior ----------
+(async () => {
+  const box = document.getElementById('cambios');
+  if (!box) return;
+  let H, A, E, P;
+  try { [H, A, E, P] = await Promise.all(['historial.json', 'acciones.json', 'eventos.json', 'anterior.json'].map((f) => fetch(f).then((r) => r.json()))); } catch (e) { box.remove(); return; }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const f = (s) => { const [y, m, d] = s.split('-'); return `${+d} ${MES[+m - 1]}`; };
+  const usd = (v) => '$' + v.toLocaleString('es-CL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const pct = (v) => (v > 0 ? '+' : '') + v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const prev = Object.fromEntries(P.rows.map((r) => [r.ticker, r]));
+  const filas = A.rows.filter((a) => prev[a.ticker]);
+  if (!filas.length) { box.remove(); return; }
+  const desde = P.rows[0].fecha_precio, hasta = filas[0].fecha_precio;
+  box.append(el('h3', null, `Qué cambió del ${f(desde)} al ${f(hasta)}`));
+  const ul = el('ul', 'cambios');
+  filas.forEach((a) => {
+    const b = prev[a.ticker], ch = (a.precio / b.precio - 1) * 100;
+    const sa = RX_NIV[rxSenal(a, H, E).lvl], sb = RX_NIV[rxSenal({...a, ...b, ticker: a.ticker}, H, E).lvl];
+    const li = el('li');
+    li.append(el('span', 'tk', a.ticker), el('b', null, ' ' + usd(a.precio) + ' '), el('span', ch >= 0 ? 'ok' : 'bad', pct(ch)));
+    const notas = [];
+    notas.push(sa !== sb ? `señal: ${sb.txt} → ${sa.txt}` : `señal sigue en ${sa.txt}`);
+    if (a.compra !== b.compra || a.mantener !== b.mantener || a.venta !== b.venta) notas.push(`analistas: ${b.compra}/${b.mantener}/${b.venta} → ${a.compra}/${a.mantener}/${a.venta} (comprar/mantener/vender)`);
+    if (a.objetivo_mediano !== b.objetivo_mediano) notas.push(`objetivo: ${usd(b.objetivo_mediano)} → ${usd(a.objetivo_mediano)}`);
+    li.append(el('span', 'muted', ' · ' + notas.join(' · ')));
+    ul.append(li);
+  });
+  box.append(ul);
 })();

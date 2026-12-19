@@ -39,4 +39,7 @@
  <label>Precio actual (opcional)<input id="p-actual" type="number" min="0" step="0.01"></label>
 </div><div class="actions"><button class="btn" id="p-add" type="button">Agregar posición</button></div></div>
 <div class="card"><div class="tw"><table id="p-tabla"><thead><tr><th>Ticker</th><th>Acciones</th><th>Compra</th><th>Actual</th><th>Valor</th><th>Resultado</th><th>Peso</th><th>Sugerencia</th><th></th></tr></thead><tbody></tbody></table></div>
-<p class="muted" id="p-total"></p></div></section>
+<p class="muted" id="p-total"></p></div>
+<div class="card"><h3>Alertas al celular con tus posiciones</h3><p class="muted">Genera un texto con tus posiciones (acciones, precio de compra, stop-loss sugerido y objetivo de analistas). Cópialo y pégalo en el chat del radar para que tus alertas avisen cuando el precio toque tu stop o tu objetivo. Puedes editar los números antes de enviarlo.</p>
+<div class="actions"><button class="btn" id="p-alertas" type="button">Generar texto para alertas</button></div>
+<textarea id="alertas-txt" hidden readonly></textarea></div></section>

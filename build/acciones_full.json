@@ -27,8 +27,8 @@
    "sector": "Internet / IA",
    "precio": 282.49,
    "cap_mercado_miles_millones": 3472,
-   "cambio_1m_pct": -0.89,
-   "cambio_6m_pct": -23.94,
+   "cambio_1m_pct": -3.9,
+   "cambio_6m_pct": -21.0,
    "objetivo_mediano": 393,
    "analistas_con_objetivo": 32,
    "compra": 26,
@@ -38,9 +38,9 @@
    "robinhood_investor_index_top5": false,
    "etoro_top10_mas_tenidas": true,
    "potencial": "26 de 32 analistas recomiendan compra; su objetivo mediano está muy por encima del precio.",
-   "riesgo": "Cayó cerca de 24% en 6 meses; la búsqueda enfrenta competencia de asistentes de IA y procesos antimonopolio.",
+   "riesgo": "Cayó cerca de 21% en 6 meses; la búsqueda enfrenta competencia de asistentes de IA y procesos antimonopolio.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com (cierre 18 dic)"
+   "fuente_precio": "statmuse.com"
   },
   {
    "ticker": "NVDA",
@@ -69,8 +69,8 @@
    "sector": "Software / nube",
    "precio": 452.15,
    "cap_mercado_miles_millones": 3356,
-   "cambio_1m_pct": -13.59,
-   "cambio_6m_pct": 15.76,
+   "cambio_1m_pct": -13.0,
+   "cambio_6m_pct": 20.8,
    "objetivo_mediano": 630,
    "analistas_con_objetivo": 31,
    "compra": 31,
@@ -80,9 +80,9 @@
    "robinhood_investor_index_top5": false,
    "etoro_top10_mas_tenidas": true,
    "potencial": "Casi unanimidad: 31 analistas recomiendan compra y solo 1 mantener.",
-   "riesgo": "Bajó ~14% en el último mes; el gasto masivo en centros de datos de IA presiona márgenes.",
+   "riesgo": "Bajó ~13% en el último mes; el gasto masivo en centros de datos de IA presiona márgenes.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com (cierre 18 dic)"
+   "fuente_precio": "statmuse.com"
   },
   {
    "ticker": "AMZN",
@@ -90,8 +90,8 @@
    "sector": "Comercio / nube",
    "precio": 264.38,
    "cap_mercado_miles_millones": 2864,
-   "cambio_1m_pct": -3.1,
-   "cambio_6m_pct": 6.15,
+   "cambio_1m_pct": -3.0,
+   "cambio_6m_pct": 10.1,
    "objetivo_mediano": 330,
    "analistas_con_objetivo": 34,
    "compra": 32,
@@ -103,7 +103,7 @@
    "potencial": "AWS aceleró a 39% de crecimiento anual en el último trimestre.",
    "riesgo": "Planea ~$220.000M de inversión en capital este año, lo que presiona el flujo de caja.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com (cierre 18 dic)"
+   "fuente_precio": "statmuse.com"
   },
   {
    "ticker": "TSM",
@@ -132,8 +132,8 @@
    "sector": "Internet / IA",
    "precio": 712.46,
    "cap_mercado_miles_millones": 1822,
-   "cambio_1m_pct": 14.18,
-   "cambio_6m_pct": 21.93,
+   "cambio_1m_pct": 14.1,
+   "cambio_6m_pct": 24.7,
    "objetivo_mediano": 850,
    "analistas_con_objetivo": 34,
    "compra": 34,
@@ -142,10 +142,10 @@
    "rank_robinhood_top100": 8,
    "robinhood_investor_index_top5": false,
    "etoro_top10_mas_tenidas": true,
-   "potencial": "Subió 22% en 6 meses y 14% en el último mes; 34 analistas recomiendan compra.",
+   "potencial": "Subió 25% en 6 meses y 14% en el último mes; 34 analistas recomiendan compra.",
    "riesgo": "Gasto elevado en IA y escrutinio regulatorio sobre privacidad y publicidad.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com (cierre 18 dic)"
+   "fuente_precio": "statmuse.com"
   },
   {
    "ticker": "TSLA",
