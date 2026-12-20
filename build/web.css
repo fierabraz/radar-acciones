@@ -117,3 +117,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 .sleg-i svg{vertical-align:middle;margin-right:6px}
 .stip{position:absolute;z-index:2;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.08);padding:6px 10px;font-size:12px;line-height:1.5;pointer-events:none;white-space:nowrap}
 .stip-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+#estimaciones .item>span,#estimaciones .item>small{display:block}#estimaciones .item .v.big{font-size:26px}
+#es-hoy{margin-top:14px}.es-t td{vertical-align:top}.es-t input{padding:6px 8px}.es-t textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#estimaciones ol{padding-left:20px;line-height:1.6}
