@@ -112,7 +112,3 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 
 /* menú: en pantallas anchas mostrar todas las pestañas en dos filas en vez de esconderlas */
 @media (min-width:760px){nav{flex-wrap:wrap;overflow:visible}}
-.tm-sel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.tm-btn{border:1px solid var(--line,#d0d5dd);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
-.tm-btn small{opacity:.65}
-.tm-btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
