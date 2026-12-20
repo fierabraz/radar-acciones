@@ -114,7 +114,6 @@ css=open(P('web.css')).read()
 extra=open(P('extra.html')).read()
 senal=open(P('senal.html')).read()
 proy=open(P('proy.html')).read()
-rot=open(P('rotacion.html')).read()
 import sys; sys.path.insert(0,B); from seccion_tikr import construir as _tikr
 tikr=_tikr(B,R)
 import shutil
@@ -124,6 +123,7 @@ _m=json.load(open(P('mercado.json'))) if os.path.exists(P('mercado.json')) else 
 TC=round(_m.get('usd_clp',1016)); _tf=datetime.date.fromisoformat(_m.get('fecha_usd_clp','2026-12-15'))
 TCF=f"{_tf.day} {MESES[_tf.month-1][:3]} {_tf.year}"
 TCTXT=f"{TC:,}".replace(',','.')
+rot=open(P('rotacion.html')).read().replace('{TC}',str(TC))
 tools=open(P('tools_web.html')).read().replace('{FCORTA}',FCORTA).replace('value="1016"',f'value="{TC}"').replace('El tipo de cambio de referencia es aprox. al 15 dic 2026; cámbialo por el de tu app.',f'El tipo de cambio viene del dólar al cierre del {TCF} (${TCTXT} CLP) y se actualiza solo; cámbialo por el de tu app si es distinto.')
 hist=open(P('hist.html')).read().replace('{FCORTA}',FCORTA).replace('{HMES}',HMES).replace('<section id="historial" class="tools">','<section id="historial" class="tab tools" data-tab>').replace('<h2 class="pb">Historial por mes</h2>','<div class="head"><h2>Historial por mes</h2></div><div class="card">',1).replace('</section>','</div></section>')
 apr=open(P('aprende.html')).read().replace('<section id="aprende" class="tools">','<section id="aprende" class="tab" data-tab>').replace('<h2 class="pb">Aprende: conceptos clave</h2>','<div class="head"><h2>Aprende</h2><p>Conceptos clave para usar la calculadora y entender las órdenes de las apps de inversión.</p></div><div class="card">',1).replace('<p class="warn">Lo básico para usar la calculadora y entender las órdenes que ofrecen las apps de inversión.</p>','')
@@ -133,7 +133,7 @@ apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y f
 <p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre {FCORTA}); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Cartera 25%</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
