@@ -47,19 +47,48 @@
     out.append(item('Total invertido', usd(r.inv)), item('Valor hoy', usd(r.hoy), 'big'), item('Ganancia o pérdida', `${usd(g)} (${pct(g / r.inv * 100)})`, g >= 0 ? 'ok' : 'bad'));
     if (spy) { const gs = spy.hoy - spy.inv; out.append(item('Lo mismo en el S&P 500', `${usd(spy.hoy)} (${pct(gs / spy.inv * 100)})`, gs >= 0 ? 'ok' : 'bad')); }
     const box = $('s-chart'); box.replaceChildren();
-    const W = box.clientWidth || 640, Hh = 240, ml = 64, mr = 16, mt = 12, mb = 28, P = r.pts;
-    const all = [...P.map((p) => p.val), ...P.map((p) => p.inv), ...(spy ? spy.pts.map((p) => p.val) : [])];
+    const nomInv = sel === '*' ? `Tus ${tks.length} acciones` : `Tu inversión en ${sel}`;
+    const series = [
+      {nombre: nomInv, desc: 'cuánto vale hoy lo que fuiste comprando', pts: r.pts, key: 'val', color: '#2952cc'},
+      ...(spy ? [{nombre: 'S&P 500', desc: 'lo mismo invertido en el índice', pts: spy.pts, key: 'val', color: '#c27c0e'}] : []),
+      {nombre: 'Lo que pusiste', desc: 'la suma de tus aportes, sin ganancia', pts: r.pts, key: 'inv', color: '#9ca3af', dash: '4 4'},
+    ];
+    const ley = el('div', 'sleg');
+    series.forEach((s) => {
+      const it = el('span', 'sleg-i');
+      const ic = sv('svg', {width: 28, height: 10, 'aria-hidden': 'true'}); ic.append(sv('line', {x1: 1, x2: 27, y1: 5, y2: 5, stroke: s.color, 'stroke-width': 3, 'stroke-dasharray': s.dash || ''}));
+      const b = el('b', null, s.nombre); b.style.color = s.color === '#9ca3af' ? '#6b7280' : s.color;
+      it.append(ic, b, document.createTextNode(' = ' + s.desc));
+      ley.append(it);
+    });
+    box.append(ley);
+    const W = box.clientWidth || 640, ancho = W >= 520, Hh = 240, ml = 64, mr = ancho ? 170 : 16, mt = 12, mb = 28, P = r.pts;
+    const all = series.flatMap((s) => s.pts.map((p) => p[s.key]));
     const lo = 0, hi = Math.max(...all) * 1.05;
     const x = (i) => ml + (P.length === 1 ? 0 : i / (P.length - 1)) * (W - ml - mr), y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (Hh - mt - mb);
-    const svg = sv('svg', {viewBox: `0 0 ${W} ${Hh}`, width: '100%', role: 'img', 'aria-label': 'Evolución de la inversión mensual'});
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${Hh}`, width: '100%', role: 'img', 'aria-label': 'Evolución de la inversión mensual: ' + series.map((s) => s.nombre).join(', ')});
     for (let k = 0; k <= 4; k++) { const v = hi * k / 4; svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: '#eee'}), sv('text', {x: ml - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#6b7280'}, '$' + Math.round(v).toLocaleString('es-CL'))); }
     const step = Math.ceil(P.length / Math.max(2, Math.floor((W - ml - mr) / 64)));
     P.forEach((p, i) => { if ((i % step === 0 && P.length - 1 - i >= step / 2) || i === P.length - 1) svg.append(sv('text', {x: x(i), y: Hh - 8, 'text-anchor': 'middle', 'font-size': 10, fill: '#6b7280'}, p.mes === 'hoy' ? 'hoy' : short(p.mes))); });
-    const line = (pts, key, color, dash) => svg.append(sv('polyline', {points: pts.map((p, i) => `${x(i)},${y(p[key])}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-dasharray': dash || ''}));
-    line(P, 'inv', '#9ca3af', '4 4'); if (spy) line(spy.pts, 'val', '#c27c0e'); line(P, 'val', '#2952cc');
+    [...series].reverse().forEach((s) => svg.append(sv('polyline', {points: s.pts.map((p, i) => `${x(i)},${y(p[s.key])}`).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-dasharray': s.dash || ''})));
+    if (ancho) {
+      // Etiqueta al final de cada línea, separadas para que no se encimen
+      const et = series.map((s) => ({s, v: s.pts[s.pts.length - 1][s.key]})).map((e) => ({...e, y0: y(e.v), yy: y(e.v)})).sort((a, b) => a.y0 - b.y0);
+      const gap = 24;
+      for (let i = 1; i < et.length; i++) if (et[i].yy - et[i - 1].yy < gap) et[i].yy = et[i - 1].yy + gap;
+      const exceso = et.length ? et[et.length - 1].yy - (Hh - mb) : 0;
+      if (exceso > 0) et.forEach((e) => { e.yy -= exceso; });
+      for (let i = et.length - 2; i >= 0; i--) if (et[i + 1].yy - et[i].yy < gap) et[i].yy = et[i + 1].yy - gap;
+      const xe = W - mr;
+      et.forEach((e) => {
+        const fill = e.s.color === '#9ca3af' ? '#6b7280' : e.s.color;
+        svg.append(sv('circle', {cx: xe, cy: e.y0, r: 3.5, fill: e.s.color}));
+        svg.append(sv('line', {x1: xe + 4, x2: xe + 10, y1: e.y0, y2: e.yy, stroke: e.s.color, 'stroke-width': 1}));
+        svg.append(sv('text', {x: xe + 13, y: e.yy - 2, 'font-size': 11, 'font-weight': 700, fill}, e.s.nombre));
+        svg.append(sv('text', {x: xe + 13, y: e.yy + 10, 'font-size': 11, fill}, usd(e.v)));
+      });
+    }
     box.append(svg);
-    const leg = el('p', 'warn'); leg.textContent = 'Azul: valor de tu inversión · Gris punteado: lo que pusiste' + (spy ? ' · Naranjo: lo mismo en el S&P 500' : '');
-    box.append(leg);
   };
   ['s-monto', 's-desde', 's-tk', 's-spy'].forEach((id) => $(id).addEventListener(id === 's-monto' ? 'input' : 'change', drawSim));
   new ResizeObserver(() => drawSim()).observe($('s-chart'));
