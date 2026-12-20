@@ -37,6 +37,12 @@ risktxt=lambda v:'Alto' if v>=60 else 'Medio' if v>=35 else 'Bajo'
 RC={'ok':'#12805c','mid':'#c27c0e','bad':'#c4314b'}
 cls=lambda v:'' if v is None else ('ok' if v>=0 else 'bad')
 ds=sorted(d,key=lambda a:-a['alza'])
+_tc=json.load(open(P('tikr_control.json'))) if os.path.exists(P('tikr_control.json')) else {}
+def tkobj(a):
+    c=_tc.get(a['ticker'])
+    if not isinstance(c,dict): return ''
+    f=datetime.date.fromisoformat(c['fecha'])
+    return f'<br><small class="muted" title="Objetivo de Wall Street según TIKR al {f.day} {MESES[f.month-1][:3]} {f.year}">TIKR: {money(c["objetivo"])}</small>'
 # ---------- scatter ----------
 W,H,ml,mr,mt,mb=700,330,54,24,16,44
 ymax=max(70,math.ceil(max(a['alza'] for a in d)/10)*10+10)
@@ -56,7 +62,7 @@ for a in d:
 s.append('</svg>')
 scatter=''.join(s)
 # ---------- table ----------
-rows=''.join(f'<tr data-p="{plat(a)}" data-t="{a["ticker"]}"><td><span class="tk">{a["ticker"]}</span> {e(a["empresa"])}</td><td>{money(a["precio"])}</td><td>{money(a["objetivo_mediano"])}</td><td class="{cls(a["alza"])} b">{pct(a["alza"])}</td><td>{a["pc"]}%</td><td class="{cls(a["cambio_1m_pct"])}">{pct(a["cambio_1m_pct"])}</td><td class="{cls(a["cambio_6m_pct"])}">{pct(a["cambio_6m_pct"])}</td><td><span class="pill {riskcls(a["rk"])}">{risktxt(a["rk"])} · {a["rk"]}</span></td></tr>' for a in ds)
+rows=''.join(f'<tr data-p="{plat(a)}" data-t="{a["ticker"]}"><td><span class="tk">{a["ticker"]}</span> {e(a["empresa"])}</td><td>{money(a["precio"])}</td><td>{money(a["objetivo_mediano"])}{tkobj(a)}</td><td class="{cls(a["alza"])} b">{pct(a["alza"])}</td><td>{a["pc"]}%</td><td class="{cls(a["cambio_1m_pct"])}">{pct(a["cambio_1m_pct"])}</td><td class="{cls(a["cambio_6m_pct"])}">{pct(a["cambio_6m_pct"])}</td><td><span class="pill {riskcls(a["rk"])}">{risktxt(a["rk"])} · {a["rk"]}</span></td></tr>' for a in ds)
 # ---------- company cards ----------
 def tags(a):
     t=[a['sector']]
@@ -95,7 +101,7 @@ def card(a):
     return f'''<article class="card co" data-p="{plat(a)}" data-t="{a["ticker"]}">
 <h3><span class="tk big">{a["ticker"]}</span> {e(a["empresa"])}</h3>
 <div class="tags">{tags(a)}</div>
-<div class="stats"><div><span>Precio</span><b>{money(a["precio"])}</b></div><div><span>Objetivo</span><b>{money(a["objetivo_mediano"])}</b></div><div><span>Alza</span><b class="{cls(a["alza"])}">{pct(a["alza"])}</b></div></div>
+<div class="stats"><div><span>Precio</span><b>{money(a["precio"])}</b></div><div><span>Objetivo</span><b>{money(a["objetivo_mediano"])}</b>{tkobj(a)}</div><div><span>Alza</span><b class="{cls(a["alza"])}">{pct(a["alza"])}</b></div></div>
 <div class="meter"><div class="ml"><span>Analistas</span><span>{a["compra"]} comprar · {a["mantener"]} mantener · {a["venta"]} vender</span></div><div class="bar3"><i class="g" style="width:{w(a["compra"])}"></i><i class="y" style="width:{w(a["mantener"])}"></i><i class="r" style="width:{w(a["venta"])}"></i></div></div>
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="{riskcls(a["rk"])}">{risktxt(a["rk"])} · {a["rk"]}/100</span></div><div class="track"><i style="width:{a["rk"]}%;background:{RC[riskcls(a["rk"])]}"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>{e(a["potencial"])}</p></div>
