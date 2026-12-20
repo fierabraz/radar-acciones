@@ -45,3 +45,7 @@ Reglas para avisar a Oscar en su celular:
 ## Valoraciones propias (`build/valoracion.json`)
 
 Cuando Oscar sube una planilla de valoración (Excel por múltiplos), se resumen sus resultados por ticker: `precio_justo` por año, `precio_compra_15` (precio máximo para ganar 15% al año), `rango_2027`, múltiplo usado, supuestos y alertas. La tarjeta de la empresa muestra "Tu valoración" y recalcula las distancias con el precio del día; no hay que tocarla en la actualización diaria.
+
+## Pestaña TIKR vs Meta
+
+Datos en `build/tikr_meta.json` (cifras oficiales de investor.atmeta.com vs. las de TIKR de la planilla). `build/seccion_tikr.py` arma la pestaña y `tikr_vs_meta.csv` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.

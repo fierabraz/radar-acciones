@@ -1,0 +1,196 @@
+grupo,metrica,fila_tikr,periodo,meta_oficial,tikr,diferencia,diferencia_pct,coincide,nota
+Resultados,Ventas,Total Revenues,2017,40653,40653,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2018,55838,55838,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2019,70697,70697,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2020,85965,85965,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2021,117929,117929,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2022,116609,116609,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2023,134902,134902,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2024,164501,164501,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,2025,200966,200966,0,0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Ventas,Total Revenues,UDM,241606,241605,-1,-0.0,sí,Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres.
+Resultados,Resultado operativo (EBIT),Operating Income,2017,20203,20203,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2018,24913,24913,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2019,23986,28986,5000,20.85,no,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2020,32671,32671,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2021,46753,46753,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2022,28944,33555,4611,15.93,no,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2023,46751,46751,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2024,69380,69380,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,2025,83276,83276,0,0.0,sí,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Resultado operativo (EBIT),Operating Income,UDM,79380,89270,9890,12.46,no,"TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+Resultados,Costo de ventas,Cost of Goods Sold,2017,5454,5454,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2018,9355,9355,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2019,12770,12770,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2020,16692,16692,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2021,22649,22649,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2022,25249,23754,-1495,-5.92,no,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2023,25959,25959,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2024,30161,30161,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,2025,36175,36175,0,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Costo de ventas,Cost of Goods Sold,UDM,45822,45823,1,0.0,sí,En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos).
+Resultados,Investigación y desarrollo,R&D Expenses,2017,7754,7754,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2018,10273,10273,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2019,13600,13600,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2020,18447,18447,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2021,24655,24655,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2022,35338,33619,-1719,-4.86,no,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2023,38483,38483,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2024,43873,43873,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,2025,57372,57372,0,0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Investigación y desarrollo,R&D Expenses,UDM,76545,76544,-1,-0.0,sí,En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338).
+Resultados,Marketing y ventas,Selling and Marketing Expense,2017,4725,4725,0,0.0,sí,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2018,7846,7846,0,0.0,sí,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2019,9876,9876,0,0.0,sí,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2020,11591,11591,0,0.0,sí,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2021,14043,14043,0,0.0,sí,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2022,15262,14624,-638,-4.18,no,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2023,12301,14321,2020,16.42,no,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2024,11347,13407,2060,18.15,no,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,2025,11991,14081,2090,17.43,no,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Marketing y ventas,Selling and Marketing Expense,UDM,13082,15172,2090,15.98,no,Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2017,2517,2517,0,0.0,sí,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2018,3451,3451,0,0.0,sí,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2019,10465,5465,-5000,-47.78,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2020,6564,6564,0,0.0,sí,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2021,9829,9829,0,0.0,sí,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2022,11816,11057,-759,-6.42,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2023,11408,9388,-2020,-17.71,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2024,9740,7680,-2060,-21.15,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,2025,12152,10062,-2090,-17.2,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Gastos generales y de administración,General and Administrative Expense,UDM,26777,14796,-11981,-44.74,no,Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing.
+Resultados,Impuestos,Income Tax Expense,2017,4660,4660,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2018,3249,3249,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2019,6327,6327,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2020,4034,4034,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2021,7914,7914,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2022,5619,5619,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2023,8330,8330,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2024,8303,8303,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,2025,25474,25474,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Impuestos,Income Tax Expense,UDM,3614,3614,0,0.0,sí,"Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+Resultados,Utilidad neta,Net Income,2017,15934,15934,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2018,22112,22112,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2019,18485,18485,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2020,29146,29146,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2021,39370,39370,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2022,23200,23200,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2023,39098,39098,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2024,62360,62360,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,2025,60458,60458,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad neta,Net Income,UDM,75249,75249,0,0.0,sí,Coincide en todos los años.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2017,5.39,5.39,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2018,7.57,7.57,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2019,6.43,6.43,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2020,10.09,10.09,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2021,13.77,13.77,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2022,8.59,8.59,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2023,14.87,14.87,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2024,23.86,23.86,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,2025,23.49,23.49,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Utilidad por acción diluida (US$),Diluted EPS Excl Extra Items,UDM,29.33,29.33,0.0,0.0,sí,Coincide. UDM = suma de los 4 trimestres.
+Resultados,Otros resultados no operativos (desglose UDM),Gain (Loss) On Sale Of Investments,2025,1138,1138,0,0.0,sí,"En UDM TIKR repite la cifra de 2025 (ganancia de 1.138). Según el flujo de caja de Meta, en los últimos 12 meses hubo una pérdida de 708 en inversiones. Lo mismo pasa con «Currency Exchange» (352) y «Other Non Operating» (208), que también son copias de 2025."
+Resultados,Otros resultados no operativos (desglose UDM),Gain (Loss) On Sale Of Investments,UDM,-708,1138,1846,260.73,no,"En UDM TIKR repite la cifra de 2025 (ganancia de 1.138). Según el flujo de caja de Meta, en los últimos 12 meses hubo una pérdida de 708 en inversiones. Lo mismo pasa con «Currency Exchange» (352) y «Other Non Operating» (208), que también son copias de 2025."
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2017,24216,24216,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2018,29274,29274,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2019,36314,36314,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2020,38747,38747,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2021,57683,57683,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2022,50475,50475,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2023,71113,71113,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2024,91328,91328,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,2025,115800,115800,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,Flujo de caja operativo,Cash from Operations,UDM,133087,133087,0,0.0,sí,Coincide en todos los años.
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2017,6733,6733,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2018,13915,13915,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2019,15102,15102,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2020,15115,15115,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2021,18567,18567,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2022,31186,31186,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2023,27045,27045,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2024,37256,37256,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,2025,69691,69691,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,"CapEx (compras de activo fijo, neto)",Capital Expenditure + Sale of PP&E,UDM,104438,104438,0,0.0,sí,Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual).
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2017,17483,17483,0,0.0,sí,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2018,15359,15359,0,0.0,sí,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2019,20660,21212,552,2.67,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2020,23028,23584,556,2.41,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2021,38439,38993,554,1.44,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2022,18439,19289,850,4.61,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2023,43010,44068,1058,2.46,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2024,52103,54072,1969,3.78,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,2025,43585,46109,2524,5.79,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Flujo de caja libre (FCF),Free Cash Flow,UDM,25126,28649,3523,14.02,no,"Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2017,1976,5222,3246,164.27,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2018,12879,16087,3208,24.91,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2019,4202,6539,2337,55.62,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2020,6272,9836,3564,56.82,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2021,44537,50052,5515,12.38,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2022,27956,31551,3595,12.86,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2023,19774,26786,7012,35.46,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2024,30125,43895,13770,45.71,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,2025,26248,44648,18400,70.1,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Recompras de acciones,Repurchase of Common Stock,UDM,0,17040,17040,,no,TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos.
+Flujo de caja,Dividendos pagados,Common Dividends Paid,2024,5072,5072,0,0.0,sí,Coincide (Meta paga dividendo desde 2024).
+Flujo de caja,Dividendos pagados,Common Dividends Paid,2025,5324,5324,0,0.0,sí,Coincide (Meta paga dividendo desde 2024).
+Flujo de caja,Dividendos pagados,Common Dividends Paid,UDM,5398,5398,0,0.0,sí,Coincide (Meta paga dividendo desde 2024).
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2017,3723,3723,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2018,4152,4152,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2019,4836,4836,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2020,6536,6536,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2021,9164,9164,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2022,11992,11992,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2023,14027,14027,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2024,16690,16690,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,2025,20427,20427,0,0.0,sí,Coincide.
+Flujo de caja,Compensación en acciones,Stock-Based Compensation,UDM,26943,26943,0,0.0,sí,Coincide.
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2017,3025,3025,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2018,4315,4315,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2019,5741,5741,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2020,6862,6862,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2021,7967,7967,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2022,8686,8686,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2023,11178,11178,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2024,15498,15440,-58,-0.37,no,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,2025,18616,18616,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Flujo de caja,Depreciación y amortización,Total Depreciation & Amortization,UDM,24920,24920,0,0.0,sí,Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»).
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2017,13721,13721,0,0.0,sí,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2018,24683,24683,0,0.0,sí,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2019,35323,44783,9460,26.78,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2020,45633,54981,9348,20.49,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2021,57809,69964,12155,21.03,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2022,79518,92191,12673,15.94,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2023,96587,109881,13294,13.76,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2024,121346,136268,14922,12.3,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,2025,176400,196804,20404,11.57,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Activo fijo neto (PP&E),Net Property Plant And Equipment,UDM,253222,279798,26576,10.5,no,"Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+Balance,Deuda total,Total Debt,2017,0,0,0,,sí,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2018,,500,,,,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2019,0,10324,10324,,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2020,0,10654,10654,,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2021,0,13873,13873,,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2022,9923,26591,16668,167.97,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2023,18385,37234,18849,102.52,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2024,28826,49060,20234,70.19,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,2025,58744,85081,26337,44.83,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Deuda total,Total Debt,UDM,80922,112095,31173,38.52,no,"Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2017,41711,41711,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2018,41114,41114,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2019,54855,54855,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2020,61954,61954,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2021,47998,47998,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2022,40738,40738,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2023,65403,65403,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2024,77815,77815,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,2025,81592,81592,0,0.0,sí,Coincide.
+Balance,Caja e inversiones de corto plazo,Total Cash And Short Term Investments,UDM,82449,82449,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2017,74347,74347,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2018,84127,84127,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2019,101054,101054,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2020,128290,128290,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2021,124879,124879,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2022,125713,125713,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2023,153168,153168,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2024,182637,182637,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,2025,217243,217243,0,0.0,sí,Coincide.
+Balance,Patrimonio,Total Equity,UDM,272386,272386,0,0.0,sí,Coincide.
