@@ -49,9 +49,9 @@
     const box = $('s-chart'); box.replaceChildren();
     const nomInv = sel === '*' ? `Tus ${tks.length} acciones` : `Tu inversión en ${sel}`;
     const series = [
-      {nombre: nomInv, desc: 'cuánto vale hoy lo que fuiste comprando', pts: r.pts, key: 'val', color: '#2952cc'},
-      ...(spy ? [{nombre: 'S&P 500', desc: 'lo mismo invertido en el índice', pts: spy.pts, key: 'val', color: '#c27c0e'}] : []),
-      {nombre: 'Lo que pusiste', desc: 'la suma de tus aportes, sin ganancia', pts: r.pts, key: 'inv', color: '#9ca3af', dash: '4 4'},
+      {nombre: nomInv, corto: sel === '*' ? 'Tus acciones' : sel, desc: 'cuánto vale hoy lo que fuiste comprando', pts: r.pts, key: 'val', color: '#2952cc'},
+      ...(spy ? [{nombre: 'S&P 500', corto: 'S&P 500', desc: 'lo mismo invertido en el índice', pts: spy.pts, key: 'val', color: '#c27c0e'}] : []),
+      {nombre: 'Lo que pusiste', corto: 'Pusiste', desc: 'la suma de tus aportes, sin ganancia', pts: r.pts, key: 'inv', color: '#9ca3af', dash: '4 4'},
     ];
     const ley = el('div', 'sleg');
     series.forEach((s) => {
@@ -62,7 +62,7 @@
       ley.append(it);
     });
     box.append(ley);
-    const W = box.clientWidth || 640, ancho = W >= 520, Hh = 240, ml = 64, mr = ancho ? 170 : 16, mt = 12, mb = 28, P = r.pts;
+    const W = box.clientWidth || 640, ancho = W >= 520, Hh = 240, ml = 64, mr = ancho ? 170 : 92, mt = 12, mb = 28, P = r.pts;
     const all = series.flatMap((s) => s.pts.map((p) => p[s.key]));
     const lo = 0, hi = Math.max(...all) * 1.05;
     const x = (i) => ml + (P.length === 1 ? 0 : i / (P.length - 1)) * (W - ml - mr), y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (Hh - mt - mb);
@@ -71,7 +71,7 @@
     const step = Math.ceil(P.length / Math.max(2, Math.floor((W - ml - mr) / 64)));
     P.forEach((p, i) => { if ((i % step === 0 && P.length - 1 - i >= step / 2) || i === P.length - 1) svg.append(sv('text', {x: x(i), y: Hh - 8, 'text-anchor': 'middle', 'font-size': 10, fill: '#6b7280'}, p.mes === 'hoy' ? 'hoy' : short(p.mes))); });
     [...series].reverse().forEach((s) => svg.append(sv('polyline', {points: s.pts.map((p, i) => `${x(i)},${y(p[s.key])}`).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-dasharray': s.dash || ''})));
-    if (ancho) {
+    {
       // Etiqueta al final de cada línea, separadas para que no se encimen
       const et = series.map((s) => ({s, v: s.pts[s.pts.length - 1][s.key]})).map((e) => ({...e, y0: y(e.v), yy: y(e.v)})).sort((a, b) => a.y0 - b.y0);
       const gap = 24;
@@ -84,11 +84,36 @@
         const fill = e.s.color === '#9ca3af' ? '#6b7280' : e.s.color;
         svg.append(sv('circle', {cx: xe, cy: e.y0, r: 3.5, fill: e.s.color}));
         svg.append(sv('line', {x1: xe + 4, x2: xe + 10, y1: e.y0, y2: e.yy, stroke: e.s.color, 'stroke-width': 1}));
-        svg.append(sv('text', {x: xe + 13, y: e.yy - 2, 'font-size': 11, 'font-weight': 700, fill}, e.s.nombre));
-        svg.append(sv('text', {x: xe + 13, y: e.yy + 10, 'font-size': 11, fill}, usd(e.v)));
+        svg.append(sv('text', {x: xe + 13, y: e.yy - 2, 'font-size': 11, 'font-weight': 700, fill}, ancho ? e.s.nombre : e.s.corto));
+        svg.append(sv('text', {x: xe + 13, y: e.yy + 10, 'font-size': 11, fill}, ancho ? usd(e.v) : '$' + Math.round(e.v).toLocaleString('es-CL')));
       });
     }
-    box.append(svg);
+    // Tocar o pasar el mouse: muestra el valor de cada línea en ese mes
+    const guia = sv('line', {y1: mt, y2: Hh - mb, stroke: '#9ca3af', 'stroke-width': 1, visibility: 'hidden'});
+    const pts = series.map((s) => sv('circle', {r: 4, fill: s.color, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden'}));
+    svg.append(guia, ...pts);
+    box.style.position = 'relative';
+    const tip = el('div', 'stip'); tip.hidden = true;
+    const mover = (ev) => {
+      const rc = svg.getBoundingClientRect(), px = (ev.clientX - rc.left) * W / rc.width;
+      const i = Math.max(0, Math.min(P.length - 1, Math.round((px - ml) / ((W - ml - mr) / Math.max(1, P.length - 1)))));
+      const xi = x(i);
+      guia.setAttribute('x1', xi); guia.setAttribute('x2', xi); guia.setAttribute('visibility', 'visible');
+      series.forEach((s, k) => { pts[k].setAttribute('cx', xi); pts[k].setAttribute('cy', y(s.pts[i][s.key])); pts[k].setAttribute('visibility', 'visible'); });
+      tip.replaceChildren(el('b', null, P[i].mes === 'hoy' ? 'Hoy' : label(P[i].mes)));
+      series.forEach((s) => { const f = el('div'); const d = el('span', 'stip-d'); d.style.background = s.color; f.append(d, document.createTextNode(`${s.nombre}: ${usd(s.pts[i][s.key])}`)); tip.append(f); });
+      tip.hidden = false;
+      const izq = xi * rc.width / W;
+      tip.style.top = (rc.top - box.getBoundingClientRect().top + 4) + 'px';
+      tip.style.left = Math.max(0, Math.min(izq + 10, box.clientWidth - tip.offsetWidth)) + 'px';
+      if (izq + 10 + tip.offsetWidth > box.clientWidth) tip.style.left = Math.max(0, izq - 10 - tip.offsetWidth) + 'px';
+    };
+    const ocultar = () => { tip.hidden = true; guia.setAttribute('visibility', 'hidden'); pts.forEach((c) => c.setAttribute('visibility', 'hidden')); };
+    svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover); svg.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') ocultar(); });
+    svg.style.touchAction = 'pan-y';
+    box.append(svg, tip);
+    const nota = el('p', 'warn', 'Toca o pasa el mouse sobre el gráfico para ver cuánto valía cada línea ese mes.'); nota.style.margin = '4px 0 0';
+    box.append(nota);
   };
   ['s-monto', 's-desde', 's-tk', 's-spy'].forEach((id) => $(id).addEventListener(id === 's-monto' ? 'input' : 'change', drawSim));
   new ResizeObserver(() => drawSim()).observe($('s-chart'));
