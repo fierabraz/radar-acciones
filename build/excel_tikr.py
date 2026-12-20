@@ -105,8 +105,42 @@ def _resumen(wb, emp):
     ws.column_dimensions['B'].width = 110
 
 
-def generar(emp, ruta):
+def _estado(wb, emp, est):
+    ws = wb.create_sheet('Estado de resultados TIKR')
+    anios = est['anios']
+    n = len(anios)
+    ws['A1'] = f'{emp["nombre"]} ({emp["ticker"]}): estado de resultados completo según TIKR'
+    ws['A1'].font = Font(bold=True, size=14)
+    ws['A2'] = f'Millones de US$, tal como lo muestra TIKR (gastos en negativo). Fuente: {est["fuente"]}. La comparación con las cifras oficiales está en la hoja Comparación.'
+    ws['A2'].font = MUTED
+    for c, v in enumerate(['Income Statement | TIKR'] + anios, 1):
+        x = ws.cell(4, c, v); x.font = BL; x.fill = PatternFill('solid', fgColor='2B2B2B')
+        x.alignment = Alignment(horizontal='left' if c == 1 else 'right')
+    r = 5
+    for f in est['filas']:
+        pct = f['tipo'] == 'p'
+        x = ws.cell(r, 1, ('   ' if pct else '') + f['nombre'])
+        x.font = Font(bold=f['total'], italic=pct)
+        for i, v in enumerate(f['valores']):
+            if v is None:
+                continue
+            c = ws.cell(r, 2 + i, v / 100 if pct else v)
+            c.number_format = '0.0%;[Red](0.0%)' if pct else '#,##0;[Red](#,##0)'
+            c.font = Font(bold=f['total'], italic=pct)
+        if f['total']:
+            for c in range(1, 2 + n):
+                ws.cell(r, c).border = LINEA
+        r += 1
+    ws.column_dimensions['A'].width = 46
+    for i in range(n):
+        ws.column_dimensions[L(2 + i)].width = 11
+    ws.freeze_panes = 'B5'
+
+
+def generar(emp, ruta, est=None):
     wb = Workbook()
     _resumen(wb, emp)
     _hoja(wb, emp)
+    if est:
+        _estado(wb, emp, est)
     wb.save(ruta)
