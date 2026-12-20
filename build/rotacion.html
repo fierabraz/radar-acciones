@@ -1,0 +1,20 @@
+<section id="rotacion" class="tab tools" data-tab><div class="head"><h2>Cartera 25% en cada una</h2><p>Empiezas con 25% en Meta, Alphabet, Microsoft y Amazon. Cada fin de mes se aplica una regla para mover dinero entre ellas. Aquí ves qué habría pasado desde enero 2025 con cada regla y qué haría cada una hoy.</p></div>
+<div class="card"><div class="grid">
+ <label>Monto inicial (USD)<input id="ro-monto" type="number" min="1" step="100" value="10000"></label>
+ <label>Cuánto mover (% de la cartera)<input id="ro-p" type="number" min="1" max="50" step="1" value="5"></label>
+ <label>Mirar la caída o subida de<select id="ro-look"><option value="1">El último mes</option><option value="3">Los últimos 3 meses</option></select></label>
+ <label>Mínimo por acción (%)<input id="ro-min" type="number" min="0" max="25" step="1" value="10"></label>
+ <label>Máximo por acción (%)<input id="ro-max" type="number" min="25" max="100" step="1" value="40"></label>
+ <label>Costo por movimiento (%)<input id="ro-costo" type="number" min="0" max="5" step="0.1" value="0.5"></label>
+</div><p class="warn">El costo representa el spread y la comisión de la app (en Zesty ronda 0,5%) y se descuenta de cada monto que se mueve. El mínimo y el máximo evitan que una sola acción se quede con casi toda la cartera.</p></div>
+<div class="card"><h3>Qué haría cada regla hoy</h3><div class="res" id="ro-hoy"></div></div>
+<div class="card"><h3>Resultado desde enero 2025</h3><div class="tw"><table id="ro-tab"><thead><tr><th>Regla</th><th>Valor hoy</th><th>Rentabilidad</th><th>Peor caída</th><th>Movimientos</th><th>Cartera al final</th></tr></thead><tbody></tbody></table></div>
+<div id="ro-chart" class="chart"></div><p class="warn" id="ro-leg"></p></div>
+<div class="card"><h3>¿Importa cuánto mueves?</h3><p class="muted">Misma prueba con distintos porcentajes, con tu mínimo, máximo, costo y periodo de arriba. Si el resultado cambia mucho de un porcentaje a otro, la regla depende más de la suerte que de una ventaja real. Prueba también cambiar "Mirar la caída o subida de" a 3 meses.</p><div class="tw"><table id="ro-sens"><thead><tr><th>Mover</th><th>A la que sube</th><th>A la que baja</th><th>Sin mover</th><th>Volver al 25%</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h3>Cómo funciona cada regla</h3>
+<p class="muted"><b>A la que sube (tu idea):</b> a fin de mes, si la que más bajó en el periodo elegido tuvo pérdida y la que más subió tuvo ganancia, se saca el porcentaje elegido de la que bajó y se pone en la que subió. Apuesta a que la tendencia sigue.</p>
+<p class="muted"><b>A la que baja (al revés):</b> mismo movimiento pero de la que más subió a la que más bajó. Apuesta a que se recupera.</p>
+<p class="muted"><b>Volver al 25% cada trimestre:</b> el rebalanceo clásico. Cada 3 meses se vende lo que creció de más y se compra lo que quedó bajo el 25%.</p>
+<p class="muted"><b>Sin mover:</b> compras 25% de cada una en enero 2025 y no tocas nada. <b>S&amp;P 500:</b> todo en el ETF SPY.</p>
+<p class="warn">Se usan los cierres mensuales de statmuse (ajustados por dividendos) desde la apertura de enero 2025 y el último precio para hoy. Son menos de dos años de datos: sirve para entender cómo se comporta cada regla, no para saber cuál ganará. No es asesoría financiera.</p></div>
+</section>
