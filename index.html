@@ -112,13 +112,9 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 
 /* menú: en pantallas anchas mostrar todas las pestañas en dos filas en vez de esconderlas */
 @media (min-width:760px){nav{flex-wrap:wrap;overflow:visible}}
-.tm-sel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.tm-btn{border:1px solid var(--line,#d0d5dd);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
-.tm-btn small{opacity:.65}
-.tm-btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs oficial</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -310,8 +306,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <p class="warn">Parte con la misma distribución en ese mes, aplica tus movimientos al cierre y valora todo al último precio. Usa los cierres mensuales de statmuse. Lo que pasó antes no asegura lo que va a pasar. No es asesoría financiera.</p></div>
 </section>
 
-<section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. datos oficiales</h2><p>Las cifras de TIKR (leídas directo de app.tikr.com el 20 dic 2026) comparadas con los estados financieros oficiales de cada empresa. Lo oficial siempre manda. Millones de US$. En Meta, 2017 a 2022 vienen de tu planilla del 25 nov, porque la cuenta gratis de TIKR solo muestra los últimos 3 años.</p></div>
-<div class="tm-sel" role="tablist"><button type="button" class="tm-btn on" data-emp="META">Meta <small>META</small></button><button type="button" class="tm-btn" data-emp="GOOGL">Alphabet <small>GOOGL</small></button><button type="button" class="tm-btn" data-emp="MSFT">Microsoft <small>MSFT</small></button><button type="button" class="tm-btn" data-emp="AMZN">Amazon <small>AMZN</small></button></div>
+<section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. Meta</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de Meta. Lo oficial siempre manda. Millones de US$. 2023 a UDM leídos directo de app.tikr.com el 20 dic 2026; 2017 a 2022 de tu planilla del 25 nov (la cuenta gratis de TIKR no los muestra).</p></div>
 <div class="tm-emp" data-emp="META">
 <div class="kpis">
 <div class="card kpi"><span>Métricas revisadas</span><b>21</b><small>2017 a 2025 y últimos 12 meses</small></div>
@@ -385,7 +380,15 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <tr><td>Meta (oficial)</td><td>74.347</td><td>84.127</td><td>101.054</td><td>128.290</td><td>124.879</td><td>125.713</td><td>153.168</td><td>182.637</td><td>217.243</td><td>272.386</td></tr><tr><td>TIKR</td><td class="">74.347</td><td class="">84.127</td><td class="">101.054</td><td class="">128.290</td><td class="">124.879</td><td class="">125.713</td><td class="">153.168</td><td class="">182.637</td><td class="">217.243</td><td class="">272.386</td></tr><tr><td>Diferencia</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
 </tbody></table></div><p class="muted">Coincide.</p></details>
 <p class="muted">Fuentes oficiales: comunicados de resultados del 4T de cada año (2017 a 2025) y del 3T 2026, y las planillas descargables de resultados y balance del 3T 2026, en investor.atmeta.com (<a href="https://investor.atmeta.com/financials/" target="_blank" rel="noopener">enlace</a>). Revisado el 20 dic 2026.</p></div>
-</div><div class="tm-emp" data-emp="GOOGL" hidden>
+</div>
+<div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
+<div class="card"><h3>Planilla en línea</h3><p class="muted">Tu planilla de Google Sheets. Para llenarla con la comparación de las 4 empresas, escribe en la celda A1: <code>=IMPORTDATA("https://fierabraz.github.io/radar-acciones/tikr_vs_meta.csv")</code></p>
+<div class="sheet"><iframe src="https://docs.google.com/spreadsheets/d/1RBhaax4HbJwLUyzfiRjGm5iFsuwectmUDGyNU5VFgNU/htmlview?widget=true&amp;headers=false" title="Planilla de Google" loading="lazy"></iframe></div>
+<p><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1RBhaax4HbJwLUyzfiRjGm5iFsuwectmUDGyNU5VFgNU/edit?usp=sharing" target="_blank" rel="noopener">Abrir en Google Sheets</a></p></div>
+<p class="warn">Información educativa, no es asesoría financiera.</p>
+</section>
+<section id="tikr-googl" class="tab" data-tab><div class="head"><h2>TIKR vs. Alphabet</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de Alphabet. Lo oficial siempre manda. Millones de US$. Cifras de TIKR leídas directo de app.tikr.com el 20 dic 2026.</p></div>
+<div class="tm-emp" data-emp="GOOGL">
 <div class="kpis">
 <div class="card kpi"><span>Métricas revisadas</span><b>20</b><small>2023 a 2025 y últimos 12 meses</small></div>
 <div class="card kpi"><span>Coinciden</span><b class="ok">16</b><small>Sin diferencias</small></div>
@@ -455,7 +458,13 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <tr><td>Alphabet (oficial)</td><td>283.379</td><td>325.084</td><td>415.265</td><td>677.549</td></tr><tr><td>TIKR</td><td class="">283.379</td><td class="">325.084</td><td class="">415.265</td><td class="">677.549</td></tr><tr><td>Diferencia</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
 </tbody></table></div><p class="muted">Coincide.</p></details>
 <p class="muted">Fuentes oficiales: informes 10-K y 10-Q de Alphabet en la SEC (los mismos que publica en abc.xyz/investor) (<a href="https://abc.xyz/investor/" target="_blank" rel="noopener">enlace</a>). Revisado el 20 dic 2026.</p></div>
-</div><div class="tm-emp" data-emp="MSFT" hidden>
+</div>
+<div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
+
+<p class="warn">Información educativa, no es asesoría financiera.</p>
+</section>
+<section id="tikr-msft" class="tab" data-tab><div class="head"><h2>TIKR vs. Microsoft</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de Microsoft. Lo oficial siempre manda. Millones de US$. Cifras de TIKR leídas directo de app.tikr.com el 20 dic 2026.</p></div>
+<div class="tm-emp" data-emp="MSFT">
 <div class="kpis">
 <div class="card kpi"><span>Métricas revisadas</span><b>20</b><small>FY2024 a FY2026 y últimos 12 meses</small></div>
 <div class="card kpi"><span>Coinciden</span><b class="ok">17</b><small>Sin diferencias</small></div>
@@ -525,7 +534,13 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <tr><td>Microsoft (oficial)</td><td>268.477</td><td>343.479</td><td>442.387</td><td>470.509</td></tr><tr><td>TIKR</td><td class="">268.477</td><td class="">343.479</td><td class="">442.387</td><td class="">470.509</td></tr><tr><td>Diferencia</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
 </tbody></table></div><p class="muted">Coincide.</p></details>
 <p class="muted">Fuentes oficiales: informes 10-K y 10-Q de Microsoft en la SEC y sus comunicados de resultados en microsoft.com/investor (<a href="https://www.microsoft.com/en-us/investor" target="_blank" rel="noopener">enlace</a>). Revisado el 20 dic 2026.</p></div>
-</div><div class="tm-emp" data-emp="AMZN" hidden>
+</div>
+<div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
+
+<p class="warn">Información educativa, no es asesoría financiera.</p>
+</section>
+<section id="tikr-amzn" class="tab" data-tab><div class="head"><h2>TIKR vs. Amazon</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de Amazon. Lo oficial siempre manda. Millones de US$. Cifras de TIKR leídas directo de app.tikr.com el 20 dic 2026.</p></div>
+<div class="tm-emp" data-emp="AMZN">
 <div class="kpis">
 <div class="card kpi"><span>Métricas revisadas</span><b>18</b><small>2023 a 2025 y últimos 12 meses</small></div>
 <div class="card kpi"><span>Coinciden</span><b class="ok">14</b><small>Sin diferencias</small></div>
@@ -591,11 +606,8 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <p class="muted">Fuentes oficiales: informes 10-K y 10-Q de Amazon en la SEC y sus comunicados de resultados en ir.aboutamazon.com (<a href="https://ir.aboutamazon.com/" target="_blank" rel="noopener">enlace</a>). Revisado el 20 dic 2026.</p></div>
 </div>
 <div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
-<div class="card"><h3>Planilla en línea</h3><p class="muted">Tu planilla de Google Sheets. Para llenarla con esta comparación, escribe en la celda A1: <code>=IMPORTDATA("https://fierabraz.github.io/radar-acciones/tikr_vs_meta.csv")</code></p>
-<div class="sheet"><iframe src="https://docs.google.com/spreadsheets/d/1RBhaax4HbJwLUyzfiRjGm5iFsuwectmUDGyNU5VFgNU/htmlview?widget=true&amp;headers=false" title="Planilla de Google" loading="lazy"></iframe></div>
-<p><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1RBhaax4HbJwLUyzfiRjGm5iFsuwectmUDGyNU5VFgNU/edit?usp=sharing" target="_blank" rel="noopener">Abrir en Google Sheets</a></p></div>
+
 <p class="warn">Información educativa, no es asesoría financiera.</p>
-<script>document.querySelectorAll('#tikr .tm-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.emp;document.querySelectorAll('#tikr .tm-btn').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('#tikr .tm-emp').forEach(function(d){d.hidden=d.dataset.emp!==t})})});</script>
 </section>
 <section id="aprende" class="tab" data-tab>
 <div class="head"><h2>Aprende</h2><p>Conceptos clave para usar la calculadora y entender las órdenes de las apps de inversión.</p></div><div class="card">

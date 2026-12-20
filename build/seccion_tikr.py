@@ -1,4 +1,4 @@
-"""Pestaña «TIKR vs oficial»: compara las cifras de TIKR con los estados financieros
+"""Pestañas «TIKR vs <empresa>» (una por empresa): compara las cifras de TIKR con los estados financieros
 oficiales de cada empresa (build/tikr_meta.json para Meta y build/tikr_otras.json
 para Alphabet, Microsoft y Amazon). Genera el HTML de la sección y tikr_vs_meta.csv
 (con columna empresa) en la raíz del sitio."""
@@ -117,15 +117,21 @@ def construir(B, R):
                     w.writerow([emp['ticker'], m['grupo'], m['nombre'], m['tikr_fila'], a, '' if mv is None else mv, '' if tv is None else tv,
                                 '' if d is None else round(d, 2), '' if p is None else round(p, 2),
                                 '' if c is None else ('sí' if c else 'no'), m['nota']])
-    botones = ''.join(f'<button type="button" class="tm-btn{" on" if i == 0 else ""}" data-emp="{e(x["ticker"])}">{e(x["nombre"])} <small>{e(x["ticker"])}</small></button>' for i, x in enumerate(emps))
-    cuerpos = ''.join(_bloque(x, i == 0) for i, x in enumerate(emps))
-    return f'''<section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. datos oficiales</h2><p>Las cifras de TIKR (leídas directo de app.tikr.com el 20 dic 2026) comparadas con los estados financieros oficiales de cada empresa. Lo oficial siempre manda. Millones de US$. En Meta, 2017 a 2022 vienen de tu planilla del 25 nov, porque la cuenta gratis de TIKR solo muestra los últimos 3 años.</p></div>
-<div class="tm-sel" role="tablist">{botones}</div>
-{cuerpos}
-<div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
-<div class="card"><h3>Planilla en línea</h3><p class="muted">Tu planilla de Google Sheets. Para llenarla con esta comparación, escribe en la celda A1: <code>=IMPORTDATA("{CSV_URL}")</code></p>
+    secciones = []
+    nav = []
+    for i, x in enumerate(emps):
+        sid = 'tikr' if i == 0 else 'tikr-' + x['ticker'].lower()
+        nav.append(f'<a href="#{sid}">TIKR vs {e(x["nombre"])}</a>')
+        extra = ''
+        if i == 0:
+            extra = f'''<div class="card"><h3>Planilla en línea</h3><p class="muted">Tu planilla de Google Sheets. Para llenarla con la comparación de las 4 empresas, escribe en la celda A1: <code>=IMPORTDATA("{CSV_URL}")</code></p>
 <div class="sheet"><iframe src="https://docs.google.com/spreadsheets/d/{SHEET_ID}/htmlview?widget=true&amp;headers=false" title="Planilla de Google" loading="lazy"></iframe></div>
-<p><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/{SHEET_ID}/edit?usp=sharing" target="_blank" rel="noopener">Abrir en Google Sheets</a></p></div>
+<p><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/{SHEET_ID}/edit?usp=sharing" target="_blank" rel="noopener">Abrir en Google Sheets</a></p></div>'''
+        intro = x.get('nota_tikr') or 'Cifras de TIKR leídas directo de app.tikr.com el 20 dic 2026.'
+        secciones.append(f'''<section id="{sid}" class="tab" data-tab><div class="head"><h2>TIKR vs. {e(x["nombre"])}</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de {e(x["nombre"])}. Lo oficial siempre manda. Millones de US$. {e(intro)}</p></div>
+{_bloque(x, True)}
+<div class="card"><p class="muted"><a href="tikr_vs_meta.csv">Descargar la comparación de las 4 empresas en CSV</a>.</p></div>
+{extra}
 <p class="warn">Información educativa, no es asesoría financiera.</p>
-<script>document.querySelectorAll('#tikr .tm-btn').forEach(function(b){{b.addEventListener('click',function(){{var t=b.dataset.emp;document.querySelectorAll('#tikr .tm-btn').forEach(function(x){{x.classList.toggle('on',x===b)}});document.querySelectorAll('#tikr .tm-emp').forEach(function(d){{d.hidden=d.dataset.emp!==t}})}})}});</script>
-</section>'''
+</section>''')
+    return '\n'.join(secciones), ''.join(nav)
