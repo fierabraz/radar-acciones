@@ -1,0 +1,563 @@
+{
+ "META": {
+  "fuente": "app.tikr.com (Income Statement), leído el 20 dic 2026",
+  "anios": [
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "UDM"
+  ],
+  "filas": [
+   {
+    "nombre": "Revenues",
+    "tipo": "n",
+    "valores": [
+     40653,
+     55838,
+     70697,
+     85965,
+     117929,
+     116609,
+     134902,
+     164501,
+     200966,
+     241605
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Total Revenues",
+    "tipo": "n",
+    "valores": [
+     40653,
+     55838,
+     70697,
+     85965,
+     117929,
+     116609,
+     134902,
+     164501,
+     200966,
+     241605
+    ],
+    "total": true
+   },
+   {
+    "nombre": "% Change YoY",
+    "tipo": "p",
+    "valores": [
+     47.1,
+     37.4,
+     26.6,
+     21.6,
+     37.2,
+     -1.1,
+     15.7,
+     21.9,
+     22.2,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Cost of Goods Sold",
+    "tipo": "n",
+    "valores": [
+     -5454,
+     -9355,
+     -12770,
+     -16692,
+     -22649,
+     -23754,
+     -25959,
+     -30161,
+     -36175,
+     -45823
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Gross Profit",
+    "tipo": "n",
+    "valores": [
+     35199,
+     46483,
+     57927,
+     69273,
+     95280,
+     92855,
+     108943,
+     134340,
+     164791,
+     195782
+    ],
+    "total": true
+   },
+   {
+    "nombre": "% Change YoY",
+    "tipo": "p",
+    "valores": [
+     47.6,
+     32.1,
+     24.6,
+     19.6,
+     37.5,
+     -2.5,
+     17.3,
+     23.3,
+     22.7,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "% Gross Margins",
+    "tipo": "p",
+    "valores": [
+     86.6,
+     83.2,
+     81.9,
+     80.6,
+     80.8,
+     79.6,
+     80.8,
+     81.7,
+     82.0,
+     81.0
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Selling General & Admin Expenses",
+    "tipo": "n",
+    "valores": [
+     -7242,
+     -11297,
+     -15341,
+     -18155,
+     -23872,
+     -25681,
+     -23709,
+     -21087,
+     -24143,
+     -27968
+    ],
+    "total": false
+   },
+   {
+    "nombre": "R&D Expenses",
+    "tipo": "n",
+    "valores": [
+     -7754,
+     -10273,
+     -13600,
+     -18447,
+     -24655,
+     -33619,
+     -38483,
+     -43873,
+     -57372,
+     -76544
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Total Operating Expenses",
+    "tipo": "n",
+    "valores": [
+     -14996,
+     -21570,
+     -28941,
+     -36602,
+     -48527,
+     -59300,
+     -62192,
+     -64960,
+     -81515,
+     -104512
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Operating Income",
+    "tipo": "n",
+    "valores": [
+     20203,
+     24913,
+     28986,
+     32671,
+     46753,
+     33555,
+     46751,
+     69380,
+     83276,
+     91270
+    ],
+    "total": true
+   },
+   {
+    "nombre": "% Change YoY",
+    "tipo": "p",
+    "valores": [
+     62.6,
+     23.3,
+     16.3,
+     12.7,
+     43.1,
+     -28.2,
+     39.3,
+     48.4,
+     20.0,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "% Operating Margins",
+    "tipo": "p",
+    "valores": [
+     49.7,
+     44.6,
+     41.0,
+     38.0,
+     39.6,
+     28.8,
+     34.7,
+     42.2,
+     41.4,
+     37.8
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Interest Expense",
+    "tipo": "n",
+    "valores": [
+     -6,
+     null,
+     null,
+     null,
+     -23,
+     -185,
+     -446,
+     -715,
+     -1165,
+     -2778
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Interest And Investment Income",
+    "tipo": "n",
+    "valores": [
+     398,
+     652,
+     904,
+     672,
+     484,
+     461,
+     1639,
+     2517,
+     2123,
+     3163
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Currency Exchange Gains (Loss)",
+    "tipo": "n",
+    "valores": [
+     -6,
+     -213,
+     -105,
+     -129,
+     -140,
+     -81,
+     -366,
+     -690,
+     352,
+     -581
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Other Non Operating Income (Expenses)",
+    "tipo": "n",
+    "valores": [
+     5,
+     9,
+     27,
+     -34,
+     210,
+     127,
+     -48,
+     118,
+     208,
+     1769
+    ],
+    "total": false
+   },
+   {
+    "nombre": "EBT Excl. Unusual Items",
+    "tipo": "n",
+    "valores": [
+     20594,
+     25361,
+     29812,
+     33180,
+     47284,
+     33877,
+     47530,
+     70610,
+     84794,
+     92843
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Merger & Restructuring Charges",
+    "tipo": "n",
+    "valores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     -4611,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Gain (Loss) On Sale Of Investments",
+    "tipo": "n",
+    "valores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     -447,
+     -102,
+     53,
+     1138,
+     -2090
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Asset Writedown",
+    "tipo": "n",
+    "valores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Legal Settlements",
+    "tipo": "n",
+    "valores": [
+     null,
+     null,
+     -5000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     -11890
+    ],
+    "total": false
+   },
+   {
+    "nombre": "EBT Incl. Unusual Items",
+    "tipo": "n",
+    "valores": [
+     20594,
+     25361,
+     24812,
+     33180,
+     47284,
+     28819,
+     47428,
+     70663,
+     85932,
+     78863
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Income Tax Expense",
+    "tipo": "n",
+    "valores": [
+     -4660,
+     -3249,
+     -6327,
+     -4034,
+     -7914,
+     -5619,
+     -8330,
+     -8303,
+     -25474,
+     -3614
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Earnings From Continuing Operations",
+    "tipo": "n",
+    "valores": [
+     15934,
+     22112,
+     18485,
+     29146,
+     39370,
+     23200,
+     39098,
+     62360,
+     60458,
+     75249
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Net Income to Company",
+    "tipo": "n",
+    "valores": [
+     15934,
+     22112,
+     18485,
+     29146,
+     39370,
+     23200,
+     39098,
+     62360,
+     60458,
+     75249
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Net Income",
+    "tipo": "n",
+    "valores": [
+     15934,
+     22112,
+     18485,
+     29146,
+     39370,
+     23200,
+     39098,
+     62360,
+     60458,
+     75249
+    ],
+    "total": true
+   },
+   {
+    "nombre": "Preferred Dividend and Other Adjustments",
+    "tipo": "n",
+    "valores": [
+     -14,
+     -1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Net Income to Common Incl Extra Items",
+    "tipo": "n",
+    "valores": [
+     15920,
+     22111,
+     18485,
+     29146,
+     39370,
+     23200,
+     39098,
+     62360,
+     60458,
+     75249
+    ],
+    "total": true
+   },
+   {
+    "nombre": "% Net Income to Common Incl Extra Items Margins",
+    "tipo": "p",
+    "valores": [
+     39.2,
+     39.6,
+     26.1,
+     33.9,
+     33.4,
+     19.9,
+     29.0,
+     37.9,
+     30.1,
+     31.1
+    ],
+    "total": false
+   },
+   {
+    "nombre": "Net Income to Common Excl. Extra Items",
+    "tipo": "n",
+    "valores": [
+     15920,
+     22111,
+     18485,
+     29146,
+     39370,
+     23200,
+     39098,
+     62360,
+     60458,
+     75249
+    ],
+    "total": true
+   },
+   {
+    "nombre": "% Net Income to Common Excl. Extra Items Margins",
+    "tipo": "p",
+    "valores": [
+     39.2,
+     39.6,
+     26.1,
+     33.9,
+     33.4,
+     19.9,
+     29.0,
+     37.9,
+     30.1,
+     31.1
+    ],
+    "total": false
+   }
+  ]
+ }
+}

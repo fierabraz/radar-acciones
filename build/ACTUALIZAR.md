@@ -48,7 +48,7 @@ Cuando Oscar sube una planilla de valoración (Excel por múltiplos), se resumen
 
 ## Pestañas TIKR vs Meta / Alphabet / Microsoft / Amazon
 
-Datos en `build/tikr_meta.json` (Meta: investor.atmeta.com vs. TIKR) y `build/tikr_otras.json` (Alphabet, Microsoft y Amazon: 10-K/10-Q de la SEC y comunicados de resultados vs. TIKR en vivo). `build/seccion_tikr.py` arma una pestaña por empresa (#tikr, #tikr-googl, #tikr-msft, #tikr-amzn), cada una con su Excel descargable `tikr_vs_<ticker>.xlsx` (build/excel_tikr.py: resumen de errores + cifras clave y las que no coinciden) y `tikr_vs_meta.csv` con columna `empresa` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.
+Datos en `build/tikr_meta.json` (Meta: investor.atmeta.com vs. TIKR) y `build/tikr_otras.json` (Alphabet, Microsoft y Amazon: 10-K/10-Q de la SEC y comunicados de resultados vs. TIKR en vivo). `build/seccion_tikr.py` arma una pestaña por empresa (#tikr, #tikr-googl, #tikr-msft, #tikr-amzn), cada una con su Excel descargable `tikr_vs_<ticker>.xlsx` (build/excel_tikr.py: resumen de errores + cifras clave y las que no coinciden + estado de resultados completo de TIKR desde `build/tikr_is_full.json`, por ticker) y `tikr_vs_meta.csv` con columna `empresa` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.
 
 ## Control con TIKR
 

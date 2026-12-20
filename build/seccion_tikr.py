@@ -118,12 +118,14 @@ def construir(B, R):
                     w.writerow([emp['ticker'], m['grupo'], m['nombre'], m['tikr_fila'], a, '' if mv is None else mv, '' if tv is None else tv,
                                 '' if d is None else round(d, 2), '' if p is None else round(p, 2),
                                 '' if c is None else ('sí' if c else 'no'), m['nota']])
+    pe = os.path.join(B, 'tikr_is_full.json')
+    _est = json.load(open(pe)) if os.path.exists(pe) else {}
     secciones = []
     nav = []
     for i, x in enumerate(emps):
         sid = 'tikr' if i == 0 else 'tikr-' + x['ticker'].lower()
         xl = f'tikr_vs_{x["ticker"].lower()}.xlsx'
-        _excel(x, os.path.join(R, xl))
+        _excel(x, os.path.join(R, xl), _est.get(x['ticker']))
         nav.append(f'<a href="#{sid}">TIKR vs {e(x["nombre"])}</a>')
         extra = ''
         if i == 0:
@@ -133,7 +135,7 @@ def construir(B, R):
         intro = x.get('nota_tikr') or 'Cifras de TIKR leídas directo de app.tikr.com el 20 dic 2026.'
         secciones.append(f'''<section id="{sid}" class="tab" data-tab><div class="head"><h2>TIKR vs. {e(x["nombre"])}</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de {e(x["nombre"])}. Lo oficial siempre manda. Millones de US$. {e(intro)}</p></div>
 {_bloque(x, True)}
-<div class="card"><h3>Descargar</h3><p><a class="btn" href="{xl}" download>Excel: TIKR vs. {e(x["nombre"])}</a> <a class="btn ghost" href="tikr_vs_meta.csv">CSV de las 4 empresas</a></p><p class="muted">El Excel trae lo más importante: los errores de TIKR y las cifras clave más las que no coinciden, con la diferencia calculada con fórmulas.</p></div>
+<div class="card"><h3>Descargar</h3><p><a class="btn" href="{xl}" download>Excel: TIKR vs. {e(x["nombre"])}</a> <a class="btn ghost" href="tikr_vs_meta.csv">CSV de las 4 empresas</a></p><p class="muted">El Excel trae los errores de TIKR, las cifras clave más las que no coinciden (con la diferencia calculada con fórmulas){' y el estado de resultados completo de TIKR, línea por línea' if x['ticker'] in _est else ''}.</p></div>
 {extra}
 <p class="warn">Información educativa, no es asesoría financiera.</p>
 </section>''')
