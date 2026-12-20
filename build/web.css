@@ -112,3 +112,6 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 
 /* menú: en pantallas anchas mostrar todas las pestañas en dos filas en vez de esconderlas */
 @media (min-width:760px){nav{flex-wrap:wrap;overflow:visible}}
+.sleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 10px;font-size:13px;color:#374151}
+.sleg-i{display:block}
+.sleg-i svg{vertical-align:middle;margin-right:6px}
