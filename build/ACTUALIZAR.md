@@ -53,3 +53,7 @@ Datos en `build/tikr_meta.json` (Meta: investor.atmeta.com vs. TIKR) y `build/ti
 ## Control con TIKR
 
 `build/tikr_control.json` guarda el objetivo de Wall Street de TIKR (por ticker) que se muestra bajo el objetivo en la tabla y la tarjeta. Lo actualiza Claude a mano con la sesión de TIKR de Oscar; la tarea diaria no lo toca.
+
+## Panel de estimaciones y planilla online
+
+`build/estimaciones.py` (lo llama `build_web.py`) arma la pestaña Estimaciones y escribe en la raíz `estimaciones.json`, `planilla.csv`, `escenarios.csv` y `planilla-online.xlsx`. Los datos de hoy salen de `acciones_full.json` (precio y objetivo, cambian cada día) y de `tikr_meta.json` / `tikr_otras.json` (cifras oficiales de los últimos 12 meses: cambian solo cuando se rehacen esos JSON tras un trimestre nuevo). Los supuestos de partida de cada escenario están en `build/estimaciones_supuestos.json` y son a mano: no los cambia la tarea diaria. La planilla de Google lee `planilla.csv` con `=IMPORTDATA(url; ","; "en_US")`, así que basta con publicar el sitio para que se actualice.
