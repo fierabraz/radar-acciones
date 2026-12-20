@@ -669,5 +669,49 @@
    ],
    "nota": "Coincide."
   }
- ]
+ ],
+ "ticker": "META",
+ "nombre": "Meta",
+ "errores": [
+  [
+   "Resultado operativo (EBIT) inflado cuando hay multas o reestructuraciones",
+   "TIKR saca del EBIT la multa de la FTC de 2019 (US$5.000 M), la reestructuración de 2022 (US$4.611 M) y en los últimos 12 meses US$11.890 M de cargos legales (Meta informó 2.400 en el 2T 2026 y 9.890 en el 3T 2026). Meta los reporta como gasto operativo. En UDM el EBIT de TIKR es US$91.270 M contra US$79.380 M oficiales (+15,0%). Tu planilla toma este EBIT y calcula la utilidad neta como EBIT + intereses − impuestos, así que esos cargos nunca se restan: en la hoja 1.IS la utilidad neta de 2019 sale 23.563 (real 18.485, +27%) y la de 2022 sale 28.212 (real 23.200, +22%)."
+  ],
+  [
+   "Recompras infladas: en UDM Meta no recompró nada",
+   "TIKR suma a «Repurchase of Common Stock» los impuestos que Meta paga al entregar acciones a sus empleados. En UDM muestra US$17.040 M de recompras, pero Meta no recompra acciones desde el 3T 2025: todo eso son impuestos. En 2025: US$44.648 M en TIKR contra US$26.248 M reales (+70%). Afecta la «Asignación de capital» de tu hoja 2.FCF."
+  ],
+  [
+   "Flujo de caja libre más alto que el oficial",
+   "Meta resta del FCF los pagos de arrendamientos financieros; TIKR no. UDM: US$28.649 M en TIKR contra US$25.126 M oficiales (+14%). 2025: US$46.109 M contra US$43.585 M (+5,8%)."
+  ],
+  [
+   "Cargos legales que no cuadran",
+   "TIKR excluye US$11.890 M de «acuerdos legales» en los últimos 12 meses, pero Meta informó US$12.290 M (2.400 en el 2T y 9.890 en el 3T 2026). Tu planilla del 25 nov tenía 9.890, así que TIKR ya cambió la cifra después de que la descargaste."
+  ],
+  [
+   "Tu planilla quedó desactualizada",
+   "Desde el 25 nov TIKR corrigió los últimos 12 meses: ya no copia de 2025 la ganancia en inversiones, el tipo de cambio ni otros no operativos, e intereses pagados pasó de 696 a 1.461. Pero subió el EBIT de 89.270 a 91.270 y la deuda total de 112.095 a 114.842. Conviene volver a descargar los datos antes de valorar."
+  ],
+  [
+   "Activo fijo (PP&E) y deuda con arriendos incluidos",
+   "TIKR suma al PP&E los derechos de uso por arriendos operativos (UDM 279.798 contra 253.222 oficial) y a la deuda los pasivos por arriendo (114.842 contra 80.922 en bonos). No es un error de cifra sino de definición, pero cambia la deuda neta y el capital invertido."
+  ],
+  [
+   "Gastos movidos entre Marketing y Gastos generales",
+   "Desde 2023 TIKR pasa unos US$2.000 a 2.100 M de Gastos generales a Marketing. La suma de ambos coincide, así que no afecta el EBIT."
+  ],
+  [
+   "La columna «2026» no es el año 2026",
+   "En las hojas 7, 8 y 9 la columna con fecha 31 dic 2026 es en realidad UDM al 30 sep 2026 (la misma cifra que la columna LTM). El año 2026 completo se publica a fines de enero de 2027."
+  ]
+ ],
+ "ok_txt": "Ventas, utilidad neta, utilidad por acción, impuestos, flujo operativo, CapEx, compensación en acciones, dividendos, caja y patrimonio coinciden en todos los años.",
+ "kpi": [
+  "EBIT UDM de TIKR",
+  "+15,0%",
+  "Más alto que el oficial"
+ ],
+ "fuente_txt": "comunicados de resultados del 4T de cada año (2017 a 2025) y del 3T 2026, y las planillas descargables de resultados y balance del 3T 2026, en investor.atmeta.com",
+ "nota_tikr": "2023 a UDM leídos directo de app.tikr.com el 20 dic 2026; 2017 a 2022 de tu planilla del 25 nov (la cuenta gratis de TIKR no los muestra)."
 }

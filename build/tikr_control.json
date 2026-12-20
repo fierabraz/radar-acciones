@@ -1,4 +1,23 @@
 {
  "nota": "Control con TIKR (app.tikr.com, leído con la sesión de Oscar). No lo actualiza la tarea diaria: se actualiza a mano.",
- "META": {"objetivo": 841.31, "precio": 712.46, "fecha": "2026-12-18"}
+ "META": {
+  "objetivo": 841.31,
+  "precio": 712.46,
+  "fecha": "2026-12-18"
+ },
+ "GOOGL": {
+  "objetivo": 391.43,
+  "precio": 282.49,
+  "fecha": "2026-12-18"
+ },
+ "MSFT": {
+  "objetivo": 634.14,
+  "precio": 452.15,
+  "fecha": "2026-12-18"
+ },
+ "AMZN": {
+  "objetivo": 327.2,
+  "precio": 264.38,
+  "fecha": "2026-12-18"
+ }
 }

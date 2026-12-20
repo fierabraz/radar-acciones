@@ -1,0 +1,1212 @@
+{
+ "revisado": "2026-12-20",
+ "tikr_fecha": "2026-12-20",
+ "empresas": [
+  {
+   "ticker": "GOOGL",
+   "nombre": "Alphabet",
+   "fuente_oficial": "https://abc.xyz/investor/",
+   "fuente_txt": "informes 10-K y 10-Q de Alphabet en la SEC (los mismos que publica en abc.xyz/investor)",
+   "anios": [
+    "2023",
+    "2024",
+    "2025",
+    "UDM"
+   ],
+   "corte_udm": "UDM = últimos 12 meses al 30 sep 2026.",
+   "kpi": [
+    "Dividendos UDM en TIKR",
+    "−76%",
+    "Solo cuenta un trimestre"
+   ],
+   "errores": [
+    [
+     "Dividendos de los últimos 12 meses mal calculados",
+     "TIKR muestra US$2.536 M de dividendos pagados en los últimos 12 meses, pero Alphabet pagó US$10.703 M (2025 completo: 10.049, más 8.167 en enero a septiembre de 2026, menos 7.513 del mismo período de 2025). TIKR está tomando un solo trimestre."
+    ],
+    [
+     "Depreciación de los últimos 12 meses algo más alta",
+     "TIKR: US$28.540 M; Alphabet: US$27.995 M (+1,9%). Los años completos sí coinciden."
+    ],
+    [
+     "Activo fijo y deuda con arriendos incluidos",
+     "Igual que con Meta: TIKR suma los arriendos al activo fijo (393.100 contra 372.827) y a la deuda (150.331 contra 126.118 en bonos). Es diferencia de definición."
+    ]
+   ],
+   "ok_txt": "Ventas, costos, resultado operativo, utilidad neta, impuestos, flujo operativo, CapEx, flujo de caja libre (Alphabet lo calcula igual que TIKR), recompras, caja y patrimonio coinciden.",
+   "metricas": [
+    {
+     "id": "ventas",
+     "nombre": "Ventas",
+     "tikr_fila": "Total Revenues",
+     "grupo": "Resultados",
+     "meta": [
+      307394,
+      350018,
+      402836,
+      471098
+     ],
+     "tikr": [
+      307394,
+      350018,
+      402836,
+      471098
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "cogs",
+     "nombre": "Costo de ventas",
+     "tikr_fila": "Cost of Goods Sold",
+     "grupo": "Resultados",
+     "meta": [
+      133332,
+      146306,
+      162535,
+      184400
+     ],
+     "tikr": [
+      133332,
+      146306,
+      162535,
+      184400
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "id",
+     "nombre": "Investigación y desarrollo",
+     "tikr_fila": "R&D Expenses",
+     "grupo": "Resultados",
+     "meta": [
+      45427,
+      49326,
+      61087,
+      74463
+     ],
+     "tikr": [
+      45427,
+      49326,
+      61087,
+      74463
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "mkt",
+     "nombre": "Ventas y marketing",
+     "tikr_fila": "Selling and Marketing Expense",
+     "grupo": "Resultados",
+     "meta": [
+      27917,
+      27808,
+      28693,
+      33028
+     ],
+     "tikr": [
+      27917,
+      27808,
+      28693,
+      33028
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "gya",
+     "nombre": "Gastos generales y de administración",
+     "tikr_fila": "General and Administrative Expense",
+     "grupo": "Resultados",
+     "meta": [
+      16425,
+      14188,
+      21482,
+      22231
+     ],
+     "tikr": [
+      16425,
+      14188,
+      21482,
+      22231
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "ebit",
+     "nombre": "Resultado operativo (EBIT)",
+     "tikr_fila": "Operating Income",
+     "grupo": "Resultados",
+     "meta": [
+      84293,
+      112390,
+      129039,
+      156976
+     ],
+     "tikr": [
+      84293,
+      112390,
+      129039,
+      156976
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "imp",
+     "nombre": "Impuestos",
+     "tikr_fila": "Income Tax Expense",
+     "grupo": "Resultados",
+     "meta": [
+      11922,
+      19697,
+      26656,
+      51943
+     ],
+     "tikr": [
+      11922,
+      19697,
+      26656,
+      51943
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "neta",
+     "nombre": "Utilidad neta",
+     "tikr_fila": "Net Income",
+     "grupo": "Resultados",
+     "meta": [
+      73795,
+      100118,
+      132170,
+      235694
+     ],
+     "tikr": [
+      73795,
+      100118,
+      132170,
+      235694
+     ],
+     "nota": "Coincide. UDM incluye ganancias grandes por revalorización de inversiones."
+    },
+    {
+     "id": "bpa",
+     "nombre": "Utilidad por acción diluida (US$)",
+     "tikr_fila": "Diluted EPS Excl Extra Items",
+     "grupo": "Resultados",
+     "meta": [
+      5.8,
+      8.04,
+      10.81,
+      null
+     ],
+     "tikr": [
+      5.8,
+      8.04,
+      10.8,
+      19.12
+     ],
+     "nota": "Coincide (2025: 10,81 oficial contra 10,80, redondeo). UDM no se compara porque no se puede sumar exacto.",
+     "dec": 2
+    },
+    {
+     "id": "cfo",
+     "nombre": "Flujo de caja operativo",
+     "tikr_fila": "Cash from Operations",
+     "grupo": "Flujo de caja",
+     "meta": [
+      101746,
+      125299,
+      164713,
+      179551
+     ],
+     "tikr": [
+      101746,
+      125299,
+      164713,
+      179551
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "capex",
+     "nombre": "CapEx",
+     "tikr_fila": "Capital Expenditure",
+     "grupo": "Flujo de caja",
+     "meta": [
+      32251,
+      52535,
+      91447,
+      159804
+     ],
+     "tikr": [
+      32251,
+      52535,
+      91447,
+      159804
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "fcf",
+     "nombre": "Flujo de caja libre (FCF)",
+     "tikr_fila": "Free Cash Flow",
+     "grupo": "Flujo de caja",
+     "meta": [
+      69495,
+      72764,
+      73266,
+      19747
+     ],
+     "tikr": [
+      69495,
+      72764,
+      73266,
+      19747
+     ],
+     "nota": "Coincide: Alphabet define el FCF como flujo operativo menos CapEx, igual que TIKR."
+    },
+    {
+     "id": "recompras",
+     "nombre": "Recompras de acciones",
+     "tikr_fila": "Repurchase of Common Stock",
+     "grupo": "Flujo de caja",
+     "meta": [
+      61504,
+      62222,
+      45709,
+      5899
+     ],
+     "tikr": [
+      61504,
+      62222,
+      45709,
+      5899
+     ],
+     "nota": "Coincide. Alphabet casi dejó de recomprar en 2026."
+    },
+    {
+     "id": "div",
+     "nombre": "Dividendos pagados",
+     "tikr_fila": "Common Dividends Paid",
+     "grupo": "Flujo de caja",
+     "meta": [
+      null,
+      7363,
+      10049,
+      10703
+     ],
+     "tikr": [
+      null,
+      7363,
+      10049,
+      2536
+     ],
+     "nota": "En UDM TIKR toma un solo trimestre (2.536). Alphabet pagó 10.703 en los últimos 12 meses."
+    },
+    {
+     "id": "sbc",
+     "nombre": "Compensación en acciones",
+     "tikr_fila": "Stock-Based Compensation",
+     "grupo": "Flujo de caja",
+     "meta": [
+      22460,
+      22785,
+      24953,
+      30409
+     ],
+     "tikr": [
+      22460,
+      22785,
+      24953,
+      30409
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "da",
+     "nombre": "Depreciación",
+     "tikr_fila": "Total Depreciation & Amortization",
+     "grupo": "Flujo de caja",
+     "meta": [
+      null,
+      null,
+      21136,
+      27995
+     ],
+     "tikr": [
+      11946,
+      15311,
+      21136,
+      28540
+     ],
+     "nota": "2025 coincide. En UDM TIKR tiene 545 más que la depreciación informada por Alphabet."
+    },
+    {
+     "id": "ppe",
+     "nombre": "Activo fijo neto (PP&E)",
+     "tikr_fila": "Net Property Plant And Equipment",
+     "grupo": "Balance",
+     "meta": [
+      134345,
+      171036,
+      246597,
+      372827
+     ],
+     "tikr": [
+      148436,
+      184624,
+      261818,
+      393100
+     ],
+     "nota": "TIKR le suma los derechos de uso por arriendos operativos, que la empresa muestra en otra línea."
+    },
+    {
+     "id": "deuda",
+     "nombre": "Deuda total",
+     "tikr_fila": "Total Debt",
+     "grupo": "Balance",
+     "meta": [
+      12870,
+      11882,
+      48543,
+      126118
+     ],
+     "tikr": [
+      29787,
+      30437,
+      66996,
+      150331
+     ],
+     "nota": "La empresa informa como deuda sus bonos y préstamos. TIKR además suma los pasivos por arriendo. Es diferencia de definición, pero cambia la deuda neta."
+    },
+    {
+     "id": "caja",
+     "nombre": "Caja e inversiones de corto plazo",
+     "tikr_fila": "Total Cash And Short Term Investments",
+     "grupo": "Balance",
+     "meta": [
+      110916,
+      95657,
+      126843,
+      265098
+     ],
+     "tikr": [
+      110916,
+      95657,
+      126843,
+      265098
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "patrimonio",
+     "nombre": "Patrimonio",
+     "tikr_fila": "Total Equity",
+     "grupo": "Balance",
+     "meta": [
+      283379,
+      325084,
+      415265,
+      677549
+     ],
+     "tikr": [
+      283379,
+      325084,
+      415265,
+      677549
+     ],
+     "nota": "Coincide."
+    }
+   ]
+  },
+  {
+   "ticker": "MSFT",
+   "nombre": "Microsoft",
+   "fuente_oficial": "https://www.microsoft.com/en-us/investor",
+   "fuente_txt": "informes 10-K y 10-Q de Microsoft en la SEC y sus comunicados de resultados en microsoft.com/investor",
+   "anios": [
+    "FY2024",
+    "FY2025",
+    "FY2026",
+    "UDM"
+   ],
+   "corte_udm": "El año fiscal de Microsoft termina el 30 de junio. UDM = últimos 12 meses al 30 sep 2026 (FY2026 + 1T del FY2027 − 1T del FY2026).",
+   "kpi": [
+    "Depreciación FY2024 en TIKR",
+    "−10%",
+    "Cifras redondeadas"
+   ],
+   "errores": [
+    [
+     "Depreciación y amortización redondeada y desactualizada",
+     "TIKR muestra cifras redondas: 20.000, 28.000, 39.000 y 42.500. El flujo de caja de Microsoft dice 22.287 (FY2024), 29.433 (FY2025), 38.534 (FY2026) y 42.131 (UDM). Si calculas el EBITDA como EBIT + depreciación, en FY2024 queda subestimado en 2.287."
+    ],
+    [
+     "Activo fijo y deuda con arriendos incluidos",
+     "TIKR suma los arriendos al activo fijo (377.022 contra 346.844) y a la deuda (133.931 contra 35.481 en bonos). En Microsoft la diferencia es enorme porque arrienda muchos centros de datos."
+    ]
+   ],
+   "ok_txt": "Ventas, costos, resultado operativo, utilidad neta, utilidad por acción, impuestos, flujo operativo, CapEx, flujo de caja libre, recompras, dividendos, caja y patrimonio coinciden.",
+   "metricas": [
+    {
+     "id": "ventas",
+     "nombre": "Ventas",
+     "tikr_fila": "Total Revenues",
+     "grupo": "Resultados",
+     "meta": [
+      245122,
+      281724,
+      331839,
+      346445
+     ],
+     "tikr": [
+      245122,
+      281724,
+      331839,
+      346445
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "cogs",
+     "nombre": "Costo de ventas",
+     "tikr_fila": "Cost of Goods Sold",
+     "grupo": "Resultados",
+     "meta": [
+      74114,
+      87831,
+      106374,
+      112051
+     ],
+     "tikr": [
+      74114,
+      87831,
+      106374,
+      112051
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "id",
+     "nombre": "Investigación y desarrollo",
+     "tikr_fila": "R&D Expenses",
+     "grupo": "Resultados",
+     "meta": [
+      29510,
+      32488,
+      35562,
+      36463
+     ],
+     "tikr": [
+      29510,
+      32488,
+      35562,
+      36463
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "mkt",
+     "nombre": "Ventas y marketing",
+     "tikr_fila": "Selling and Marketing Expense",
+     "grupo": "Resultados",
+     "meta": [
+      24456,
+      25654,
+      26710,
+      26709
+     ],
+     "tikr": [
+      24456,
+      25654,
+      26710,
+      26709
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "gya",
+     "nombre": "Gastos generales y de administración",
+     "tikr_fila": "General and Administrative Expense",
+     "grupo": "Resultados",
+     "meta": [
+      7609,
+      7223,
+      7956,
+      8031
+     ],
+     "tikr": [
+      7609,
+      7223,
+      7956,
+      8031
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "ebit",
+     "nombre": "Resultado operativo (EBIT)",
+     "tikr_fila": "Operating Income",
+     "grupo": "Resultados",
+     "meta": [
+      109433,
+      128528,
+      155237,
+      163191
+     ],
+     "tikr": [
+      109433,
+      128528,
+      155237,
+      163191
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "imp",
+     "nombre": "Impuestos",
+     "tikr_fila": "Income Tax Expense",
+     "grupo": "Resultados",
+     "meta": [
+      19651,
+      21795,
+      32185,
+      34955
+     ],
+     "tikr": [
+      19651,
+      21795,
+      32185,
+      34955
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "neta",
+     "nombre": "Utilidad neta",
+     "tikr_fila": "Net Income",
+     "grupo": "Resultados",
+     "meta": [
+      88136,
+      101832,
+      133749,
+      142631
+     ],
+     "tikr": [
+      88136,
+      101832,
+      133749,
+      142631
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "bpa",
+     "nombre": "Utilidad por acción diluida (US$)",
+     "tikr_fila": "Diluted EPS Excl Extra Items",
+     "grupo": "Resultados",
+     "meta": [
+      11.8,
+      13.64,
+      17.95,
+      19.15
+     ],
+     "tikr": [
+      11.8,
+      13.64,
+      17.95,
+      19.15
+     ],
+     "nota": "Coincide.",
+     "dec": 2
+    },
+    {
+     "id": "cfo",
+     "nombre": "Flujo de caja operativo",
+     "tikr_fila": "Cash from Operations",
+     "grupo": "Flujo de caja",
+     "meta": [
+      118548,
+      136162,
+      182935,
+      195878
+     ],
+     "tikr": [
+      118548,
+      136162,
+      182935,
+      195878
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "capex",
+     "nombre": "CapEx",
+     "tikr_fila": "Capital Expenditure",
+     "grupo": "Flujo de caja",
+     "meta": [
+      44477,
+      64551,
+      115948,
+      135921
+     ],
+     "tikr": [
+      44477,
+      64551,
+      115948,
+      135921
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "fcf",
+     "nombre": "Flujo de caja libre (FCF)",
+     "tikr_fila": "Free Cash Flow",
+     "grupo": "Flujo de caja",
+     "meta": [
+      74071,
+      71611,
+      66987,
+      59957
+     ],
+     "tikr": [
+      74071,
+      71611,
+      66987,
+      59957
+     ],
+     "nota": "Coincide (flujo operativo menos compras de activo fijo)."
+    },
+    {
+     "id": "recompras",
+     "nombre": "Recompras de acciones",
+     "tikr_fila": "Repurchase of Common Stock",
+     "grupo": "Flujo de caja",
+     "meta": [
+      17254,
+      18420,
+      22271,
+      21000
+     ],
+     "tikr": [
+      17254,
+      18420,
+      22271,
+      21000
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "div",
+     "nombre": "Dividendos pagados",
+     "tikr_fila": "Common Dividends Paid",
+     "grupo": "Flujo de caja",
+     "meta": [
+      21771,
+      24082,
+      26445,
+      27033
+     ],
+     "tikr": [
+      21771,
+      24082,
+      26445,
+      27033
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "sbc",
+     "nombre": "Compensación en acciones",
+     "tikr_fila": "Stock-Based Compensation",
+     "grupo": "Flujo de caja",
+     "meta": [
+      10734,
+      11974,
+      12405,
+      12556
+     ],
+     "tikr": [
+      10734,
+      11974,
+      12405,
+      12556
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "da",
+     "nombre": "Depreciación y amortización",
+     "tikr_fila": "Total Depreciation & Amortization",
+     "grupo": "Flujo de caja",
+     "meta": [
+      22287,
+      29433,
+      38534,
+      42131
+     ],
+     "tikr": [
+      20000,
+      28000,
+      39000,
+      42500
+     ],
+     "nota": "TIKR usa cifras redondeadas. Microsoft recalculó FY2025 (antes 34.153, ahora 29.433); FY2024 es la cifra del comunicado del FY2025."
+    },
+    {
+     "id": "ppe",
+     "nombre": "Activo fijo neto (PP&E)",
+     "tikr_fila": "Net Property Plant And Equipment",
+     "grupo": "Balance",
+     "meta": [
+      135591,
+      204966,
+      313076,
+      346844
+     ],
+     "tikr": [
+      154552,
+      229789,
+      337253,
+      377022
+     ],
+     "nota": "TIKR le suma los derechos de uso por arriendos operativos, que la empresa muestra en otra línea."
+    },
+    {
+     "id": "deuda",
+     "nombre": "Deuda total",
+     "tikr_fila": "Total Debt",
+     "grupo": "Balance",
+     "meta": [
+      44937,
+      43151,
+      40294,
+      35481
+     ],
+     "tikr": [
+      97852,
+      112184,
+      128813,
+      133931
+     ],
+     "nota": "La empresa informa como deuda sus bonos y préstamos. TIKR además suma los pasivos por arriendo. Es diferencia de definición, pero cambia la deuda neta."
+    },
+    {
+     "id": "caja",
+     "nombre": "Caja e inversiones de corto plazo",
+     "tikr_fila": "Total Cash And Short Term Investments",
+     "grupo": "Balance",
+     "meta": [
+      75543,
+      94565,
+      76843,
+      64509
+     ],
+     "tikr": [
+      75543,
+      94565,
+      76843,
+      64509
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "patrimonio",
+     "nombre": "Patrimonio",
+     "tikr_fila": "Total Equity",
+     "grupo": "Balance",
+     "meta": [
+      268477,
+      343479,
+      442387,
+      470509
+     ],
+     "tikr": [
+      268477,
+      343479,
+      442387,
+      470509
+     ],
+     "nota": "Coincide."
+    }
+   ]
+  },
+  {
+   "ticker": "AMZN",
+   "nombre": "Amazon",
+   "fuente_oficial": "https://ir.aboutamazon.com/",
+   "fuente_txt": "informes 10-K y 10-Q de Amazon en la SEC y sus comunicados de resultados en ir.aboutamazon.com",
+   "anios": [
+    "2023",
+    "2024",
+    "2025",
+    "UDM"
+   ],
+   "corte_udm": "UDM = últimos 12 meses al 30 sep 2026.",
+   "kpi": [
+    "FCF 2025 en TIKR",
+    "−31%",
+    "Más bajo que el oficial"
+   ],
+   "errores": [
+    [
+     "Flujo de caja libre más bajo que el oficial",
+     "Amazon calcula el FCF como flujo operativo menos compras de activo fijo netas de ventas e incentivos. TIKR no descuenta esas ventas e incentivos: en 2025 muestra US$7.695 M contra US$11.194 M oficiales (−31%) y en UDM −46.892 contra −42.357."
+    ],
+    [
+     "Tecnología e infraestructura de los últimos 12 meses",
+     "TIKR: US$124.690 M; Amazon: US$126.938 M (2025 completo más enero a septiembre de 2026, menos el mismo período de 2025). Los años completos coinciden."
+    ],
+    [
+     "Activo fijo y deuda con arriendos incluidos",
+     "TIKR suma los arriendos al activo fijo (605.772 contra 508.862) y a la deuda (304.841 contra 179.952 en bonos). Es diferencia de definición, pero casi duplica la deuda."
+    ]
+   ],
+   "ok_txt": "Ventas, costos, resultado operativo, utilidad neta, utilidad por acción, impuestos, flujo operativo, CapEx bruto, depreciación, caja y patrimonio coinciden. Amazon no recompra acciones ni paga dividendos.",
+   "metricas": [
+    {
+     "id": "ventas",
+     "nombre": "Ventas",
+     "tikr_fila": "Total Revenues",
+     "grupo": "Resultados",
+     "meta": [
+      574785,
+      637959,
+      716924,
+      797455
+     ],
+     "tikr": [
+      574785,
+      637959,
+      716924,
+      797455
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "cogs",
+     "nombre": "Costo de ventas",
+     "tikr_fila": "Cost of Goods Sold",
+     "grupo": "Resultados",
+     "meta": [
+      304739,
+      326288,
+      356414,
+      387773
+     ],
+     "tikr": [
+      304739,
+      326288,
+      356414,
+      387773
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "id",
+     "nombre": "Tecnología e infraestructura",
+     "tikr_fila": "R&D Expenses",
+     "grupo": "Resultados",
+     "meta": [
+      85622,
+      88544,
+      108521,
+      126938
+     ],
+     "tikr": [
+      85622,
+      88544,
+      108521,
+      124690
+     ],
+     "nota": "Años completos coinciden. En UDM TIKR tiene 2.248 menos."
+    },
+    {
+     "id": "mkt",
+     "nombre": "Ventas y marketing",
+     "tikr_fila": "Selling and Marketing Expense",
+     "grupo": "Resultados",
+     "meta": [
+      44370,
+      43907,
+      47129,
+      47925
+     ],
+     "tikr": [
+      44370,
+      43907,
+      47129,
+      47925
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "gya",
+     "nombre": "Gastos generales y de administración",
+     "tikr_fila": "General and Administrative Expense",
+     "grupo": "Resultados",
+     "meta": [
+      11816,
+      11359,
+      11172,
+      10780
+     ],
+     "tikr": [
+      11816,
+      11359,
+      11172,
+      10780
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "ebit",
+     "nombre": "Resultado operativo (EBIT)",
+     "tikr_fila": "Operating Income",
+     "grupo": "Resultados",
+     "meta": [
+      36852,
+      68593,
+      79975,
+      104366
+     ],
+     "tikr": [
+      36852,
+      68593,
+      79975,
+      104366
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "imp",
+     "nombre": "Impuestos",
+     "tikr_fila": "Income Tax Expense",
+     "grupo": "Resultados",
+     "meta": [
+      7120,
+      9265,
+      19087,
+      38885
+     ],
+     "tikr": [
+      7120,
+      9265,
+      19087,
+      38885
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "neta",
+     "nombre": "Utilidad neta",
+     "tikr_fila": "Net Income",
+     "grupo": "Resultados",
+     "meta": [
+      30425,
+      59248,
+      77670,
+      134779
+     ],
+     "tikr": [
+      30425,
+      59248,
+      77670,
+      134779
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "bpa",
+     "nombre": "Utilidad por acción diluida (US$)",
+     "tikr_fila": "Diluted EPS Excl Extra Items",
+     "grupo": "Resultados",
+     "meta": [
+      2.9,
+      5.53,
+      7.17,
+      12.37
+     ],
+     "tikr": [
+      2.9,
+      5.53,
+      7.17,
+      12.37
+     ],
+     "nota": "Coincide.",
+     "dec": 2
+    },
+    {
+     "id": "cfo",
+     "nombre": "Flujo de caja operativo",
+     "tikr_fila": "Cash from Operations",
+     "grupo": "Flujo de caja",
+     "meta": [
+      84946,
+      115877,
+      139514,
+      168300
+     ],
+     "tikr": [
+      84946,
+      115877,
+      139514,
+      168300
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "capex",
+     "nombre": "CapEx (compras brutas)",
+     "tikr_fila": "Capital Expenditure",
+     "grupo": "Flujo de caja",
+     "meta": [
+      52729,
+      82999,
+      131819,
+      215192
+     ],
+     "tikr": [
+      52729,
+      82999,
+      131819,
+      215192
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "fcf",
+     "nombre": "Flujo de caja libre (FCF)",
+     "tikr_fila": "Free Cash Flow",
+     "grupo": "Flujo de caja",
+     "meta": [
+      36813,
+      38219,
+      11194,
+      -42357
+     ],
+     "tikr": [
+      32217,
+      32878,
+      7695,
+      -46892
+     ],
+     "nota": "TIKR no descuenta las ventas de activo fijo e incentivos (4.535 en UDM), que Amazon sí descuenta."
+    },
+    {
+     "id": "sbc",
+     "nombre": "Compensación en acciones",
+     "tikr_fila": "Stock-Based Compensation",
+     "grupo": "Flujo de caja",
+     "meta": [
+      24023,
+      22011,
+      19467,
+      19873
+     ],
+     "tikr": [
+      24023,
+      22011,
+      19467,
+      19873
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "da",
+     "nombre": "Depreciación y amortización",
+     "tikr_fila": "Total Depreciation & Amortization",
+     "grupo": "Flujo de caja",
+     "meta": [
+      48663,
+      52795,
+      65756,
+      79353
+     ],
+     "tikr": [
+      48663,
+      52795,
+      65756,
+      79353
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "ppe",
+     "nombre": "Activo fijo neto (PP&E)",
+     "tikr_fila": "Net Property Plant And Equipment",
+     "grupo": "Balance",
+     "meta": [
+      204177,
+      252665,
+      357025,
+      508862
+     ],
+     "tikr": [
+      276690,
+      328806,
+      443079,
+      605772
+     ],
+     "nota": "TIKR le suma los derechos de uso por arriendos operativos, que la empresa muestra en otra línea."
+    },
+    {
+     "id": "deuda",
+     "nombre": "Deuda total",
+     "tikr_fila": "Total Debt",
+     "grupo": "Balance",
+     "meta": [
+      66808,
+      57640,
+      68396,
+      179952
+     ],
+     "tikr": [
+      161574,
+      155401,
+      178547,
+      304841
+     ],
+     "nota": "La empresa informa como deuda sus bonos y préstamos. TIKR además suma los pasivos por arriendo. Es diferencia de definición, pero cambia la deuda neta."
+    },
+    {
+     "id": "caja",
+     "nombre": "Caja e inversiones de corto plazo",
+     "tikr_fila": "Total Cash And Short Term Investments",
+     "grupo": "Balance",
+     "meta": [
+      86780,
+      101202,
+      123029,
+      114226
+     ],
+     "tikr": [
+      86780,
+      101202,
+      123029,
+      114226
+     ],
+     "nota": "Coincide."
+    },
+    {
+     "id": "patrimonio",
+     "nombre": "Patrimonio",
+     "tikr_fila": "Total Equity",
+     "grupo": "Balance",
+     "meta": [
+      201875,
+      285970,
+      411065,
+      613601
+     ],
+     "tikr": [
+      201875,
+      285970,
+      411065,
+      613601
+     ],
+     "nota": "Coincide."
+    }
+   ]
+  }
+ ]
+}

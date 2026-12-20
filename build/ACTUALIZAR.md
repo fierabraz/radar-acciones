@@ -46,9 +46,9 @@ Reglas para avisar a Oscar en su celular:
 
 Cuando Oscar sube una planilla de valoración (Excel por múltiplos), se resumen sus resultados por ticker: `precio_justo` por año, `precio_compra_15` (precio máximo para ganar 15% al año), `rango_2027`, múltiplo usado, supuestos y alertas. La tarjeta de la empresa muestra "Tu valoración" y recalcula las distancias con el precio del día; no hay que tocarla en la actualización diaria.
 
-## Pestaña TIKR vs Meta
+## Pestaña TIKR vs oficial
 
-Datos en `build/tikr_meta.json` (cifras oficiales de investor.atmeta.com vs. las de TIKR de la planilla). `build/seccion_tikr.py` arma la pestaña y `tikr_vs_meta.csv` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.
+Datos en `build/tikr_meta.json` (Meta: investor.atmeta.com vs. TIKR) y `build/tikr_otras.json` (Alphabet, Microsoft y Amazon: 10-K/10-Q de la SEC y comunicados de resultados vs. TIKR en vivo). `build/seccion_tikr.py` arma la pestaña con un botón por empresa y `tikr_vs_meta.csv` con columna `empresa` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.
 
 ## Control con TIKR
 
