@@ -49,3 +49,7 @@ Cuando Oscar sube una planilla de valoración (Excel por múltiplos), se resumen
 ## Pestaña TIKR vs Meta
 
 Datos en `build/tikr_meta.json` (cifras oficiales de investor.atmeta.com vs. las de TIKR de la planilla). `build/seccion_tikr.py` arma la pestaña y `tikr_vs_meta.csv` (para la planilla de Google con `=IMPORTDATA`). No se actualiza sola: cuando Meta publique un trimestre nuevo hay que rehacer el JSON.
+
+## Control con TIKR
+
+`build/tikr_control.json` guarda el objetivo de Wall Street de TIKR (por ticker) que se muestra bajo el objetivo en la tabla y la tarjeta. Lo actualiza Claude a mano con la sesión de TIKR de Oscar; la tarea diaria no lo toca.
