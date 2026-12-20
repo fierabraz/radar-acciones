@@ -114,7 +114,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 @media (min-width:760px){nav{flex-wrap:wrap;overflow:visible}}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Cartera 25%</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -282,25 +282,28 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <div class="cards" id="ev-cards"></div>
 <p class="warn" id="ev-nota"></p></section>
 
-<section id="rotacion" class="tab tools" data-tab><div class="head"><h2>Cartera 25% en cada una</h2><p>Empiezas con 25% en Meta, Alphabet, Microsoft y Amazon. Cada fin de mes se aplica una regla para mover dinero entre ellas. Aquí ves qué habría pasado desde enero 2025 con cada regla y qué haría cada una hoy.</p></div>
-<div class="card"><div class="grid">
- <label>Monto inicial (USD)<input id="ro-monto" type="number" min="1" step="100" value="10000"></label>
- <label>Cuánto mover (% de la cartera)<input id="ro-p" type="number" min="1" max="50" step="1" value="5"></label>
- <label>Mirar la caída o subida de<select id="ro-look"><option value="1">El último mes</option><option value="3">Los últimos 3 meses</option></select></label>
- <label>Mínimo por acción (%)<input id="ro-min" type="number" min="0" max="25" step="1" value="10"></label>
- <label>Máximo por acción (%)<input id="ro-max" type="number" min="25" max="100" step="1" value="40"></label>
- <label>Costo por movimiento (%)<input id="ro-costo" type="number" min="0" max="5" step="0.1" value="0.5"></label>
-</div><p class="warn">El costo representa el spread y la comisión de la app (en Zesty ronda 0,5%) y se descuenta de cada monto que se mueve. El mínimo y el máximo evitan que una sola acción se quede con casi toda la cartera.</p></div>
-<div class="card"><h3>Qué haría cada regla hoy</h3><div class="res" id="ro-hoy"></div></div>
-<div class="card"><h3>Resultado desde enero 2025</h3><div class="tw"><table id="ro-tab"><thead><tr><th>Regla</th><th>Valor hoy</th><th>Rentabilidad</th><th>Peor caída</th><th>Movimientos</th><th>Cartera al final</th></tr></thead><tbody></tbody></table></div>
-<div id="ro-chart" class="chart"></div><p class="warn" id="ro-leg"></p></div>
-<div class="card"><h3>¿Importa cuánto mueves?</h3><p class="muted">Misma prueba con distintos porcentajes, con tu mínimo, máximo, costo y periodo de arriba. Si el resultado cambia mucho de un porcentaje a otro, la regla depende más de la suerte que de una ventaja real. Prueba también cambiar "Mirar la caída o subida de" a 3 meses.</p><div class="tw"><table id="ro-sens"><thead><tr><th>Mover</th><th>A la que sube</th><th>A la que baja</th><th>Sin mover</th><th>Volver al 25%</th></tr></thead><tbody></tbody></table></div></div>
-<div class="card"><h3>Cómo funciona cada regla</h3>
-<p class="muted"><b>A la que sube (tu idea):</b> a fin de mes, si la que más bajó en el periodo elegido tuvo pérdida y la que más subió tuvo ganancia, se saca el porcentaje elegido de la que bajó y se pone en la que subió. Apuesta a que la tendencia sigue.</p>
-<p class="muted"><b>A la que baja (al revés):</b> mismo movimiento pero de la que más subió a la que más bajó. Apuesta a que se recupera.</p>
-<p class="muted"><b>Volver al 25% cada trimestre:</b> el rebalanceo clásico. Cada 3 meses se vende lo que creció de más y se compra lo que quedó bajo el 25%.</p>
-<p class="muted"><b>Sin mover:</b> compras 25% de cada una en enero 2025 y no tocas nada. <b>S&amp;P 500:</b> todo en el ETF SPY.</p>
-<p class="warn">Se usan los cierres mensuales de statmuse (ajustados por dividendos) desde la apertura de enero 2025 y el último precio para hoy. Son menos de dos años de datos: sirve para entender cómo se comporta cada regla, no para saber cuál ganará. No es asesoría financiera.</p></div>
+<section id="rotacion" class="tab tools" data-tab><div class="head"><h2>Mover entre empresas</h2><p>Tú eliges de qué empresa sacar, cuánto y a cuál pasarlo. Aquí ves cómo queda tu cartera, cuántas acciones vender y comprar, y qué habría pasado si lo hubieras hecho antes.</p></div>
+<div class="card"><h3>1. Cuánto tienes hoy en cada una (USD)</h3>
+<div class="grid" id="mv-pos"></div>
+<p class="warn" id="mv-tot"></p>
+<p><button type="button" class="btn ghost" id="mv-25">Repartir en 25% cada una</button> <button type="button" class="btn ghost" id="mv-mia">Usar lo que anoté en Mi cartera</button></p></div>
+<div class="card"><h3>2. Qué quieres mover</h3><div class="grid">
+ <label>Quitar de<select id="mv-de"></select></label>
+ <label>Cuánto (%)<input id="mv-p" type="number" min="0.5" max="100" step="0.5" value="5"></label>
+ <label>El % es de<select id="mv-base"><option value="cartera">Toda la cartera</option><option value="pos">Lo que tengo en esa empresa</option></select></label>
+ <label>Agregar a<select id="mv-a"></select></label>
+</div>
+<p><button type="button" class="btn" id="mv-add">Agregar este movimiento</button></p>
+<p class="warn" id="mv-info"></p>
+<div class="tw"><table id="mv-lista"><thead><tr><th>#</th><th>Movimiento</th><th>Monto</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="grid"><label>Costo por movimiento (%)<input id="mv-costo" type="number" min="0" max="5" step="0.1" value="0.5"></label><label>Dólar en CLP<input id="mv-tc" type="number" min="1" step="1" value="1010"></label></div>
+<p class="warn">El costo es el spread y la comisión de la app (en Zesty ronda 0,5%) y se descuenta de lo que compras.</p></div>
+<div class="card"><h3>3. Cómo queda tu cartera</h3><div class="tw"><table id="mv-res"><thead><tr><th>Empresa</th><th>1 mes</th><th>6 meses</th><th>Antes</th><th>Después</th><th>Cambio</th><th>Orden en la app</th></tr></thead><tbody></tbody></table></div>
+<div id="mv-barras"></div><p class="warn" id="mv-nota"></p></div>
+<div class="card"><h3>4. ¿Y si lo hubieras hecho antes?</h3>
+<div class="grid"><label>Hacer los movimientos al cierre de<select id="mv-mes"></select></label></div>
+<div class="res" id="mv-bt"></div>
+<p class="warn">Parte con la misma distribución en ese mes, aplica tus movimientos al cierre y valora todo al último precio. Usa los cierres mensuales de statmuse. Lo que pasó antes no asegura lo que va a pasar. No es asesoría financiera.</p></div>
 </section>
 
 <section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. Meta</h2><p>Las cifras de TIKR (leídas directo de app.tikr.com el 20 dic 2026 para 2023 a los últimos 12 meses, y de tu planilla del 25 nov para 2017 a 2022, que la cuenta gratis de TIKR no muestra) comparadas con los estados financieros oficiales de <a href="https://investor.atmeta.com/financials/" target="_blank" rel="noopener">investor.atmeta.com</a>. Lo oficial siempre manda. Millones de US$.</p></div>
