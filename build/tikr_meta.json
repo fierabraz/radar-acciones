@@ -1,6 +1,6 @@
 {
  "empresa": "Meta Platforms (META)",
- "planilla": "Plantilla de valoración del 25 nov 2026 (datos de TIKR)",
+ "planilla": "TIKR en vivo (app.tikr.com, 20 dic 2026) para 2023, 2024, 2025 y UDM; 2017 a 2022 vienen de tu planilla del 25 nov 2026 (la cuenta gratis de TIKR los muestra bloqueados)",
  "fuente_oficial": "https://investor.atmeta.com/financials/",
  "corte_udm": "UDM = últimos 12 meses al 30 sep 2026 (4T 2025 + 1T a 3T 2026). En la planilla esta columna aparece como 2026 y como LTM.",
  "revisado": "2026-12-20",
@@ -75,9 +75,9 @@
     46751,
     69380,
     83276,
-    89270
+    91270
    ],
-   "nota": "TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+   "nota": "TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y, en UDM, 11.890 de acuerdos legales. Meta sí los cuenta como gasto operativo."
   },
   {
    "id": "cogs",
@@ -199,9 +199,9 @@
     9388,
     7680,
     10062,
-    14796
+    12796
    ],
-   "nota": "Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing."
+   "nota": "Meta registra aquí las multas y cargos legales (2019: 5.000; UDM: 2.400 del 2T 2026 y 9.890 del 3T 2026) y TIKR los saca. El resto de la diferencia es la reclasificación hacia Marketing."
   },
   {
    "id": "imp",
@@ -298,35 +298,35 @@
    "nota": "Coincide. UDM = suma de los 4 trimestres."
   },
   {
-   "id": "otros",
-   "nombre": "Otros resultados no operativos (desglose UDM)",
-   "tikr_fila": "Gain (Loss) On Sale Of Investments",
+   "id": "legales",
+   "nombre": "Cargos legales excluidos del EBIT",
+   "tikr_fila": "Legal Settlements",
    "grupo": "Resultados",
    "meta": [
     null,
     null,
+    5000,
     null,
     null,
     null,
     null,
     null,
     null,
-    1138,
-    -708
+    12290
    ],
    "tikr": [
     null,
     null,
+    5000,
     null,
     null,
     null,
     null,
     null,
     null,
-    1138,
-    1138
+    11890
    ],
-   "nota": "En UDM TIKR repite la cifra de 2025 (ganancia de 1.138). Según el flujo de caja de Meta, en los últimos 12 meses hubo una pérdida de 708 en inversiones. Lo mismo pasa con «Currency Exchange» (352) y «Other Non Operating» (208), que también son copias de 2025."
+   "nota": "Meta informó 2.400 de cargos legales en el 2T 2026 y 9.890 en el 3T 2026 (12.290 en UDM). TIKR registra 11.890: le faltan 400. En la planilla del 25 nov TIKR tenía solo 9.890. Los 1.180 de indemnizaciones por despidos del 2T 2026 TIKR los deja como gasto operativo."
   },
   {
    "id": "cfo",
@@ -603,9 +603,9 @@
     37234,
     49060,
     85081,
-    112095
+    114842
    ],
-   "nota": "Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+   "nota": "Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo y, desde esta actualización, 2.747 de «porción corriente de la deuda» que el balance resumido de Meta no separa. Es diferencia de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
   },
   {
    "id": "caja",

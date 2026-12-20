@@ -87,20 +87,22 @@ def construir(B, R):
                 fd.append(f'<td class="bad">{"+" if d > 0 else ""}{_num(d, dec)}{ps}</td>')
         bloques.append(f'''<details class="tm"{' open' if malos else ''}><summary><b>{e(m["nombre"])}</b> <span class="muted">{e(m["grupo"])} · fila TIKR «{e(m["tikr_fila"])}»</span> {pill}</summary>
 <div class="tw"><table><thead><tr><th>Fuente</th>{th}</tr></thead><tbody>
-<tr><td>Meta (oficial)</td>{fm}</tr><tr><td>TIKR (tu planilla)</td>{ft}</tr><tr><td>Diferencia</td>{''.join(fd)}</tr>
+<tr><td>Meta (oficial)</td>{fm}</tr><tr><td>TIKR</td>{ft}</tr><tr><td>Diferencia</td>{''.join(fd)}</tr>
 </tbody></table></div><p class="muted">{e(m["nota"])}</p></details>''')
 
     errores = [
         ('Resultado operativo (EBIT) inflado cuando hay multas o reestructuraciones',
-         'TIKR saca del EBIT la multa de la FTC de 2019 (US$5.000 M), la reestructuración de 2022 (US$4.611 M) y el acuerdo con fiscales estatales de ago 2026 (US$9.890 M). Meta los reporta como gasto operativo. En UDM el EBIT de TIKR es US$89.270 M contra US$79.380 M oficiales (+12,5%). Tu planilla toma este EBIT y calcula la utilidad neta como EBIT + intereses − impuestos, así que esos cargos nunca se restan: en la hoja 1.IS la utilidad neta de 2019 sale 23.563 (real 18.485, +27%) y la de 2022 sale 28.212 (real 23.200, +22%).'),
+         'TIKR saca del EBIT la multa de la FTC de 2019 (US$5.000 M), la reestructuración de 2022 (US$4.611 M) y en los últimos 12 meses US$11.890 M de cargos legales (Meta informó 2.400 en el 2T 2026 y 9.890 en el 3T 2026). Meta los reporta como gasto operativo. En UDM el EBIT de TIKR es US$91.270 M contra US$79.380 M oficiales (+15,0%). Tu planilla toma este EBIT y calcula la utilidad neta como EBIT + intereses − impuestos, así que esos cargos nunca se restan: en la hoja 1.IS la utilidad neta de 2019 sale 23.563 (real 18.485, +27%) y la de 2022 sale 28.212 (real 23.200, +22%).'),
         ('Recompras infladas: en UDM Meta no recompró nada',
          'TIKR suma a «Repurchase of Common Stock» los impuestos que Meta paga al entregar acciones a sus empleados. En UDM muestra US$17.040 M de recompras, pero Meta no recompra acciones desde el 3T 2025: todo eso son impuestos. En 2025: US$44.648 M en TIKR contra US$26.248 M reales (+70%). Afecta la «Asignación de capital» de tu hoja 2.FCF.'),
         ('Flujo de caja libre más alto que el oficial',
          'Meta resta del FCF los pagos de arrendamientos financieros; TIKR no. UDM: US$28.649 M en TIKR contra US$25.126 M oficiales (+14%). 2025: US$46.109 M contra US$43.585 M (+5,8%).'),
-        ('Datos UDM copiados del año 2025',
-         'En la columna UDM, «Gain (Loss) On Sale Of Investments» (1.138), «Currency Exchange» (352) y «Other Non Operating» (208) son las mismas cifras de 2025. Según el flujo de caja de Meta, en los últimos 12 meses hubo una pérdida de 708 en inversiones, no una ganancia de 1.138. «Interest And Investment Income» (76) queda como cifra de ajuste.'),
+        ('Cargos legales que no cuadran',
+         'TIKR excluye US$11.890 M de «acuerdos legales» en los últimos 12 meses, pero Meta informó US$12.290 M (2.400 en el 2T y 9.890 en el 3T 2026). Tu planilla del 25 nov tenía 9.890, así que TIKR ya cambió la cifra después de que la descargaste.'),
+        ('Tu planilla quedó desactualizada',
+         'Desde el 25 nov TIKR corrigió los últimos 12 meses: ya no copia de 2025 la ganancia en inversiones, el tipo de cambio ni otros no operativos, e intereses pagados pasó de 696 a 1.461. Pero subió el EBIT de 89.270 a 91.270 y la deuda total de 112.095 a 114.842. Conviene volver a descargar los datos antes de valorar.'),
         ('Activo fijo (PP&E) y deuda con arriendos incluidos',
-         'TIKR suma al PP&E los derechos de uso por arriendos operativos (UDM 279.798 contra 253.222 oficial) y a la deuda los pasivos por arriendo (112.095 contra 80.922 en bonos). No es un error de cifra sino de definición, pero cambia la deuda neta y el capital invertido.'),
+         'TIKR suma al PP&E los derechos de uso por arriendos operativos (UDM 279.798 contra 253.222 oficial) y a la deuda los pasivos por arriendo (114.842 contra 80.922 en bonos). No es un error de cifra sino de definición, pero cambia la deuda neta y el capital invertido.'),
         ('Gastos movidos entre Marketing y Gastos generales',
          'Desde 2023 TIKR pasa unos US$2.000 a 2.100 M de Gastos generales a Marketing. La suma de ambos coincide, así que no afecta el EBIT.'),
         ('La columna «2026» no es el año 2026',
@@ -109,12 +111,12 @@ def construir(B, R):
     lis = ''.join(f'<li><b>{e(t)}.</b> {e(x)}</li>' for t, x in errores)
     ok_txt = 'Ventas, utilidad neta, utilidad por acción, impuestos, flujo operativo, CapEx, compensación en acciones, dividendos, caja y patrimonio coinciden en todos los años.'
     total = n_ok + n_bad
-    return f'''<section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. Meta</h2><p>Las cifras de TIKR de tu planilla de valoración de Meta (25 nov 2026) comparadas con los estados financieros oficiales de <a href="{e(data["fuente_oficial"])}" target="_blank" rel="noopener">investor.atmeta.com</a>. Lo oficial siempre manda. Millones de US$.</p></div>
+    return f'''<section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. Meta</h2><p>Las cifras de TIKR (leídas directo de app.tikr.com el 20 dic 2026 para 2023 a los últimos 12 meses, y de tu planilla del 25 nov para 2017 a 2022, que la cuenta gratis de TIKR no muestra) comparadas con los estados financieros oficiales de <a href="{e(data["fuente_oficial"])}" target="_blank" rel="noopener">investor.atmeta.com</a>. Lo oficial siempre manda. Millones de US$.</p></div>
 <div class="kpis">
 <div class="card kpi"><span>Métricas revisadas</span><b>{total}</b><small>2017 a 2025 y últimos 12 meses</small></div>
 <div class="card kpi"><span>Coinciden</span><b class="ok">{n_ok}</b><small>Sin diferencias</small></div>
 <div class="card kpi"><span>Con diferencias</span><b class="bad">{n_bad}</b><small>Ver abajo en qué falla</small></div>
-<div class="card kpi"><span>EBIT UDM de TIKR</span><b class="bad">+12,5%</b><small>Más alto que el oficial</small></div>
+<div class="card kpi"><span>EBIT UDM de TIKR</span><b class="bad">+15,0%</b><small>Más alto que el oficial</small></div>
 </div>
 <div class="card"><h3>En qué se equivoca TIKR</h3><ol class="tm-list">{lis}</ol><p class="muted"><b>Lo que sí está bien:</b> {e(ok_txt)}</p></div>
 <div class="card"><h3>Comparación por métrica</h3><p class="muted">{e(data["corte_udm"])} Se considera que coincide si la diferencia es de 1 millón o menos (redondeo).</p>{''.join(bloques)}
