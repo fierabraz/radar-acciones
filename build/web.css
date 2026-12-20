@@ -109,3 +109,6 @@ details.tm table{margin-top:8px}details.tm td{padding:8px}details.tm p{margin:8p
 .sheet{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
 .sheet iframe{display:block;width:100%;height:520px;border:0}
 code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+
+/* menú: en pantallas anchas mostrar todas las pestañas en dos filas en vez de esconderlas */
+@media (min-width:760px){nav{flex-wrap:wrap;overflow:visible}}
