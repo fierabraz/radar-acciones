@@ -99,3 +99,13 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 #alertas-txt{width:100%;min-height:110px;font-family:ui-monospace,monospace;font-size:12px;margin-top:8px}
 .val{border:1px solid var(--line,#e6e9f0);border-radius:10px;padding:10px 12px}.val summary{cursor:pointer;display:flex;gap:8px;align-items:center}
 .val .stats{margin:10px 0}.val .stats small{display:block;font-size:12px}.val p,.val li{font-size:13.5px}.val ul{margin:4px 0 8px;padding-left:18px}
+
+/* TIKR vs Meta */
+details.tm{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
+details.tm summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.tm summary .pill{margin-left:auto}
+details.tm table{margin-top:8px}details.tm td{padding:8px}details.tm p{margin:8px 0 0}
+.tm-list{padding-left:20px;margin:8px 0 12px}.tm-list li{margin:0 0 10px}
+.sheet{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.sheet iframe{display:block;width:100%;height:520px;border:0}
+code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-break:break-all}

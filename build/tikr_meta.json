@@ -1,0 +1,673 @@
+{
+ "empresa": "Meta Platforms (META)",
+ "planilla": "Plantilla de valoración del 25 nov 2026 (datos de TIKR)",
+ "fuente_oficial": "https://investor.atmeta.com/financials/",
+ "corte_udm": "UDM = últimos 12 meses al 30 sep 2026 (4T 2025 + 1T a 3T 2026). En la planilla esta columna aparece como 2026 y como LTM.",
+ "revisado": "2026-12-20",
+ "anios": [
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "UDM"
+ ],
+ "metricas": [
+  {
+   "id": "ventas",
+   "nombre": "Ventas",
+   "tikr_fila": "Total Revenues",
+   "grupo": "Resultados",
+   "meta": [
+    40653,
+    55838,
+    70697,
+    85965,
+    117929,
+    116609,
+    134902,
+    164501,
+    200966,
+    241606
+   ],
+   "tikr": [
+    40653,
+    55838,
+    70697,
+    85965,
+    117929,
+    116609,
+    134902,
+    164501,
+    200966,
+    241605
+   ],
+   "nota": "Coincide. La diferencia de 1 en UDM es redondeo al sumar trimestres."
+  },
+  {
+   "id": "ebit",
+   "nombre": "Resultado operativo (EBIT)",
+   "tikr_fila": "Operating Income",
+   "grupo": "Resultados",
+   "meta": [
+    20203,
+    24913,
+    23986,
+    32671,
+    46753,
+    28944,
+    46751,
+    69380,
+    83276,
+    79380
+   ],
+   "tikr": [
+    20203,
+    24913,
+    28986,
+    32671,
+    46753,
+    33555,
+    46751,
+    69380,
+    83276,
+    89270
+   ],
+   "nota": "TIKR saca del resultado operativo los cargos que considera extraordinarios: la multa de la FTC de 2019 (5.000), la reestructuración de 2022 (4.611) y el acuerdo con fiscales estatales de EE. UU. de ago 2026 (9.890). Meta sí los cuenta como gasto operativo."
+  },
+  {
+   "id": "cogs",
+   "nombre": "Costo de ventas",
+   "tikr_fila": "Cost of Goods Sold",
+   "grupo": "Resultados",
+   "meta": [
+    5454,
+    9355,
+    12770,
+    16692,
+    22649,
+    25249,
+    25959,
+    30161,
+    36175,
+    45822
+   ],
+   "tikr": [
+    5454,
+    9355,
+    12770,
+    16692,
+    22649,
+    23754,
+    25959,
+    30161,
+    36175,
+    45823
+   ],
+   "nota": "En 2022 TIKR saca de aquí la parte de la reestructuración (cierre de oficinas y despidos)."
+  },
+  {
+   "id": "id",
+   "nombre": "Investigación y desarrollo",
+   "tikr_fila": "R&D Expenses",
+   "grupo": "Resultados",
+   "meta": [
+    7754,
+    10273,
+    13600,
+    18447,
+    24655,
+    35338,
+    38483,
+    43873,
+    57372,
+    76545
+   ],
+   "tikr": [
+    7754,
+    10273,
+    13600,
+    18447,
+    24655,
+    33619,
+    38483,
+    43873,
+    57372,
+    76544
+   ],
+   "nota": "En 2022 TIKR saca la parte de reestructuración (en su fila suplementaria «R&D Expense» sí pone 35.338)."
+  },
+  {
+   "id": "mkt",
+   "nombre": "Marketing y ventas",
+   "tikr_fila": "Selling and Marketing Expense",
+   "grupo": "Resultados",
+   "meta": [
+    4725,
+    7846,
+    9876,
+    11591,
+    14043,
+    15262,
+    12301,
+    11347,
+    11991,
+    13082
+   ],
+   "tikr": [
+    4725,
+    7846,
+    9876,
+    11591,
+    14043,
+    14624,
+    14321,
+    13407,
+    14081,
+    15172
+   ],
+   "nota": "Desde 2023 TIKR pasa unos 2.000 a 2.100 millones de Gastos generales a Marketing. La suma de ambos sí coincide."
+  },
+  {
+   "id": "gya",
+   "nombre": "Gastos generales y de administración",
+   "tikr_fila": "General and Administrative Expense",
+   "grupo": "Resultados",
+   "meta": [
+    2517,
+    3451,
+    10465,
+    6564,
+    9829,
+    11816,
+    11408,
+    9740,
+    12152,
+    26777
+   ],
+   "tikr": [
+    2517,
+    3451,
+    5465,
+    6564,
+    9829,
+    11057,
+    9388,
+    7680,
+    10062,
+    14796
+   ],
+   "nota": "Las multas y acuerdos legales (2019 y 2026) Meta los registra aquí y TIKR los saca. El resto es la reclasificación hacia Marketing."
+  },
+  {
+   "id": "imp",
+   "nombre": "Impuestos",
+   "tikr_fila": "Income Tax Expense",
+   "grupo": "Resultados",
+   "meta": [
+    4660,
+    3249,
+    6327,
+    4034,
+    7914,
+    5619,
+    8330,
+    8303,
+    25474,
+    3614
+   ],
+   "tikr": [
+    4660,
+    3249,
+    6327,
+    4034,
+    7914,
+    5619,
+    8330,
+    8303,
+    25474,
+    3614
+   ],
+   "nota": "Coincide. Ojo: 2025 incluye un cargo único de 15.930 (ley fiscal de EE. UU.) y UDM un beneficio único de 8.030, así que la tasa de 29,6% y de 4,6% no son normales."
+  },
+  {
+   "id": "neta",
+   "nombre": "Utilidad neta",
+   "tikr_fila": "Net Income",
+   "grupo": "Resultados",
+   "meta": [
+    15934,
+    22112,
+    18485,
+    29146,
+    39370,
+    23200,
+    39098,
+    62360,
+    60458,
+    75249
+   ],
+   "tikr": [
+    15934,
+    22112,
+    18485,
+    29146,
+    39370,
+    23200,
+    39098,
+    62360,
+    60458,
+    75249
+   ],
+   "nota": "Coincide en todos los años."
+  },
+  {
+   "id": "bpa",
+   "nombre": "Utilidad por acción diluida (US$)",
+   "tikr_fila": "Diluted EPS Excl Extra Items",
+   "grupo": "Resultados",
+   "dec": 2,
+   "meta": [
+    5.39,
+    7.57,
+    6.43,
+    10.09,
+    13.77,
+    8.59,
+    14.87,
+    23.86,
+    23.49,
+    29.33
+   ],
+   "tikr": [
+    5.39,
+    7.57,
+    6.43,
+    10.09,
+    13.77,
+    8.59,
+    14.87,
+    23.86,
+    23.49,
+    29.33
+   ],
+   "nota": "Coincide. UDM = suma de los 4 trimestres."
+  },
+  {
+   "id": "otros",
+   "nombre": "Otros resultados no operativos (desglose UDM)",
+   "tikr_fila": "Gain (Loss) On Sale Of Investments",
+   "grupo": "Resultados",
+   "meta": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1138,
+    -708
+   ],
+   "tikr": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1138,
+    1138
+   ],
+   "nota": "En UDM TIKR repite la cifra de 2025 (ganancia de 1.138). Según el flujo de caja de Meta, en los últimos 12 meses hubo una pérdida de 708 en inversiones. Lo mismo pasa con «Currency Exchange» (352) y «Other Non Operating» (208), que también son copias de 2025."
+  },
+  {
+   "id": "cfo",
+   "nombre": "Flujo de caja operativo",
+   "tikr_fila": "Cash from Operations",
+   "grupo": "Flujo de caja",
+   "meta": [
+    24216,
+    29274,
+    36314,
+    38747,
+    57683,
+    50475,
+    71113,
+    91328,
+    115800,
+    133087
+   ],
+   "tikr": [
+    24216,
+    29274,
+    36314,
+    38747,
+    57683,
+    50475,
+    71113,
+    91328,
+    115800,
+    133087
+   ],
+   "nota": "Coincide en todos los años."
+  },
+  {
+   "id": "capex",
+   "nombre": "CapEx (compras de activo fijo, neto)",
+   "tikr_fila": "Capital Expenditure + Sale of PP&E",
+   "grupo": "Flujo de caja",
+   "meta": [
+    6733,
+    13915,
+    15102,
+    15115,
+    18567,
+    31186,
+    27045,
+    37256,
+    69691,
+    104438
+   ],
+   "tikr": [
+    6733,
+    13915,
+    15102,
+    15115,
+    18567,
+    31186,
+    27045,
+    37256,
+    69691,
+    104438
+   ],
+   "nota": "Coincide (en 2020 y 2021 TIKR muestra la compra bruta y la venta por separado; el neto es igual)."
+  },
+  {
+   "id": "fcf",
+   "nombre": "Flujo de caja libre (FCF)",
+   "tikr_fila": "Free Cash Flow",
+   "grupo": "Flujo de caja",
+   "meta": [
+    17483,
+    15359,
+    20660,
+    23028,
+    38439,
+    18439,
+    43010,
+    52103,
+    43585,
+    25126
+   ],
+   "tikr": [
+    17483,
+    15359,
+    21212,
+    23584,
+    38993,
+    19289,
+    44068,
+    54072,
+    46109,
+    28649
+   ],
+   "nota": "Meta define FCF como flujo operativo menos CapEx menos pagos de arrendamientos financieros. TIKR no resta esos pagos (3.523 en UDM), así que muestra más caja libre de la real. 2020 calculado con la definición de Meta."
+  },
+  {
+   "id": "recompras",
+   "nombre": "Recompras de acciones",
+   "tikr_fila": "Repurchase of Common Stock",
+   "grupo": "Flujo de caja",
+   "meta": [
+    1976,
+    12879,
+    4202,
+    6272,
+    44537,
+    27956,
+    19774,
+    30125,
+    26248,
+    0
+   ],
+   "tikr": [
+    5222,
+    16087,
+    6539,
+    9836,
+    50052,
+    31551,
+    26786,
+    43895,
+    44648,
+    17040
+   ],
+   "nota": "TIKR suma a las recompras los impuestos que Meta paga al entregar acciones a empleados (liquidación neta). Meta no recompró acciones desde el 3T 2025: los 17.040 de UDM son solo esos impuestos."
+  },
+  {
+   "id": "div",
+   "nombre": "Dividendos pagados",
+   "tikr_fila": "Common Dividends Paid",
+   "grupo": "Flujo de caja",
+   "meta": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    5072,
+    5324,
+    5398
+   ],
+   "tikr": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    5072,
+    5324,
+    5398
+   ],
+   "nota": "Coincide (Meta paga dividendo desde 2024)."
+  },
+  {
+   "id": "sbc",
+   "nombre": "Compensación en acciones",
+   "tikr_fila": "Stock-Based Compensation",
+   "grupo": "Flujo de caja",
+   "meta": [
+    3723,
+    4152,
+    4836,
+    6536,
+    9164,
+    11992,
+    14027,
+    16690,
+    20427,
+    26943
+   ],
+   "tikr": [
+    3723,
+    4152,
+    4836,
+    6536,
+    9164,
+    11992,
+    14027,
+    16690,
+    20427,
+    26943
+   ],
+   "nota": "Coincide."
+  },
+  {
+   "id": "da",
+   "nombre": "Depreciación y amortización",
+   "tikr_fila": "Total Depreciation & Amortization",
+   "grupo": "Flujo de caja",
+   "meta": [
+    3025,
+    4315,
+    5741,
+    6862,
+    7967,
+    8686,
+    11178,
+    15498,
+    18616,
+    24920
+   ],
+   "tikr": [
+    3025,
+    4315,
+    5741,
+    6862,
+    7967,
+    8686,
+    11178,
+    15440,
+    18616,
+    24920
+   ],
+   "nota": "Coincide; en 2024 TIKR deja 58 en otra fila («Amortization of Deferred Charges»)."
+  },
+  {
+   "id": "ppe",
+   "nombre": "Activo fijo neto (PP&E)",
+   "tikr_fila": "Net Property Plant And Equipment",
+   "grupo": "Balance",
+   "meta": [
+    13721,
+    24683,
+    35323,
+    45633,
+    57809,
+    79518,
+    96587,
+    121346,
+    176400,
+    253222
+   ],
+   "tikr": [
+    13721,
+    24683,
+    44783,
+    54981,
+    69964,
+    92191,
+    109881,
+    136268,
+    196804,
+    279798
+   ],
+   "nota": "Desde 2019 TIKR le suma los derechos de uso por arriendos operativos (oficinas y centros de datos arrendados), que Meta muestra en otra línea."
+  },
+  {
+   "id": "deuda",
+   "nombre": "Deuda total",
+   "tikr_fila": "Total Debt",
+   "grupo": "Balance",
+   "meta": [
+    0,
+    null,
+    0,
+    0,
+    0,
+    9923,
+    18385,
+    28826,
+    58744,
+    80922
+   ],
+   "tikr": [
+    0,
+    500,
+    10324,
+    10654,
+    13873,
+    26591,
+    37234,
+    49060,
+    85081,
+    112095
+   ],
+   "nota": "Meta solo tiene bonos (deuda de largo plazo). TIKR suma los pasivos por arriendo (31.173 en UDM). No es un error de cifra sino de definición, pero cambia la deuda neta. En 2018 TIKR muestra 500 de deuda de corto plazo que el balance de Meta no separa."
+  },
+  {
+   "id": "caja",
+   "nombre": "Caja e inversiones de corto plazo",
+   "tikr_fila": "Total Cash And Short Term Investments",
+   "grupo": "Balance",
+   "meta": [
+    41711,
+    41114,
+    54855,
+    61954,
+    47998,
+    40738,
+    65403,
+    77815,
+    81592,
+    82449
+   ],
+   "tikr": [
+    41711,
+    41114,
+    54855,
+    61954,
+    47998,
+    40738,
+    65403,
+    77815,
+    81592,
+    82449
+   ],
+   "nota": "Coincide."
+  },
+  {
+   "id": "patrimonio",
+   "nombre": "Patrimonio",
+   "tikr_fila": "Total Equity",
+   "grupo": "Balance",
+   "meta": [
+    74347,
+    84127,
+    101054,
+    128290,
+    124879,
+    125713,
+    153168,
+    182637,
+    217243,
+    272386
+   ],
+   "tikr": [
+    74347,
+    84127,
+    101054,
+    128290,
+    124879,
+    125713,
+    153168,
+    182637,
+    217243,
+    272386
+   ],
+   "nota": "Coincide."
+  }
+ ]
+}
