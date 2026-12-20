@@ -71,6 +71,24 @@ def noticias(a):
     fc=lambda s:f"{int(s[8:])} {MESES[int(s[5:7])-1][:3]}"
     li=''.join(f'<li><span class="muted">{fc(n["fecha"])} · {e(n["fuente"])}</span> <a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["titulo"])}</a></li>' for n in l)
     return f'<div class="news"><b>Noticias recientes</b><ul>{li}</ul></div>'
+_vl=json.load(open(P('valoracion.json')))['valoraciones'] if os.path.exists(P('valoracion.json')) else {}
+def valoracion(a):
+    v=_vl.get(a['ticker'])
+    if not v: return ''
+    pr=a['precio']; pj=v['precio_justo']; a1=min(pj); af=max(pj)
+    n=int(af)-int(_fd.year)
+    cagr=((pj[af]/pr)**(1/n)-1)*100 if n>0 else None
+    dj=(pj[a1]/pr-1)*100; dc=(v['precio_compra_15']/pr-1)*100
+    est='ok' if pr<=v['precio_compra_15'] else 'mid' if pr<=pj[a1] else 'bad'
+    msg={'ok':f'Bajo el precio de compra: a {money(pr)} la planilla espera más de 15% al año.','mid':'Sobre el precio de compra, pero bajo el precio justo: margen de seguridad chico.','bad':'Sobre el precio justo de la planilla: está cara según tus supuestos.'}[est]
+    fv=datetime.date.fromisoformat(v['fecha']); fvt=f"{fv.day} {MESES[fv.month-1][:3]} {fv.year}"
+    li=lambda l:''.join(f'<li>{e(x)}</li>' for x in l)
+    return f'''<details class="val"><summary><b>Tu valoración</b> <span class="pill {est}">{ {"ok":"Precio atractivo","mid":"Precio justo","bad":"Cara"}[est] }</span></summary>
+<div class="stats"><div><span>Precio justo {a1}</span><b>{money(pj[a1])}</b><small class="{cls(dj)}">{pct(dj)}</small></div><div><span>Comprar bajo (15%/año)</span><b>{money(v['precio_compra_15'])}</b><small class="{cls(dc)}">{pct(dc)}</small></div><div><span>Retorno anual a {af}</span><b class="{cls(cagr)}">{pct(cagr)}</b><small>a {money(pj[af])}</small></div></div>
+<p>{e(msg)} Múltiplo usado: {e(v['multiplo'])} de {v['multiplo_objetivo']}x (su mediana 2017–2026 es {str(v['multiplo_mediana_hist']).replace('.',',')}x). {e(v['razon_multiplo'])} Con los otros múltiplos el precio justo {a1} va de {money(v['rango_2027'][0])} a {money(v['rango_2027'][1])}.</p>
+<b>Supuestos</b><ul>{li(v['supuestos'])}</ul>
+<b>A vigilar</b><ul>{li(v['alertas'])}</ul>
+<p class="muted">Tu planilla del {fvt} (precio de entonces {money(v['precio_planilla'])}). Las distancias se recalculan con el precio de hoy.</p></details>'''
 def card(a):
     tot=a['compra']+a['mantener']+a['venta']
     w=lambda n: f'{n/tot*100:.1f}%'
@@ -82,6 +100,7 @@ def card(a):
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="{riskcls(a["rk"])}">{risktxt(a["rk"])} · {a["rk"]}/100</span></div><div class="track"><i style="width:{a["rk"]}%;background:{RC[riskcls(a["rk"])]}"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>{e(a["potencial"])}</p></div>
 <div class="pr down"><b>Riesgo</b><p>{e(a["riesgo"])}</p></div>
+{valoracion(a)}
 {noticias(a)}
 </article>'''
 cards=''.join(card(a) for a in ds)

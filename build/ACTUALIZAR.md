@@ -41,3 +41,7 @@ Reglas para avisar a Oscar en su celular:
 2. El precio alcanza o supera el precio objetivo mediano de los analistas.
 3. Faltan `aviso_resultados_dias` días o menos para sus resultados.
 4. Si `posiciones` tiene datos de Oscar (él puede generarlos en Mi cartera con "Generar texto para alertas") para un ticker (`{"precio_compra": 0, "stop": 0, "objetivo": 0, "acciones": 0}`): el precio toca su stop-loss o su objetivo.
+
+## Valoraciones propias (`build/valoracion.json`)
+
+Cuando Oscar sube una planilla de valoración (Excel por múltiplos), se resumen sus resultados por ticker: `precio_justo` por año, `precio_compra_15` (precio máximo para ganar 15% al año), `rango_2027`, múltiplo usado, supuestos y alertas. La tarjeta de la empresa muestra "Tu valoración" y recalcula las distancias con el precio del día; no hay que tocarla en la actualización diaria.
