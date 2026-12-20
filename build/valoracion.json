@@ -1,0 +1,30 @@
+{
+  "nota": "Valoraciones propias por múltiplos, sacadas de planillas que Oscar sube. Los precios están en US$ por acción. El sitio recalcula las distancias con el precio del día.",
+  "valoraciones": {
+    "META": {
+      "fecha": "2026-11-25",
+      "precio_planilla": 612,
+      "multiplo": "EV / OCF",
+      "multiplo_objetivo": 18,
+      "multiplo_mediana_hist": 18.6,
+      "razon_multiplo": "Meta está en plena fase de inversión en IA: el gasto de mantenimiento está inflado por el crecimiento, así que se valora por flujo de caja operativo.",
+      "precio_justo": {"2027": 793, "2028": 971, "2029": 1126, "2030": 1340, "2031": 1553},
+      "rango_2027": [764, 812],
+      "precio_compra_15": 772,
+      "supuestos": [
+        "Ventas +22% en 2027, frenando hasta +16% en 2030–2031 (crecieron 23% al año en 2017–2026).",
+        "Margen operativo de 34–35% (32% en 2026; mediana histórica 39%).",
+        "Inversión (CapEx) de US$211 mil millones en 2027 y US$1,09 billones entre 2027 y 2031.",
+        "Ampliación de capital de US$103 mil millones en 2027–2028: las acciones suben ~2% al año.",
+        "Impuestos de 16% (en 2026 fueron 6%, un año atípico)."
+      ],
+      "alertas": [
+        "El flujo de caja libre real (flujo operativo menos toda la inversión) fue de solo ~US$29 mil millones en 2026 y sería negativo en ~US$89 mil millones en 2027: la inversión se financia con deuda y nuevas acciones.",
+        "El retorno sobre el capital (ROIC) baja de 25% en 2026 a ~14% en 2031.",
+        "Pasa de tener más caja que deuda a tener deuda neta en 2028–2029.",
+        "Paga ~10% de sus ventas en acciones a empleados.",
+        "El margen operativo bajó en 6 de los últimos 10 años."
+      ]
+    }
+  }
+}

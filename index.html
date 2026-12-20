@@ -97,6 +97,8 @@ table.crit td,table.crit th{text-align:left;white-space:normal}
 .news{border-top:1px solid var(--line,#e6e9f0);padding-top:10px}.news ul{margin:6px 0 0;padding-left:18px}.news li{font-size:13.5px;margin:4px 0}.news a{color:inherit}
 ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;border-bottom:1px solid var(--line,#e6e9f0);font-size:14px}ul.cambios li:last-child{border:0}
 #alertas-txt{width:100%;min-height:110px;font-family:ui-monospace,monospace;font-size:12px;margin-top:8px}
+.val{border:1px solid var(--line,#e6e9f0);border-radius:10px;padding:10px 12px}.val summary{cursor:pointer;display:flex;gap:8px;align-items:center}
+.val .stats{margin:10px 0}.val .stats small{display:block;font-size:12px}.val p,.val li{font-size:13.5px}.val ul{margin:4px 0 8px;padding-left:18px}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
 <nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
@@ -140,6 +142,7 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="ok">Bajo · 24/100</span></div><div class="track"><i style="width:24%;background:#12805c"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>Casi unanimidad: 31 analistas recomiendan compra y solo 1 mantener.</p></div>
 <div class="pr down"><b>Riesgo</b><p>Bajó ~13% en el último mes; el gasto masivo en centros de datos de IA presiona márgenes.</p></div>
+
 <div class="news"><b>Noticias recientes</b><ul><li><span class="muted">17 dic · TradingKey</span> <a href="https://www.tradingkey.com/news/market-movers/262353239-market-movers-msft-20261217" target="_blank" rel="noopener">Subió 4,3% por compras de institucionales, avances de Azure y Copilot, alzas de precio objetivo y tasas de bonos más bajas.</a></li><li><span class="muted">15 dic · Trading Economics</span> <a href="https://tradingeconomics.com/msft:us/news/609876" target="_blank" rel="noopener">Tocó su mínimo en 19 semanas ($427,94), con una caída de 17% en cuatro semanas.</a></li></ul></div>
 </article><article class="card co" data-p="rh etoro" data-t="GOOGL">
 <h3><span class="tk big">GOOGL</span> Alphabet</h3>
@@ -149,6 +152,7 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="mid">Medio · 37/100</span></div><div class="track"><i style="width:37%;background:#c27c0e"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>26 de 32 analistas recomiendan compra; su objetivo mediano está muy por encima del precio.</p></div>
 <div class="pr down"><b>Riesgo</b><p>Cayó cerca de 21% en 6 meses; la búsqueda enfrenta competencia de asistentes de IA y procesos antimonopolio.</p></div>
+
 <div class="news"><b>Noticias recientes</b><ul><li><span class="muted">17 dic · StockStory</span> <a href="https://stockstory.org/us/stocks/nasdaq/googl/news/why-up-down/why-alphabet-stock-is-trading-up-today-2" target="_blank" rel="noopener">Subió cerca de 4,7% en un rebote amplio de acciones de tecnología e IA después de un mes de fuertes caídas.</a></li><li><span class="muted">14 dic · Benzinga</span> <a href="https://www.benzinga.com/node/64133954" target="_blank" rel="noopener">Subió con el rebote de las acciones de IA; Google lanzó un agente Gemini gratuito y se informó de planes de chips TPU hasta 2029.</a></li></ul></div>
 </article><article class="card co" data-p="rh rhi etoro" data-t="AMZN">
 <h3><span class="tk big">AMZN</span> Amazon</h3>
@@ -158,6 +162,7 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="ok">Bajo · 13/100</span></div><div class="track"><i style="width:13%;background:#12805c"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>AWS aceleró a 39% de crecimiento anual en el último trimestre.</p></div>
 <div class="pr down"><b>Riesgo</b><p>Planea ~$220.000M de inversión en capital este año, lo que presiona el flujo de caja.</p></div>
+
 <div class="news"><b>Noticias recientes</b><ul><li><span class="muted">17 dic · StockStory</span> <a href="https://stockstory.org/us/stocks/nasdaq/amzn/news/why-up-down/why-amazon-stock-is-trading-up-today" target="_blank" rel="noopener">Subió cerca de 3,6% en el segundo día seguido de compras en acciones de EE.UU. tras un mes de caídas.</a></li><li><span class="muted">14 dic · TradingNews</span> <a href="https://www.tradingnews.com/news/amzn-holds-25381-as-aws-runs-39-and-the-anthropic-stake-tops-225b-270-usd-next" target="_blank" rel="noopener">AWS creció 39% en el tercer trimestre, hasta $45.980 millones en ingresos.</a></li></ul></div>
 </article><article class="card co" data-p="rh etoro" data-t="META">
 <h3><span class="tk big">META</span> Meta Platforms</h3>
@@ -167,6 +172,12 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 <div class="meter"><div class="ml"><span>Índice de riesgo</span><span class="mid">Medio · 35/100</span></div><div class="track"><i style="width:35%;background:#c27c0e"></i></div></div>
 <div class="pr up"><b>Potencial</b><p>Subió 25% en 6 meses y 14% en el último mes; 34 analistas recomiendan compra.</p></div>
 <div class="pr down"><b>Riesgo</b><p>Gasto elevado en IA y escrutinio regulatorio sobre privacidad y publicidad.</p></div>
+<details class="val"><summary><b>Tu valoración</b> <span class="pill ok">Precio atractivo</span></summary>
+<div class="stats"><div><span>Precio justo 2027</span><b>$793,00</b><small class="ok">+11,3%</small></div><div><span>Comprar bajo (15%/año)</span><b>$772,00</b><small class="ok">+8,4%</small></div><div><span>Retorno anual a 2031</span><b class="ok">+16,9%</b><small>a $1.553,00</small></div></div>
+<p>Bajo el precio de compra: a $712,46 la planilla espera más de 15% al año. Múltiplo usado: EV / OCF de 18x (su mediana 2017–2026 es 18,6x). Meta está en plena fase de inversión en IA: el gasto de mantenimiento está inflado por el crecimiento, así que se valora por flujo de caja operativo. Con los otros múltiplos el precio justo 2027 va de $764,00 a $812,00.</p>
+<b>Supuestos</b><ul><li>Ventas +22% en 2027, frenando hasta +16% en 2030–2031 (crecieron 23% al año en 2017–2026).</li><li>Margen operativo de 34–35% (32% en 2026; mediana histórica 39%).</li><li>Inversión (CapEx) de US$211 mil millones en 2027 y US$1,09 billones entre 2027 y 2031.</li><li>Ampliación de capital de US$103 mil millones en 2027–2028: las acciones suben ~2% al año.</li><li>Impuestos de 16% (en 2026 fueron 6%, un año atípico).</li></ul>
+<b>A vigilar</b><ul><li>El flujo de caja libre real (flujo operativo menos toda la inversión) fue de solo ~US$29 mil millones en 2026 y sería negativo en ~US$89 mil millones en 2027: la inversión se financia con deuda y nuevas acciones.</li><li>El retorno sobre el capital (ROIC) baja de 25% en 2026 a ~14% en 2031.</li><li>Pasa de tener más caja que deuda a tener deuda neta en 2028–2029.</li><li>Paga ~10% de sus ventas en acciones a empleados.</li><li>El margen operativo bajó en 6 de los últimos 10 años.</li></ul>
+<p class="muted">Tu planilla del 25 nov 2026 (precio de entonces $612,00). Las distancias se recalculan con el precio de hoy.</p></details>
 <div class="news"><b>Noticias recientes</b><ul><li><span class="muted">17 dic · TradingKey</span> <a href="https://www.tradingkey.com/news/market-movers/262353238-market-movers-meta-20261217" target="_blank" rel="noopener">Subió 4,2%: cumplió antes de tiempo su meta anual de capacidad en centros de datos y la IA en sus apps ayuda a los precios de publicidad.</a></li><li><span class="muted">11 dic · StockStory</span> <a href="https://stockstory.org/us/stocks/nasdaq/meta/news/why-up-down/why-are-meta-shares-soaring-today" target="_blank" rel="noopener">Saltó 5,4% al volver los compradores a tecnológicas tras la caída del día anterior por dudas sobre el financiamiento de centros de datos de IA.</a></li></ul></div>
 </article></div></section>
 <section id="comprar" class="tab tools" data-tab><div class="head"><h2>¿Cuántas acciones comprar?</h2><p>Calcula el tamaño de tu compra para que, si la acción cae hasta tu stop-loss, solo pierdas el porcentaje de tu capital que elijas.</p></div>
@@ -280,7 +291,7 @@ ul.cambios{list-style:none;margin:6px 0 0;padding:0}ul.cambios li{padding:6px 0;
 <p><b>Índice de riesgo (0 a 100):</b> la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo).</p>
 <p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre 18 dic 2026); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com (18 dic 2026); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>
 
-<footer class="foot">Actualizado el 19 de diciembre de 2026 · Información educativa, no es asesoría financiera.</footer>
+<footer class="foot">Actualizado el 20 de diciembre de 2026 · Información educativa, no es asesoría financiera.</footer>
 </main>
 <script>
 window.rxFav=()=>{try{return JSON.parse(localStorage.getItem('radar-favoritas'))||[]}catch(e){return []}};
