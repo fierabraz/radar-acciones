@@ -1,0 +1,36 @@
+<section id="estimaciones" class="tab tools" data-tab><div class="head"><h2>Panel de estimaciones</h2><p>Lo que nadie sabe y cada inversionista tiene que estimar: cuánto crecerá la empresa en los próximos 5 años, con qué margen y cuánto pagará el mercado por ella. Arma tres escenarios y mira qué precio tendría que tener en 2031 y cuánto ganarías al año comprando hoy.</p></div>
+<div class="card"><div class="grid">
+ <label>Empresa<select id="es-tk"></select></label>
+ <label>Retorno anual que buscas (%)<input id="es-ret" type="number" min="1" max="50" step="1" value="15"></label>
+</div>
+<div class="res" id="es-hoy"></div>
+<p class="muted" id="es-origen"></p></div>
+
+<div class="card"><h3>Tus supuestos para 2027–2031</h3>
+<p class="muted">Los datos de hoy (precio, ventas, margen, acciones y caja) se llenan solos. Tú pones lo que crees que va a pasar. Los cambios se guardan en este navegador.</p>
+<div class="tw"><table class="es-t" id="es-sup"></table></div>
+<p class="actions"><button type="button" class="btn ghost" id="es-reset">Volver a los supuestos de partida</button> <button type="button" class="btn ghost" id="es-link">Copiar enlace con mis estimaciones</button> <button type="button" class="btn ghost" id="es-csv">Descargar CSV</button> <span class="muted" id="es-msg"></span></p></div>
+
+<div class="card"><h3 id="es-rt">Resultado</h3><div class="res" id="es-res"></div>
+<div id="es-chart" class="chart"></div>
+<p class="warn" id="es-leg"></p>
+<div class="tw"><table id="es-tabla"></table></div>
+<p class="muted">Escenario de la tabla: <select id="es-ver"><option value="pes">Pesimista</option><option value="base" selected>Base</option><option value="opt">Optimista</option></select></p></div>
+
+<div class="card"><h3>Las 4 con tus estimaciones</h3>
+<p class="muted">Retorno anual del escenario ponderado (según las probabilidades que pusiste) comprando al precio de hoy.</p>
+<div class="tw"><table id="es-comp"></table></div></div>
+
+<div class="card"><h3>Planilla online que se alimenta sola</h3>
+<p>Para tener lo mismo en Google Sheets:</p>
+<ol>
+<li>Descarga <a href="planilla-online.xlsx" download>planilla-online.xlsx</a>, súbela a Google Drive y ábrela con Google Sheets.</li>
+<li>La hoja <b>Datos</b> se llena sola con <code>=IMPORTDATA("{URL}planilla.csv"; ","; "en_US")</code>: precio del día, objetivo de analistas y cifras oficiales de los últimos 12 meses. El sitio la actualiza cada día hábil.</li>
+<li>La hoja <b>Precio en vivo</b> usa <code>=GOOGLEFINANCE</code> (unos 20 minutos de retraso).</li>
+<li>En <b>Estimaciones</b> cambias solo las celdas naranjas, igual que aquí, y todo lo demás se recalcula.</li>
+</ol>
+<p class="muted">También puedes pegar las fórmulas en cualquier planilla tuya: <code>=IMPORTDATA("{URL}planilla.csv"; ","; "en_US")</code> para los datos y <code>=IMPORTDATA("{URL}escenarios.csv"; ","; "en_US")</code> para los supuestos de partida.</p></div>
+
+<div class="card"><h3>Cómo se calcula</h3>
+<p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen cada año; el crecimiento va en línea recta del que pongas para 2027 al de 2031 (normalmente se frena). <b>Margen neto:</b> parte del margen "normal" de hoy (margen operativo menos 17% de impuestos, para no contar ganancias puntuales) y llega en línea recta al que pongas para 2031. <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio 2031</b> = (utilidad 2031 × PER + caja neta de hoy) ÷ acciones de 2031. <b>Retorno anual</b> = lo que ganarías al año si compras hoy y en 2031 vale eso. <b>Precio máximo de compra</b> = el precio al que tendrías que comprar hoy para ganar el retorno que buscas. Es un ejercicio para ordenar tus ideas, no una predicción ni asesoría financiera.</p></div>
+</section>
