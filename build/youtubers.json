@@ -1,0 +1,26 @@
+{
+  "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude a partir de cada video. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar. precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas / margen / per: lo que el canal supone (opcional). minuto y seg: dónde lo dice en el video. cita: resumen corto de lo que dice.",
+  "videos": [
+    {
+      "id": "MYZJWxHY14Q",
+      "canal": "Invertir desde Cero",
+      "titulo": "Elon Musk advierte de una peligrosa crisis de deuda por la IA: ¿hora de vender?",
+      "fecha": "2026-12-15",
+      "tipo": "En vivo",
+      "url": "https://www.youtube.com/live/MYZJWxHY14Q",
+      "estado": "pendiente",
+      "pendiente": "Pendiente: falta leer la transcripción del directo para sacar sus estimaciones por empresa.",
+      "opiniones": []
+    },
+    {
+      "id": "Xhszb0_Sdh0",
+      "canal": "Segundo canal",
+      "titulo": "Video enviado por Oscar",
+      "fecha": "",
+      "url": "https://www.youtube.com/watch?v=Xhszb0_Sdh0",
+      "estado": "pendiente",
+      "pendiente": "Pendiente: falta leer el video para sacar sus estimaciones por empresa.",
+      "opiniones": []
+    }
+  ]
+}
