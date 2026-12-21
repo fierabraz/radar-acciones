@@ -115,7 +115,8 @@ extra=open(P('extra.html')).read()
 senal=open(P('senal.html')).read()
 proy=open(P('proy.html')).read()
 import sys; sys.path.insert(0,B); from seccion_tikr import construir as _tikr
-tikr,tikr_nav=_tikr(B,R)
+MOSTRAR_TIKR=False  # Oscar (21 dic 2026): quitar las 4 pestañas «TIKR vs <empresa>»; True las vuelve a mostrar
+tikr,tikr_nav=_tikr(B,R) if MOSTRAR_TIKR else ('','')
 from estimaciones import construir as _estim
 estim=_estim(B,R)
 PLANILLA_ID='16TX0S7OLB8HNtAp_a4zZzIB4aX1b_EoemmpncxC7kj8'  # planilla de Google de Oscar (21 dic 2026)
