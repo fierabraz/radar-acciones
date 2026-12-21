@@ -224,7 +224,7 @@ function rxSenal(a, H, E) {
   const fuertes = top.c.filter((x) => x.p >= x.max && x.p > 0).map((x) => x.n[0].toLowerCase() + x.n.slice(1));
   const debiles = top.c.filter((x) => x.p <= 0).map((x) => x.n[0].toLowerCase() + x.n.slice(1));
   t.append(el('p', null, `Suma ${num(top.total)} de 8 puntos.` + (fuertes.length ? ` A favor: ${fuertes.join(', ')}.` : '') + (debiles.length ? ` En contra: ${debiles.join(', ')}.` : '')));
-  const go = el('a', 'btn', 'Calcular cuántas comprar'); go.href = '#comprar'; go.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = top.a.ticker; s.dispatchEvent(new Event('change')); } }); t.append(go);
+  const go = el('a', 'btn', 'Calcular cuántas comprar'); go.href = '#comprar'; go.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = top.a.ticker; s.dispatchEvent(new Event('change')); } }); if (!($('comprar') || {}).hidden) t.append(go);
 
   const cont = $('sg-cards'); cont.replaceChildren();
   res.forEach((r, i) => {
@@ -237,7 +237,7 @@ function rxSenal(a, H, E) {
     r.c.forEach((x) => { const li = el('li', x.p > 0 ? 'si' : x.p < 0 ? 'no' : 'neu'); li.append(el('span', 'ic', x.p > 0 ? '✓' : x.p < 0 ? '✗' : '•'), el('span', null, x.n + ': '), el('b', null, x.v), el('em', null, ` (${x.p > 0 ? '+' : ''}${x.p})`)); ul.append(li); });
     c.append(ul);
     if (r.dias != null && r.dias >= 0 && r.dias <= 7) c.append(el('p', 'hint', `Presenta resultados en ${r.dias} días: la señal bajó un nivel por precaución.`));
-    const b = el('a', 'btn ghost', 'Calcular cuántas comprar'); b.href = '#comprar'; b.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = r.a.ticker; s.dispatchEvent(new Event('change')); } }); c.append(b);
+    const b = el('a', 'btn ghost', 'Calcular cuántas comprar'); b.href = '#comprar'; b.addEventListener('click', () => { const s = $('c-tk'); if (s) { s.value = r.a.ticker; s.dispatchEvent(new Event('change')); } }); if (!($('comprar') || {}).hidden) c.append(b);
     cont.append(c);
   });
 })();

@@ -137,9 +137,14 @@ apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y f
 <p><b>Alza:</b> precio objetivo mediano de los analistas (últimos 3 meses) dividido entre el precio actual, menos 1.</p>
 <p><b>Índice de riesgo (0 a 100):</b> la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo).</p>
 <p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre {FCORTA}); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
+# Oscar (21 dic 2026): apagar Comprar, Vender, Mi cartera, Historial y Aprende. Siguen en la página (ocultas)
+# para que el resto del código funcione; sacar un id de OCULTAS la vuelve a mostrar.
+OCULTAS={'comprar','vender','cartera','historial','aprende'}
+NAV=[('resumen','Resumen'),('comprar-ahora','Qué comprar'),('empresas','Empresas'),('comprar','Comprar'),('vender','Vender'),('cartera','Mi cartera'),('historial','Historial'),('proyeccion','Proyección'),('estimaciones','Estimaciones'),('planilla','Mi planilla'),('simulador','Simulador')]+([('rotacion','Mover %')] if MOSTRAR_MOVER else [])+[('eventos','Resultados')]
+nav=''.join(f'<a href="#{i}">{t}</a>' for i,t in NAV if i not in OCULTAS)+tikr_nav+('' if 'aprende' in OCULTAS else '<a href="#aprende">Aprende</a>')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a>{'<a href="#rotacion">Mover %</a>' if MOSTRAR_MOVER else ''}<a href="#eventos">Resultados</a>{tikr_nav}<a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav">{nav}</nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -180,4 +185,9 @@ window.addEventListener('hashchange',()=>{{show();window.scrollTo(0,0)}});show()
 </script>
 <script src="app.js"></script><script src="hist.js"></script><script src="extra.js"></script>{'<script src="rotacion.js"></script>' if MOSTRAR_MOVER else ''}<script src="estimaciones.js"></script>
 </body></html>'''
+import re
+for _id in OCULTAS:
+    page,_n=re.subn(r'<section id="'+_id+r'" class="([^"]*)" data-tab>',r'<section id="'+_id+r'" class="\1" hidden>',page)
+    assert _n==1,_id
+page=page.replace('</style>','[hidden]{display:none!important}</style>',1).replace('<body>','<body data-ocultas="'+' '.join(sorted(OCULTAS))+'">',1)
 open(O('index.html'),'w').write(page)

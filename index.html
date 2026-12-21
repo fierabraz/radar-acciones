@@ -144,9 +144,9 @@ table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(
 .es-tip b{display:block;font-size:13px;margin-bottom:2px}
 .es-mini{display:grid;gap:16px;margin-top:16px}@media (min-width:900px){.es-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
 table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbody tr:hover td.ed{background:#fbd5ae}table.pl-t tr.pl-nota td{white-space:normal;max-width:none;border:0;padding:0 14px 6px;color:var(--muted,#6b7280);font-size:14px}.pl-nar{background:#fce4cc;color:#1d4ed8;font-weight:600;padding:1px 6px;border-radius:4px}
-</style></head><body>
+[hidden]{display:none!important}</style></head><body data-ocultas="aprende cartera comprar historial vender">
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -225,7 +225,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 <p class="muted">Tu planilla del 25 nov 2026 (precio de entonces $612,00). Las distancias se recalculan con el precio de hoy.</p></details>
 <div class="news"><b>Noticias recientes</b><ul><li><span class="muted">17 dic · TradingKey</span> <a href="https://www.tradingkey.com/news/market-movers/262353238-market-movers-meta-20261217" target="_blank" rel="noopener">Subió 4,2%: cumplió antes de tiempo su meta anual de capacidad en centros de datos y la IA en sus apps ayuda a los precios de publicidad.</a></li><li><span class="muted">11 dic · StockStory</span> <a href="https://stockstory.org/us/stocks/nasdaq/meta/news/why-up-down/why-are-meta-shares-soaring-today" target="_blank" rel="noopener">Saltó 5,4% al volver los compradores a tecnológicas tras la caída del día anterior por dudas sobre el financiamiento de centros de datos de IA.</a></li></ul></div>
 </article></div></section>
-<section id="comprar" class="tab tools" data-tab><div class="head"><h2>¿Cuántas acciones comprar?</h2><p>Calcula el tamaño de tu compra para que, si la acción cae hasta tu stop-loss, solo pierdas el porcentaje de tu capital que elijas.</p></div>
+<section id="comprar" class="tab tools" hidden><div class="head"><h2>¿Cuántas acciones comprar?</h2><p>Calcula el tamaño de tu compra para que, si la acción cae hasta tu stop-loss, solo pierdas el porcentaje de tu capital que elijas.</p></div>
 <div class="card"><fieldset><legend>Tu capital</legend><div class="grid">
  <label>Moneda de tu capital<select id="c-mon"><option value="USD">Dólares (USD)</option><option value="CLP">Pesos chilenos (CLP)</option></select></label>
  <label>Capital total para invertir<input id="c-cap" type="number" min="0" step="100" value="10000"></label>
@@ -245,7 +245,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 </div></fieldset><p class="hint" id="c-sug"></p></div>
 <div class="card"><h3>Resultado</h3><div class="res" id="c-res"></div><div class="plan" id="c-plan"></div><div class="tramos" id="c-tramos"></div><div class="actions"><button class="btn" id="c-add" type="button">Agregar a Mi cartera</button></div></div>
 <p class="warn">El tipo de cambio viene del dólar al cierre del 18 dic 2026 ($1.010 CLP) y se actualiza solo; cámbialo por el de tu app si es distinto. Reglas generales de manejo de riesgo, no una recomendación.</p></section>
-<section id="vender" class="tab tools" data-tab><div class="head"><h2>¿Cuánto vender?</h2><p>Según tus acciones, tu precio de compra y el precio actual, te sugiere cuántas vender y dónde dejar el stop-loss.</p></div>
+<section id="vender" class="tab tools" hidden><div class="head"><h2>¿Cuánto vender?</h2><p>Según tus acciones, tu precio de compra y el precio actual, te sugiere cuántas vender y dónde dejar el stop-loss.</p></div>
 <div class="card"><fieldset><legend>Tu posición</legend><div class="grid">
  <label>Acción<select id="v-tk"></select></label>
  <label>Acciones que tienes<input id="v-n" type="number" min="0" step="1" value="10"></label>
@@ -258,7 +258,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
  <label>Tope por posición (% del capital)<input id="v-tope" type="number" min="1" max="100" step="1"></label>
 </div></fieldset></div>
 <div class="card"><h3>Sugerencia</h3><div class="res" id="v-res"></div></div></section>
-<section id="cartera" class="tab tools" data-tab><div class="head"><h2>Mi cartera</h2><p>Se guarda solo en este navegador (nadie más la ve). Usa el precio del 18 dic 2026 salvo que escribas el precio actual.</p></div>
+<section id="cartera" class="tab tools" hidden><div class="head"><h2>Mi cartera</h2><p>Se guarda solo en este navegador (nadie más la ve). Usa el precio del 18 dic 2026 salvo que escribas el precio actual.</p></div>
 <div class="card"><h3>Agregar posición</h3><div class="grid">
  <label>Acción<select id="p-tk"></select></label>
  <label>Acciones<input id="p-n" type="number" min="0" step="1"></label>
@@ -270,7 +270,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 <div class="card"><h3>Alertas al celular con tus posiciones</h3><p class="muted">Genera un texto con tus posiciones (acciones, precio de compra, stop-loss sugerido y objetivo de analistas). Cópialo y pégalo en el chat del radar para que tus alertas avisen cuando el precio toque tu stop o tu objetivo. Puedes editar los números antes de enviarlo.</p>
 <div class="actions"><button class="btn" id="p-alertas" type="button">Generar texto para alertas</button></div>
 <textarea id="alertas-txt" hidden readonly></textarea></div></section>
-<section id="historial" class="tab tools" data-tab>
+<section id="historial" class="tab tools" hidden>
 <div class="head"><h2>Historial por mes</h2></div><div class="card">
 <p class="warn">Elige un mes para ver cómo le fue a cada acción. "Rendimiento" compara el cierre del mes con el cierre del mes anterior. Meses completos de enero 2025 a noviembre 2026.</p>
 <div class="grid">
@@ -396,7 +396,7 @@ let ok=false;const go=()=>{if(!ok&&location.hash==='#planilla'){ok=true;cargar()
 
 
 
-<section id="aprende" class="tab" data-tab>
+<section id="aprende" class="tab" hidden>
 <div class="head"><h2>Aprende</h2><p>Conceptos clave para usar la calculadora y entender las órdenes de las apps de inversión.</p></div><div class="card">
 
 <dl>
