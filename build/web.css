@@ -163,3 +163,4 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 .pl-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .yt-f{display:flex;gap:10px;align-items:center;margin:4px 0 12px}.yt-v{border-top:1px solid var(--line,#e5e7eb);padding:12px 0}.yt-v:first-child{border-top:0}.yt-v h4{margin:0 0 4px;font-size:15px}.yt-v p{margin:6px 0;font-size:14px;line-height:1.5}.yt-v ul{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.55}.yt-dif ul{margin:8px 0 0;padding-left:18px;line-height:1.6;font-size:14px}tr.yt-our td{background:#eef2ff;font-weight:600}
 .yt-f select{max-width:340px}
+.yt-nt{list-style:none;margin:0;padding:0}.yt-nt li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.45}.yt-nt li:first-child{border-top:0}.yt-nt time{flex:0 0 150px;color:#6b7280;font-variant-numeric:tabular-nums}.yt-nt .pill{flex:0 0 auto}
