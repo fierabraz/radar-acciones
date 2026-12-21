@@ -311,13 +311,126 @@
     const url = location.origin + location.pathname + '?e=' + encodeURIComponent(code) + '#estimaciones';
     try { await navigator.clipboard.writeText(url); msg('Enlace copiado: quien lo abra verá tus estimaciones.'); } catch (e) { prompt('Copia este enlace:', url); }
   });
-  $('es-csv').addEventListener('click', () => {
-    const rows = [['ticker', 'escenario', 'prob', 'anio', ...Object.keys(IN), 'ventas', 'utilidad', 'bpa', 'precio_objetivo', 'div_acum', 'retorno_anual', 'nota']];
-    T.forEach((t) => ESC.forEach(([k, n]) => proyectar(B[t], E[t][k].x).forEach((p, i) => rows.push([t, n, E[t].prob[k], p.anio, ...Object.keys(IN).map((c) => E[t][k].x[c][i]),
-      p.ventas.toFixed(0), p.utilidad.toFixed(0), p.bpa.toFixed(2), p.precio.toFixed(2), p.div_acum.toFixed(2), p.irr.toFixed(1), i ? '' : E[t][k].nota || '']))));
-    const csv = rows.map((r) => r.map((v) => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
-    const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv'})); a.download = 'mis-estimaciones.csv'; a.click();
-  });
+  // ---------- Excel descargable (ExcelJS, se carga solo al usarlo) ----------
+  const cargarExcelJS = () => window.ExcelJS ? Promise.resolve() : new Promise((ok, mal) => { const sc = document.createElement('script'); sc.src = 'vendor/exceljs.min.js'; sc.onload = ok; sc.onerror = mal; document.head.append(sc); });
+  const excel = async () => {
+    msg('Preparando el Excel…');
+    try { await cargarExcelJS(); } catch (e) { msg('No se pudo cargar el generador de Excel.'); return; }
+    const wb = new ExcelJS.Workbook(); wb.creator = 'Radar de acciones'; wb.created = new Date();
+    const AZUL = 'FF1F3A93', CLARO = 'FFEEF2FB', NAR = 'FFFCE9D2', AMA = 'FFFFF6D6', GRIS = 'FFF3F4F6', BORDE = {style: 'thin', color: {argb: 'FFE5E7EB'}};
+    const COL = {pes: 'FFC4314B', base: 'FF2952CC', opt: 'FF12805C'};
+    const F = {usd: '"US$"#,##0.00', usd0: '"US$"#,##0', mill: '#,##0', pct: '0.0%', pctS: '+0.0%;-0.0%;0.0%', x: '0.0"x"', n2: '#,##0.00'};
+    const borde = (c) => { c.border = {top: BORDE, bottom: BORDE, left: BORDE, right: BORDE}; };
+    const titulo = (ws, txt, sub, ncol) => {
+      ws.mergeCells(1, 1, 1, ncol); const t = ws.getCell(1, 1); t.value = txt; t.font = {bold: true, size: 16, color: {argb: 'FFFFFFFF'}}; t.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: AZUL}}; t.alignment = {vertical: 'middle', indent: 1}; ws.getRow(1).height = 30;
+      ws.mergeCells(2, 1, 2, ncol); const s2 = ws.getCell(2, 1); s2.value = sub; s2.font = {italic: true, size: 10, color: {argb: 'FF6B7280'}}; s2.alignment = {indent: 1};
+    };
+    const cab = (row, vals, colores) => { vals.forEach((v, j) => { const c = row.getCell(j + 1); c.value = v; c.font = {bold: true, color: {argb: colores && colores[j] ? colores[j] : 'FF111827'}}; c.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: GRIS}}; c.alignment = {horizontal: j ? 'center' : 'left', vertical: 'middle', wrapText: true}; borde(c); }); row.height = 30; };
+    const seccion = (ws, r, txt, ncol) => { ws.mergeCells(r, 1, r, ncol); const c = ws.getCell(r, 1); c.value = txt; c.font = {bold: true, size: 12, color: {argb: AZUL}}; c.border = {bottom: {style: 'medium', color: {argb: AZUL}}}; ws.getRow(r).height = 22; };
+    const hoyTxt = new Date().toLocaleDateString('es-CL');
+
+    // Hoja Resumen
+    const rs = wb.addWorksheet('Resumen', {views: [{showGridLines: false}]});
+    rs.columns = [{width: 30}, {width: 14}, {width: 18}, {width: 14}, {width: 20}, {width: 18}, {width: 20}, {width: 44}];
+    titulo(rs, 'Mis estimaciones · Radar de acciones', `Generado el ${hoyTxt} · Retorno anual buscado: ${num(ret)}% · Información educativa, no es asesoría financiera`, 8);
+    cab(rs.getRow(4), ['Empresa', 'Precio hoy', `Precio ${ANIOS[N - 1]} ponderado`, 'Retorno anual', `Precio máx. de compra (${num(ret)}%)`, 'Hoy vs. ese máximo', '¿Compro hoy?', 'Alertas de la semana']);
+    T.map((x) => [x, resumen(x)]).sort((a, c) => c[1].pond.ret - a[1].pond.ret).forEach(([x, r], i) => {
+      const s2 = senal(x, r), row = rs.getRow(5 + i), dif = B[x].precio / r.pond.compra - 1;
+      row.values = [`${x} · ${B[x].empresa}`, B[x].precio, r.pond.precio, r.pond.ret / 100, r.pond.compra, dif, NIV[s2.nivel][0], s2.al.map((a) => a.txt).join(' · ') || 'Sin alertas'];
+      [2, 3, 5].forEach((k) => row.getCell(k).numFmt = F.usd); row.getCell(4).numFmt = F.pctS; row.getCell(6).numFmt = F.pctS;
+      row.getCell(4).font = {bold: true, color: {argb: r.pond.ret >= ret ? 'FF12805C' : r.pond.ret < 0 ? 'FFC4314B' : 'FF111827'}};
+      row.getCell(6).font = {color: {argb: dif <= 0 ? 'FF12805C' : 'FFC4314B'}};
+      const sc = row.getCell(7); sc.font = {bold: true, color: {argb: ['FFC4314B', 'FFC27C0E', 'FF12805C', 'FF12805C'][s2.nivel]}}; sc.alignment = {horizontal: 'center'};
+      row.getCell(8).alignment = {wrapText: true, vertical: 'top'}; row.getCell(1).font = {bold: true}; row.height = s2.al.length ? 48 : 20;
+      for (let k = 1; k <= 8; k++) { borde(row.getCell(k)); if (i % 2) row.getCell(k).fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: 'FFFAFAFB'}}; }
+    });
+    let rr = 11;
+    seccion(rs, rr, 'Cómo se calcula', 8); rr++;
+    ['Ventas: parten de los últimos 12 meses y crecen el % de cada año. Resultado operativo = ventas × margen. Utilidad = resultado operativo × (1 − impuestos).',
+      'Precio objetivo de cada año = (utilidad × PER + caja neta de hoy) ÷ acciones. Dividendo por acción = utilidad por acción × % que reparte.',
+      'Retorno anual = lo que ganarías al año comprando hoy (precio + dividendos). Precio máximo de compra = (precio 2031 + dividendos) ÷ (1 + retorno buscado)^5.',
+      '¿Compro hoy?: Comprar si el retorno ponderado llega a lo que buscas; De a poco si le faltan hasta 5 puntos; Esperar si es positivo; No comprar si es negativo. Baja un nivel con alertas de la semana.']
+      .forEach((t2) => { rs.mergeCells(rr, 1, rr, 8); const c = rs.getCell(rr, 1); c.value = t2; c.alignment = {wrapText: true}; c.font = {size: 10, color: {argb: 'FF374151'}}; rs.getRow(rr).height = 28; rr++; });
+
+    // Una hoja por empresa
+    T.forEach((t) => {
+      const b = B[t], e = E[t], r = resumen(t), H = b.historico, nc = 1 + H.length + N;
+      const ws = wb.addWorksheet(t, {views: [{showGridLines: false, state: 'frozen', xSplit: 1}]});
+      ws.columns = [{width: 34}, ...Array(nc - 1).fill({width: 13})];
+      titulo(ws, `${t} · ${b.empresa}`, `Precio al cierre del ${fechaCorta(b.fecha_precio)}: US$${num(b.precio, 2)} · ${b.corte_udm || ''}`, nc);
+      let f0 = 4;
+      // datos de hoy
+      seccion(ws, f0, 'Datos de hoy', nc); f0++;
+      [['Precio de hoy', b.precio, F.usd], ['Cambio de la última semana', (b.cambio_7d_pct || 0) / 100, F.pctS], ['PER actual', b.per_actual, F.x],
+        ['Ventas últimos 12 meses (US$ millones)', b.ventas_udm, F.mill], ['Margen operativo', b.margen_ebit / 100, F.pct], ['Acciones (millones)', b.acciones_mill, F.mill],
+        ['Caja neta (US$ millones)', b.caja_neta, F.mill], ['Objetivo de analistas (1 año)', b.objetivo_analistas, F.usd]].forEach(([l, v, nf]) => {
+        const row = ws.getRow(f0++); row.getCell(1).value = l; const c = row.getCell(2); c.value = v; c.numFmt = nf; c.font = {bold: true};
+      });
+      f0++;
+      // resumen de valoración
+      seccion(ws, f0, `Resumen de valoración ${ANIOS[0]}–${ANIOS[N - 1]}`, nc); f0++;
+      cab(ws.getRow(f0), ['', 'Pesimista', 'Base', 'Optimista', 'Ponderado'], [null, COL.pes, COL.base, COL.opt, null]); f0++;
+      const ks = ['pes', 'base', 'opt', 'pond'];
+      [['Probabilidad', (k) => k === 'pond' ? null : e.prob[k] / 100, F.pct], [`Precio objetivo ${ANIOS[N - 1]}`, (k) => r[k].precio, F.usd], ['Dividendos acumulados', (k) => r[k].div, F.usd],
+        ['Retorno total', (k) => r[k].total / 100, F.pctS], ['Retorno anual', (k) => r[k].ret / 100, F.pctS], [`Precio máximo de compra (${num(ret)}%)`, (k) => r[k].compra, F.usd]].forEach(([l, fn, nf]) => {
+        const row = ws.getRow(f0++); row.getCell(1).value = l; borde(row.getCell(1));
+        ks.forEach((k, j) => { const c = row.getCell(2 + j); c.value = fn(k); c.numFmt = nf; borde(c); if (k === 'pond') c.font = {bold: true}; if (l === 'Retorno anual' && c.value != null) c.font = {bold: true, color: {argb: c.value * 100 >= ret ? 'FF12805C' : c.value < 0 ? 'FFC4314B' : 'FF111827'}}; });
+      });
+      const s2 = senal(t, r), sv2 = ws.getRow(f0++); sv2.getCell(1).value = '¿Compro hoy?'; sv2.getCell(1).font = {bold: true};
+      ws.mergeCells(sv2.number, 2, sv2.number, 5); const vc = sv2.getCell(2); vc.value = NIV[s2.nivel][0] + (s2.al.length ? ' (con alertas: ' + s2.al.map((a) => a.txt).join(' · ') + ')' : ''); vc.font = {bold: true, color: {argb: ['FFC4314B', 'FFC27C0E', 'FF12805C', 'FF12805C'][s2.nivel]}}; vc.alignment = {wrapText: true};
+      f0++;
+      // escenarios año a año
+      ESC.forEach(([k, n]) => {
+        const f = proyectar(b, e[k].x);
+        seccion(ws, f0, `Escenario ${n.toLowerCase()} (probabilidad ${num(e.prob[k])}%)`, nc); ws.getCell(f0, 1).font = {bold: true, size: 12, color: {argb: COL[k]}}; f0++;
+        cab(ws.getRow(f0), ['US$ millones', ...H.map((h) => h.anio === 'UDM' ? '12 meses' : h.anio + 'A'), ...ANIOS.map((y) => y + 'E')]); f0++;
+        const filas = [
+          ['Ventas', H.map((h) => h.ventas), f.map((p) => p.ventas), F.mill, 'b'],
+          ['Crecimiento de ventas', H.map((h, i) => i && h.anio !== 'UDM' && H[i - 1].ventas ? h.ventas / H[i - 1].ventas - 1 : null), f.map((p) => p.crec / 100), F.pct, 'in'],
+          ['Resultado operativo', H.map((h) => h.ebit), f.map((p) => p.ebit), F.mill, 'b'],
+          ['Margen operativo', H.map((h) => h.ebit / h.ventas), f.map((p) => p.margen / 100), F.pct, 'in'],
+          ['Impuestos', H.map((h) => h.imp == null ? null : h.imp / 100), f.map((p) => p.imp / 100), F.pct, 'in'],
+          ['Utilidad neta', H.map((h) => h.neta), f.map((p) => p.utilidad), F.mill, 'b'],
+          ['Margen neto', H.map((h) => h.neta / h.ventas), f.map((p) => p.utilidad / p.ventas), F.pct],
+          ['Acciones (millones)', H.map((h) => h.acciones), f.map((p) => p.acciones), F.mill],
+          ['Cambio de acciones', H.map((h, i) => i && h.anio !== 'UDM' && H[i - 1].acciones && h.acciones ? h.acciones / H[i - 1].acciones - 1 : null), f.map((p) => p.acc / 100), F.pctS, 'in'],
+          ['Utilidad por acción (US$)', H.map((h) => h.bpa), f.map((p) => p.bpa), F.n2, 'b'],
+          ['Dividendo por acción (US$)', H.map((h) => h.dps || 0), f.map((p) => p.dps), F.n2],
+          ['Dividendos: % de la utilidad', H.map((h) => (h.payout || 0) / 100), f.map((p) => p.payout / 100), F.pct, 'in'],
+          ['PER', H.map((h) => h.anio === 'UDM' ? b.per_actual : null), f.map((p) => p.per), F.x, 'in'],
+          ['Precio objetivo (US$)', H.map(() => null), f.map((p) => p.precio), F.usd, 'y'],
+          ['Dividendos acumulados (US$)', H.map(() => null), f.map((p) => p.div_acum), F.usd, 'y'],
+          ['Retorno total', H.map(() => null), f.map((p) => p.total / 100), F.pctS, 'y'],
+          ['Retorno anual', H.map(() => null), f.map((p) => p.irr / 100), F.pctS, 'y'],
+        ];
+        filas.forEach(([l, hv, pv, nf, tipo]) => {
+          const row = ws.getRow(f0++); const c0 = row.getCell(1); c0.value = l; borde(c0); if (tipo === 'b' || tipo === 'y') c0.font = {bold: true};
+          [...hv, ...pv].forEach((v, j) => {
+            const c = row.getCell(2 + j); c.value = v == null || !isFinite(v) ? null : v; c.numFmt = nf; borde(c);
+            const hist = j < hv.length;
+            if (hist) { c.font = {color: {argb: 'FF6B7280'}, bold: tipo === 'b'}; c.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: 'FFF7F8FB'}}; }
+            else if (tipo === 'in') { c.font = {bold: true, color: {argb: 'FF1F4FD1'}}; c.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: NAR}}; }
+            else if (tipo === 'y') { c.font = {bold: true}; c.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: AMA}}; }
+            else if (tipo === 'b') c.font = {bold: true};
+          });
+        });
+        const nr = ws.getRow(f0++); nr.getCell(1).value = 'Por qué lo crees'; nr.getCell(1).font = {italic: true};
+        ws.mergeCells(nr.number, 2, nr.number, nc); const ncell = nr.getCell(2); ncell.value = e[k].nota || ''; ncell.alignment = {wrapText: true}; ncell.font = {italic: true, color: {argb: 'FF374151'}}; nr.height = 30;
+        f0++;
+      });
+      seccion(ws, f0, 'Mi tesis de inversión', nc); f0++;
+      ws.mergeCells(f0, 1, f0 + 2, nc); const tc = ws.getCell(f0, 1); tc.value = e.tesis || '(sin escribir)'; tc.alignment = {wrapText: true, vertical: 'top'};
+      ws.getCell(f0 + 4, 1).value = 'Celdas naranjas con números azules: tus supuestos. Gris: años reales (cifras oficiales). Amarillo: resultado. Información educativa, no es asesoría financiera.';
+      ws.getCell(f0 + 4, 1).font = {italic: true, size: 9, color: {argb: 'FF6B7280'}};
+      ws.pageSetup = {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0};
+    });
+    rs.pageSetup = {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0};
+    const buf = await wb.xlsx.writeBuffer();
+    const a = el('a'); a.href = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download = `mis-estimaciones-${new Date().toISOString().slice(0, 10)}.xlsx`; document.body.append(a); a.click(); a.remove();
+    msg('Excel descargado.');
+  };
+  $('es-csv').addEventListener('click', excel);
 
   todo();
   if (q) { location.hash = '#estimaciones'; guardar(); }
