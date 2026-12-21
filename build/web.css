@@ -136,3 +136,8 @@ table.pl-t tr.pl-h1 td{font-size:20px;font-weight:800;border:0;padding-top:4px}t
 table.pl-t tr.pl-hd th{background:var(--bg);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:#374151;text-align:right}table.pl-t tr.pl-hd th:first-child{text-align:left}
 table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(.pl-h2):not(.pl-sp):not(.pl-hd):hover td{background:#f7f8fb}
 .sheet.pl iframe{height:80vh;min-height:600px}
+.es-vs{display:grid;gap:18px}
+.es-ct{margin:4px 0 6px;font-size:14px;color:#374151}.es-chart{position:relative}
+.es-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(17,24,39,.12);padding:8px 10px;font-size:12px;line-height:1.5;min-width:170px;z-index:2}
+.es-tip b{display:block;font-size:13px;margin-bottom:2px}
+.es-mini{display:grid;gap:16px;margin-top:16px}@media (min-width:900px){.es-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}

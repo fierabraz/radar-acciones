@@ -153,7 +153,7 @@
   const svgNS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at) => { const n = document.createElementNS(svgNS, tag); Object.entries(at).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
   const pintarGrafico = (r) => {
-    const b = B[tk], W = 720, H = 300, ml = 62, mr = 130, mt = 14, mb = 30;
+    const b = B[tk], W = 900, H = 340, ml = 62, mr = 140, mt = 14, mb = 30;
     const hist = (MESES[tk] || []).map(([m, c]) => [+m.slice(0, 4) + (+m.slice(5) - 0.5) / 12, c]);
     const [fy, fm] = b.fecha_precio.split('-').map(Number), x0 = fy + (fm - 1 + 0.6) / 12;
     hist.push([x0, b.precio]);
@@ -166,7 +166,7 @@
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: '#e6e9f0'})); const t = sv('text', {x: ml - 8, y: y(v) + 4, 'text-anchor': 'end', fill: '#6b7280'}); t.textContent = usd(v, 0); svg.append(t); }
     for (let a = Math.ceil(xs0); a <= xs1; a++) { const t = sv('text', {x: x(a), y: H - mb + 18, 'text-anchor': 'middle', fill: '#6b7280'}); t.textContent = 'dic ' + String(a - 1).slice(2); svg.append(t); svg.append(sv('line', {x1: x(a), x2: x(a), y1: H - mb, y2: H - mb + 4, stroke: '#9ca3af'})); }
     const lo_ = pts('pes'), hi_ = pts('opt');
-    svg.append(sv('polygon', {points: [...hi_, ...lo_.slice().reverse()].map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: '#2952cc', 'fill-opacity': 0.08}));
+    svg.append(sv('polygon', {points: [...hi_, ...lo_.slice().reverse()].map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: '#f59e0b', 'fill-opacity': 0.16}));
     svg.append(sv('line', {x1: x(x0), x2: W - mr, y1: y(r.pond.compra), y2: y(r.pond.compra), stroke: '#c27c0e', 'stroke-dasharray': '3 3'}));
     svg.append(sv('polyline', {points: hist.map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: 'none', stroke: '#6b7280', 'stroke-width': 2}));
     const labs = [];
@@ -178,9 +178,25 @@
     labs.push({y: y(r.pond.compra), t: `Comprar bajo ${usd(r.pond.compra, 0)}`, c: '#c27c0e'});
     labs.sort((a, c) => a.y - c.y).forEach((l, i, a) => { if (i && l.y - a[i - 1].y < 14) l.y = a[i - 1].y + 14; const t = sv('text', {x: W - mr + 6, y: l.y + 4, fill: l.c, 'font-weight': 600}); t.textContent = l.t; svg.append(t); });
     svg.append(sv('circle', {cx: x(x0), cy: y(b.precio), r: 4, fill: '#111827'}));
-    $('es-chart').replaceChildren(svg);
+    // tooltip por año, como el de TIKR
+    const tip = $('es-tip'), guia = sv('line', {y1: mt, y2: H - mb, stroke: '#9ca3af', 'stroke-dasharray': '2 3', visibility: 'hidden'}); svg.append(guia);
+    const xsPts = [x0, ...ANIOS.map((a) => a + 1)];
+    const capa = sv('rect', {x: ml, y: mt, width: W - ml - mr, height: H - mt - mb, fill: 'transparent'}); svg.append(capa);
+    const mover = (ev) => {
+      const bb = svg.getBoundingClientRect(), px = (ev.clientX - bb.left) / bb.width * W;
+      if (px < x(x0) - 10) { tip.hidden = true; guia.setAttribute('visibility', 'hidden'); return; }
+      let i = 0; xsPts.forEach((v, k) => { if (Math.abs(x(v) - px) < Math.abs(x(xsPts[i]) - px)) i = k; });
+      guia.setAttribute('x1', x(xsPts[i])); guia.setAttribute('x2', x(xsPts[i])); guia.setAttribute('visibility', 'visible');
+      tip.replaceChildren(el('b', null, i ? `dic ${ANIOS[i - 1]} (estimado)` : 'Hoy'));
+      if (!i) tip.append(el('div', null, `Precio: ${usd(b.precio)}`));
+      else ESC.slice().reverse().forEach(([k, n, c]) => { const f = r[k].filas[i - 1], d = el('div', null, `${n}: ${usd(f.precio, 0)} · ${pct(f.irr)} al año`); d.style.color = c; tip.append(d); });
+      tip.hidden = false;
+      const left = (x(xsPts[i]) / W) * bb.width; tip.style.left = Math.min(left + 12, bb.width - 190) + 'px'; tip.style.top = '10px';
+    };
+    capa.addEventListener('mousemove', mover); capa.addEventListener('mouseleave', () => { tip.hidden = true; guia.setAttribute('visibility', 'hidden'); });
+    $('es-chart').replaceChildren(svg, tip);
     const m0 = (MESES[tk] || [])[0];
-    $('es-leg').textContent = `Gris: precio mensual real${m0 ? ' desde ' + m0[0] : ''} y punto negro hoy (${usd(b.precio)}). Líneas de color: precio objetivo de cada año según tus escenarios; la franja va del pesimista al optimista. Naranjo punteado: precio máximo de compra para ganar ${num(ret)}% al año (ponderado).`;
+    $('es-leg').textContent = `Gris: precio mensual real${m0 ? ' desde ' + m0[0] : ''} y punto negro hoy (${usd(b.precio)}). Líneas de color: precio objetivo de cada año según tus escenarios; la franja naranja va del pesimista al optimista. Pasa el mouse por el gráfico para ver cada año. Naranjo punteado: precio máximo de compra para ganar ${num(ret)}% al año (ponderado).`;
   };
 
   const pintarTabs = () => {
@@ -188,6 +204,31 @@
       if (k === esc) { bt.style.background = c; bt.style.borderColor = c; } else bt.style.color = c;
       bt.addEventListener('click', () => { esc = k; pintarTabs(); pintarTabla(); }); return bt; }));
     $('es-prob').value = E[tk].prob[esc]; $('es-nota').value = E[tk][esc].nota || '';
+  };
+
+  const barras = (cont, items, color, fmt) => {
+    const W = 320, H = 170, ml = 8, mr = 8, mt = 18, mb = 22, n = items.length, bw = (W - ml - mr) / n;
+    const vals = items.map((it) => it.v), hi = Math.max(...vals, 0) * 1.12 || 1, lo = Math.min(0, ...vals);
+    const y = (v) => H - mb - (v - lo) / (hi - lo) * (H - mt - mb);
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', 'font-size': 10, 'font-family': 'inherit', role: 'img'});
+    svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(0), y2: y(0), stroke: '#d1d5db'}));
+    items.forEach((it, i) => {
+      const x0 = ml + i * bw + bw * 0.15, w = bw * 0.7, top = Math.min(y(it.v), y(0)), h = Math.abs(y(it.v) - y(0));
+      const r = sv('rect', {x: x0, y: top, width: w, height: Math.max(h, 1), rx: 3, fill: it.e ? color : '#9ca3af', 'fill-opacity': it.e ? 0.85 : 0.7}); svg.append(r);
+      const tt = sv('title', {}); tt.textContent = `${it.l}: ${fmt(it.v)}`; r.append(tt);
+      const t = sv('text', {x: x0 + w / 2, y: top - 4, 'text-anchor': 'middle', fill: '#374151', 'font-weight': it.e ? 600 : 400}); t.textContent = fmt(it.v); svg.append(t);
+      const l = sv('text', {x: x0 + w / 2, y: H - 6, 'text-anchor': 'middle', fill: '#6b7280'}); l.textContent = it.l; svg.append(l);
+    });
+    cont.replaceChildren(svg);
+  };
+  const pintarMini = (b, f, H) => {
+    const color = ESC.find(([k]) => k === esc)[2];
+    const hs = H.filter((h) => h.anio !== 'UDM');
+    barras($('es-g-ventas'), [...hs.map((h) => ({l: h.anio.replace('FY', ''), v: h.ventas / 1000})), ...f.map((p) => ({l: String(p.anio) + 'E', v: p.ventas / 1000, e: 1}))], color, (v) => num(v, 0));
+    barras($('es-g-bpa'), [...hs.filter((h) => h.bpa).map((h) => ({l: h.anio.replace('FY', ''), v: h.bpa})), ...f.map((p) => ({l: String(p.anio) + 'E', v: p.bpa, e: 1}))], color, (v) => num(v, 1));
+    barras($('es-g-precio'), [{l: 'hoy', v: b.precio}, ...f.map((p) => ({l: String(p.anio) + 'E', v: p.precio, e: 1, irr: p.irr}))], color, (v) => num(v, 0));
+    const svg = $('es-g-precio').querySelector('svg');
+    f.forEach((p, i) => { const t = sv('text', {x: 8 + (i + 1) * (304 / (f.length + 1)) + 304 / (f.length + 1) / 2, y: 10, 'text-anchor': 'middle', fill: p.irr >= ret ? '#12805c' : p.irr < 0 ? '#c4314b' : '#6b7280', 'font-size': 9, 'font-weight': 600}); t.textContent = pct(p.irr, 0); svg.append(t); });
   };
 
   const pintarTabla = () => {
@@ -233,6 +274,7 @@
     fila('Retorno total', () => '', (p) => pct(p.total), null, 'es-y');
     fila('Retorno anual', () => '', (p) => pct(p.irr), null, 'es-y');
     t.append(body);
+    pintarMini(b, f, H);
   };
 
   const pintarComp = () => {
