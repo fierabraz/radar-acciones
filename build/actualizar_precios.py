@@ -45,12 +45,17 @@ def leer(tk):
     try:
         a = cierre_y_cambio(SLUG[tk] + '-stock-price-last-30-days')
         b = cierre_y_cambio(SLUG[tk] + '-stock-price-last-6-months')
+        try:
+            w = cierre_y_cambio(SLUG[tk] + '-stock-price-last-7-days')
+        except Exception:
+            w = None
     except Exception as e:
         print(tk, 'sin respuesta:', e)
         return None
     if not a:
         return None
-    return {'precio': a[0], 'fecha': a[1], 'c1m': a[2], 'c6m': b[2] if b and b[1] == a[1] else None}
+    return {'precio': a[0], 'fecha': a[1], 'c1m': a[2], 'c6m': b[2] if b and b[1] == a[1] else None,
+            'c7d': w[2] if w and w[1] == a[1] else None}
 
 
 def meses(tk):
@@ -89,6 +94,7 @@ def main():
         r['cambio_1m_pct'] = d['c1m']
         if d['c6m'] is not None:
             r['cambio_6m_pct'] = d['c6m']
+        r['cambio_7d_pct'] = d['c7d']  # para las alertas de la semana en Estimaciones
         r['fuente_precio'] = 'statmuse.com'
         cambios.append(f"{tk} {d['precio']} ({d['fecha']})")
     spy = leer('SPY')
