@@ -145,6 +145,8 @@ table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(
 .es-mini{display:grid;gap:16px;margin-top:16px}@media (min-width:900px){.es-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
 table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbody tr:hover td.ed{background:#fbd5ae}table.pl-t tr.pl-nota td{white-space:normal;max-width:none;border:0;padding:0 14px 6px;color:var(--muted,#6b7280);font-size:14px}.pl-nar{background:#fce4cc;color:#1d4ed8;font-weight:600;padding:1px 6px;border-radius:4px}
 .es-t tr.es-sec td{font-weight:700;color:var(--pri);background:transparent;padding-top:14px;border-bottom:2px solid var(--pri);text-align:left}.es-t td.es-med{font-weight:600;color:#374151;border-left:1px solid var(--line)}#es-resumen td.es-sel{font-weight:700;background:#fff6d6}#es-cash h3 small{font-size:14px;font-weight:600;margin-left:6px}@media (min-width:900px){.es-mini2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.es-t tr.es-i td{font-style:italic;color:#374151}.es-val-g{display:grid;gap:16px;margin:12px 0}@media (min-width:900px){.es-val-g{grid-template-columns:3fr 2fr}}.es-sug{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:12px}.es-sug label{display:block;margin-bottom:8px}.es-sug textarea{width:100%}.es-tabs-s .btn{padding:3px 10px;font-size:12px}#es-val-card h4.es-ct{margin-top:14px}
+.es-sug textarea{font-family:inherit;font-size:14px}
 [hidden]{display:none!important}</style></head><body data-ocultas="aprende cartera comprar historial vender">
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
 <nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a></nav></div></header>
@@ -307,7 +309,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 <div class="card"><div class="grid">
  <label>Empresa<select id="es-tk"></select></label>
  <label>Retorno anual que buscas (%)<input id="es-ret" type="number" min="1" max="50" step="1" value="15"></label>
- <label>Valorar por<select id="es-met"></select></label>
+ <label>Valorar por (múltiplo sugerido)<select id="es-met"></select></label>
 </div>
 <div class="res" id="es-hoy"></div>
 <p class="muted" id="es-origen"></p></div>
@@ -330,17 +332,30 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 <p class="actions"><button type="button" class="btn ghost" id="es-reset">Volver a los supuestos de partida</button> <button type="button" class="btn ghost" id="es-link">Copiar enlace con mis estimaciones</button> <button type="button" class="btn ghost" id="es-csv">Descargar Excel</button> <span class="muted" id="es-msg"></span></p></div>
 
 <div class="card" id="es-cash"><h3>Cash Flow <small id="es-cf-esc"></small></h3>
-<p class="muted">Como la hoja Cash Flow Statement de tu planilla del curso. <b>Flujo de caja libre del dueño</b> = EBITDA − impuestos − CapEx de mantenimiento: la caja que queda para el accionista después de mantener el negocio (el CapEx de expansión es una decisión de la empresa, como las recompras). El CapEx de mantenimiento no se publica: en los años reales se estima igual a la depreciación. En azul, lo que tú decides: CapEx de mantenimiento / ventas y el múltiplo P/FCF de cada año. Las ventas, el margen y los impuestos vienen de tus supuestos de arriba.</p>
+<p class="muted">Como la hoja Cash Flow Statement de tu planilla del curso. <b>Flujo de caja libre del dueño</b> = EBITDA − impuestos − CapEx de mantenimiento: la caja que queda para el accionista después de mantener el negocio (el CapEx de expansión es una decisión de la empresa, como las recompras). El CapEx de mantenimiento no se publica: en los años reales se estima igual a la depreciación. En azul, lo que tú decides: CapEx de mantenimiento / ventas y el múltiplo EV / FCF de cada año. Las ventas, el margen y los impuestos vienen de tus supuestos de arriba.</p>
 <div class="es-tabs" id="es-cf-tabs"></div>
 <div class="tw"><table class="es-t es-cf" id="es-cf"></table></div>
 <div class="es-mini es-mini2"><div><h4 class="es-ct">Flujo de caja libre del dueño (miles de millones de US$)</h4><div id="es-g-fcf"></div></div><div><h4 class="es-ct">FCF por acción (US$)</h4><div id="es-g-fcfps"></div></div></div>
-<p class="warn">Precio objetivo por Cash Flow = (FCF × P/FCF + caja neta de hoy) ÷ acciones. Arriba, en "Valorar por", eliges si el veredicto usa utilidades, Cash Flow o el promedio de los dos. Capital de trabajo: se supone que no cambia (como en la planilla, 0%).</p></div>
+<p class="warn">Precio objetivo por EV / FCF = (FCF × múltiplo + caja neta de hoy) ÷ acciones. Los cinco métodos y cuál usa el veredicto están en la sección Valoración. Capital de trabajo: se supone que no cambia (como en la planilla, 0%).</p></div>
 
 <div class="card" id="es-roic-card"><h3>Retornos sobre el capital invertido <small id="es-roic-esc"></small></h3>
 <p class="muted">Como la hoja del mismo nombre de tu planilla del curso. Aquí no se estima nada: todo sale de fórmulas. Muestra cuánto gana la empresa por cada dólar que tiene invertido en el negocio (ROIC) y por cada dólar de los accionistas (ROE), y qué parte de lo que gana vuelve a invertir. Un ROIC alto y estable, junto con una tasa de reinversión alta, es lo que hace crecer el valor de la empresa.</p>
 <div class="tw"><table class="es-t es-cf" id="es-roic"></table></div>
 <div class="es-mini es-mini2"><div><h4 class="es-ct">ROIC (%)</h4><div id="es-g-roic"></div></div><div><h4 class="es-ct">ROE (%)</h4><div id="es-g-roe"></div></div></div>
 <p class="warn"><b>NOPAT</b> = resultado operativo × (1 − impuestos). <b>Capital invertido</b> = patrimonio + deuda − caja e inversiones de corto plazo. <b>ROIC</b> = NOPAT ÷ capital invertido. <b>ROE</b> = utilidad neta ÷ patrimonio. <b>Tasa de reinversión</b> = (CapEx total − depreciación) ÷ NOPAT. Años 2027–2031: salen del escenario elegido; el capital invertido crece al mismo ritmo que las ventas (se mantiene la relación ventas / capital de los últimos 12 meses) y el patrimonio suma la utilidad menos los dividendos (sin contar recompras). La planilla del curso suma además los arriendos y no resta la caja, así que sus cifras pueden diferir algo de estas.</p></div>
+
+<div class="card" id="es-val-card"><h3>Valoración <small id="es-val-esc"></small></h3>
+<p class="muted">Como la hoja Valoración de tu planilla del curso: cuánto ha pagado el mercado por la empresa cada año (múltiplos históricos y su mediana), qué múltiplo le pones tú y qué precio da cada uno hasta 2031. Los años E usan el precio de hoy, así que muestran cuánto pagas hoy por lo que la empresa ganaría ese año.</p>
+<div class="es-tabs" id="es-val-tabs"></div>
+<h4 class="es-ct">Valoración (US$ millones)</h4><div class="tw"><table class="es-t es-cf" id="es-val1"></table></div>
+<h4 class="es-ct">Múltiplos de valoración</h4><div class="tw"><table class="es-t es-cf" id="es-val2"></table></div>
+<div class="es-val-g">
+<div><h4 class="es-ct">Precio por acción actual y múltiplo objetivo</h4><div class="tw"><table class="es-t" id="es-val-obj"></table></div><p class="muted">En azul, tu múltiplo objetivo para este escenario (vale para 2027–2031; PER y EV / FCF también se pueden cambiar año a año más arriba).</p></div>
+<div class="es-sug"><h4 class="es-ct">Múltiplo de valoración sugerido</h4><label>Múltiplo<select id="es-val-met"></select></label><label>Justificación<textarea id="es-val-txt" rows="3" maxlength="400"></textarea></label><p class="muted">Es el mismo "Valorar por" de arriba: lo usan el veredicto, el gráfico y la comparación.</p></div>
+</div>
+<h4 class="es-ct">Precio objetivo por método</h4><div class="tw"><table class="es-t" id="es-val-precio"></table></div>
+<div class="es-mini es-mini2"><div><h4 class="es-ct" id="es-val-gt">Múltiplo histórico</h4><div class="es-tabs es-tabs-s" id="es-val-gtabs"></div><div id="es-g-mult"></div></div><div><h4 class="es-ct" id="es-val-it">Valor intrínseco</h4><div id="es-g-intr"></div></div></div>
+<p class="warn"><b>Market cap</b> = precio × acciones. <b>Deuda neta</b> = deuda − caja e inversiones. <b>EV</b> = market cap + deuda neta. <b>PER ex cash</b> = EV ÷ utilidad neta; los demás, EV ÷ FCF, flujo operativo, EBITDA o EBIT. <b>Precio objetivo</b> = (métrica del año × múltiplo − deuda neta de hoy) ÷ acciones del año. <b>Margen de seguridad</b> = 1 − precio de hoy ÷ precio objetivo. <b>Retorno anual</b> = (precio 2031 + dividendos) ÷ precio de hoy, anualizado. Precios de cierre de cada año: statmuse (Microsoft: cierre de junio, fin de su año fiscal).</p></div>
 
 <div class="card"><h3>Mi tesis de inversión</h3><p class="muted">En pocas líneas: por qué esta empresa y por qué ahora. Se guarda en este navegador y va en el enlace que compartas.</p>
 <textarea id="es-tesis" rows="4" maxlength="800" class="es-tesis"></textarea></div>
@@ -359,7 +374,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 </ol></div>
 
 <div class="card"><h3>Cómo se calcula</h3>
-<p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen el % que pongas cada año. <b>Resultado operativo</b> = ventas × margen. <b>Utilidad</b> = resultado operativo × (1 − impuestos). <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio objetivo de cada año</b>: por utilidades = (utilidad × PER + caja neta de hoy) ÷ acciones; por Cash Flow = (flujo de caja libre × P/FCF + caja neta de hoy) ÷ acciones; o el promedio de los dos, según lo que elijas en "Valorar por". <b>Flujo de caja libre</b> = EBITDA − impuestos − CapEx de mantenimiento. <b>Dividendos:</b> utilidad por acción × % que reparte; se suman al retorno. <b>Retorno anual</b> = lo que ganarías al año si compras hoy (precio + dividendos). <b>Precio máximo de compra</b> (como en la planilla del curso) = el precio al que tendrías que comprar hoy para ganar el retorno que buscas hasta 2031.</p>
+<p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen el % que pongas cada año. <b>Resultado operativo</b> = ventas × margen. <b>Utilidad</b> = resultado operativo × (1 − impuestos). <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio objetivo de cada año</b> = (métrica × múltiplo + caja neta de hoy) ÷ acciones, con el múltiplo sugerido que elijas: PER ex cash (utilidad), EV / FCF, EV / OCF, EV / EBITDA, EV / EBIT o el promedio de los cinco. <b>Flujo de caja libre</b> = EBITDA − impuestos − CapEx de mantenimiento. <b>Dividendos:</b> utilidad por acción × % que reparte; se suman al retorno. <b>Retorno anual</b> = lo que ganarías al año si compras hoy (precio + dividendos). <b>Precio máximo de compra</b> (como en la planilla del curso) = el precio al que tendrías que comprar hoy para ganar el retorno que buscas hasta 2031.</p>
 <p class="muted"><b>¿Compro hoy?</b> Con el escenario ponderado: si el retorno anual llega a lo que buscas, <b>Comprar</b>; si le faltan hasta 5 puntos, <b>Comprar de a poco</b>; si es positivo pero menor, <b>Esperar</b>; si es negativo, <b>No comprar</b>. Baja un nivel si en la última semana hay una noticia negativa, una caída de 5% o más, o resultados trimestrales en 7 días o menos. Es un ejercicio para ordenar tus ideas, no una predicción ni asesoría financiera.</p></div>
 </section>
 
