@@ -122,7 +122,8 @@ estim=_estim(B,R)
 PLANILLA_ID='16TX0S7OLB8HNtAp_a4zZzIB4aX1b_EoemmpncxC7kj8'  # planilla de Google de Oscar (21 dic 2026)
 planilla=open(P('planilla.html')).read().replace('{SHEET}',PLANILLA_ID)
 import shutil
-for _f in ['eventos.json','anterior.json']:
+yt=open(P('youtubers.html')).read()  # Oscar (21 dic 2026): estimaciones de youtubers vs. su panel, al lado de Resultados
+for _f in ['eventos.json','anterior.json','youtubers.json']:
     if os.path.exists(P(_f)): shutil.copy(P(_f),O(_f))
 _m=json.load(open(P('mercado.json'))) if os.path.exists(P('mercado.json')) else {}
 TC=round(_m.get('usd_clp',1016)); _tf=datetime.date.fromisoformat(_m.get('fecha_usd_clp','2026-12-15'))
@@ -140,7 +141,7 @@ apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y f
 # Oscar (21 dic 2026): apagar Comprar, Vender, Mi cartera, Historial y Aprende. Siguen en la página (ocultas)
 # para que el resto del código funcione; sacar un id de OCULTAS la vuelve a mostrar.
 OCULTAS={'comprar','vender','cartera','historial','aprende'}
-NAV=[('resumen','Resumen'),('comprar-ahora','Qué comprar'),('empresas','Empresas'),('comprar','Comprar'),('vender','Vender'),('cartera','Mi cartera'),('historial','Historial'),('proyeccion','Proyección'),('estimaciones','Estimaciones'),('planilla','Mi planilla'),('simulador','Simulador')]+([('rotacion','Mover %')] if MOSTRAR_MOVER else [])+[('eventos','Resultados')]
+NAV=[('resumen','Resumen'),('comprar-ahora','Qué comprar'),('empresas','Empresas'),('comprar','Comprar'),('vender','Vender'),('cartera','Mi cartera'),('historial','Historial'),('proyeccion','Proyección'),('estimaciones','Estimaciones'),('planilla','Mi planilla'),('simulador','Simulador')]+([('rotacion','Mover %')] if MOSTRAR_MOVER else [])+[('eventos','Resultados'),('youtubers','Youtubers')]
 nav=''.join(f'<a href="#{i}">{t}</a>' for i,t in NAV if i not in OCULTAS)+tikr_nav+('' if 'aprende' in OCULTAS else '<a href="#aprende">Aprende</a>')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
@@ -170,6 +171,7 @@ page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="
 {estim}
 {planilla}
 {extra}
+{yt}
 {rot}
 {tikr}
 {apr}
@@ -183,7 +185,7 @@ document.getElementById('f').addEventListener('change',window.rxFiltrar);
 const show=()=>{{const id=(location.hash||'#resumen').slice(1);const t=tabs.find(x=>x.id===id)||tabs[0];tabs.forEach(x=>x.classList.toggle('on',x===t));links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+t.id));window.dispatchEvent(new Event('resize'));}};
 window.addEventListener('hashchange',()=>{{show();window.scrollTo(0,0)}});show();}})();
 </script>
-<script src="app.js"></script><script src="hist.js"></script><script src="extra.js"></script>{'<script src="rotacion.js"></script>' if MOSTRAR_MOVER else ''}<script src="estimaciones.js"></script>
+<script src="app.js"></script><script src="hist.js"></script><script src="extra.js"></script>{'<script src="rotacion.js"></script>' if MOSTRAR_MOVER else ''}<script src="estimaciones.js"></script><script src="youtubers.js"></script>
 </body></html>'''
 import re
 for _id in OCULTAS:

@@ -699,4 +699,7 @@
 
   todo();
   if (q) { location.hash = '#estimaciones'; guardar(); }
+  // Lectura para otras pestañas (Youtubers): mis escenarios tal como están, sin cambiarlos.
+  window.rxEstim = {B, ANIOS, ESC, NIV, resumen, senal, met: (t) => MET[E[t].met], x: (t, k) => E[t][k].x, prob: (t) => E[t].prob, ret: () => ret};
+  window.dispatchEvent(new Event('rx-estim'));
 })();
