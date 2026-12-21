@@ -53,7 +53,8 @@ def base(B):
             ac = accs[i]; eb = m['ebit'][i]; da = g('da', i)
             flujo.append({'anio': o['anios'][i], 'ventas': v[i], 'ebit': eb, 'da': da, 'ebitda': eb + da if da is not None else None,
                           'imp': g('imp', i), 'cfo': g('cfo', i), 'capex': g('capex', i), 'fcf': g('fcf', i),
-                          'recompras': g('recompras', i) or 0, 'div': g('div', i) or 0, 'sbc': g('sbc', i), 'acciones': round(ac, 1) if ac else None})
+                          'recompras': g('recompras', i) or 0, 'div': g('div', i) or 0, 'sbc': g('sbc', i), 'acciones': round(ac, 1) if ac else None,
+                          'neta': g('neta', i), 'patrimonio': g('patrimonio', i), 'deuda': g('deuda', i), 'caja': g('caja', i)})
         da_pct = round(u('da') / v[-1] * 100, 1) if u('da') else None
         # últimos 3 años completos + UDM, para la tabla año a año
         hist = []
