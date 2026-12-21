@@ -122,7 +122,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 .sheet.pl iframe{height:78vh;min-height:560px}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -338,29 +338,6 @@ bs.forEach(b=>b.addEventListener('click',()=>ver(b.dataset.gid)));ver(bs[0].data
 <div class="cards" id="ev-cards"></div>
 <p class="warn" id="ev-nota"></p></section>
 
-<section id="rotacion" class="tab tools" data-tab><div class="head"><h2>Mover entre empresas</h2><p>Tú eliges de qué empresa sacar, cuánto y a cuál pasarlo. Aquí ves cómo queda tu cartera, cuántas acciones vender y comprar, y qué habría pasado si lo hubieras hecho antes.</p></div>
-<div class="card"><h3>1. Cuánto tienes hoy en cada una (USD)</h3>
-<div class="grid" id="mv-pos"></div>
-<p class="warn" id="mv-tot"></p>
-<p><button type="button" class="btn ghost" id="mv-25">Repartir en 25% cada una</button> <button type="button" class="btn ghost" id="mv-mia">Usar lo que anoté en Mi cartera</button></p></div>
-<div class="card"><h3>2. Qué quieres mover</h3><div class="grid">
- <label>Quitar de<select id="mv-de"></select></label>
- <label>Cuánto (%)<input id="mv-p" type="number" min="0.5" max="100" step="0.5" value="5"></label>
- <label>El % es de<select id="mv-base"><option value="cartera">Toda la cartera</option><option value="pos">Lo que tengo en esa empresa</option></select></label>
- <label>Agregar a<select id="mv-a"></select></label>
-</div>
-<p><button type="button" class="btn" id="mv-add">Agregar este movimiento</button></p>
-<p class="warn" id="mv-info"></p>
-<div class="tw"><table id="mv-lista"><thead><tr><th>#</th><th>Movimiento</th><th>Monto</th><th></th></tr></thead><tbody></tbody></table></div>
-<div class="grid"><label>Costo por movimiento (%)<input id="mv-costo" type="number" min="0" max="5" step="0.1" value="0.5"></label><label>Dólar en CLP<input id="mv-tc" type="number" min="1" step="1" value="1010"></label></div>
-<p class="warn">El costo es el spread y la comisión de la app (en Zesty ronda 0,5%) y se descuenta de lo que compras.</p></div>
-<div class="card"><h3>3. Cómo queda tu cartera</h3><div class="tw"><table id="mv-res"><thead><tr><th>Empresa</th><th>1 mes</th><th>6 meses</th><th>Antes</th><th>Después</th><th>Cambio</th><th>Orden en la app</th></tr></thead><tbody></tbody></table></div>
-<div id="mv-barras"></div><p class="warn" id="mv-nota"></p></div>
-<div class="card"><h3>4. ¿Y si lo hubieras hecho antes?</h3>
-<div class="grid"><label>Hacer los movimientos al cierre de<select id="mv-mes"></select></label></div>
-<div class="res" id="mv-bt"></div>
-<p class="warn">Parte con la misma distribución en ese mes, aplica tus movimientos al cierre y valora todo al último precio. Usa los cierres mensuales de statmuse. Lo que pasó antes no asegura lo que va a pasar. No es asesoría financiera.</p></div>
-</section>
 
 <section id="tikr" class="tab" data-tab><div class="head"><h2>TIKR vs. Meta</h2><p>Las cifras de TIKR comparadas con los estados financieros oficiales de Meta. Lo oficial siempre manda. Millones de US$. 2023 a UDM leídos directo de app.tikr.com el 20 dic 2026; 2017 a 2022 de tu planilla del 25 nov (la cuenta gratis de TIKR no los muestra).</p></div>
 <div class="tm-emp" data-emp="META">
@@ -697,5 +674,5 @@ document.getElementById('f').addEventListener('change',window.rxFiltrar);
 const show=()=>{const id=(location.hash||'#resumen').slice(1);const t=tabs.find(x=>x.id===id)||tabs[0];tabs.forEach(x=>x.classList.toggle('on',x===t));links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+t.id));window.dispatchEvent(new Event('resize'));};
 window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});show();})();
 </script>
-<script src="app.js"></script><script src="hist.js"></script><script src="extra.js"></script><script src="rotacion.js"></script><script src="estimaciones.js"></script>
+<script src="app.js"></script><script src="hist.js"></script><script src="extra.js"></script><script src="estimaciones.js"></script>
 </body></html>
