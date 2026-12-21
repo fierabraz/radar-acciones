@@ -1,10 +1,32 @@
 <section id="planilla" class="tab" data-tab><div class="head"><h2>Mi planilla</h2><p>Tu planilla de Google Sheets, dentro del sitio. Los datos y el precio se actualizan solos; para cambiar tus estimaciones (celdas naranjas) ábrela en Google Sheets.</p></div>
-<div class="card">
-<p class="pl-hojas"><button type="button" class="btn" data-gid="1575188691">Estimaciones</button> <button type="button" class="btn ghost" data-gid="606281981">Datos</button> <button type="button" class="btn ghost" data-gid="1459245597">Precio en vivo</button> <button type="button" class="btn ghost" data-gid="882465554">Léeme</button></p>
-<div class="sheet pl"><iframe id="pl-frame" data-src="https://docs.google.com/spreadsheets/d/{SHEET}/htmlview?widget=true&amp;headers=false&amp;gid=" title="Mi planilla de Google Sheets" loading="lazy"></iframe></div>
-<p><a class="btn" href="https://docs.google.com/spreadsheets/d/{SHEET}/edit" target="_blank" rel="noopener">Abrir en Google Sheets para editar</a> <a class="btn ghost" href="planilla-online.xlsx" download>Descargar la plantilla</a></p>
-<p class="muted">Lo que cambies en Google Sheets aparece aquí al recargar la página (Google puede tardar unos minutos). Si la ves vacía, revisa que en Compartir diga "Cualquier persona con el enlace puede ver".</p></div>
-<script>(()=>{const f=document.getElementById('pl-frame'),bs=[...document.querySelectorAll('.pl-hojas [data-gid]')];
-const ver=(g)=>{f.src=f.dataset.src+g;bs.forEach(b=>b.className='btn'+(b.dataset.gid===g?'':' ghost'));};
-bs.forEach(b=>b.addEventListener('click',()=>ver(b.dataset.gid)));ver(bs[0].dataset.gid);})();</script>
+<div class="card pl-card">
+<div class="pl-bar"><div class="pl-hojas"><button type="button" class="btn" data-gid="1575188691">Estimaciones</button><button type="button" class="btn ghost" data-gid="1459245597">Precio en vivo</button><button type="button" class="btn ghost" data-gid="606281981">Datos</button><button type="button" class="btn ghost" data-gid="882465554">Léeme</button></div>
+<div class="pl-acc"><a class="btn" href="https://docs.google.com/spreadsheets/d/{SHEET}/edit" target="_blank" rel="noopener">Editar en Google Sheets</a> <button type="button" class="btn ghost" id="pl-modo">Ver como Google Sheets</button></div></div>
+<p class="muted" id="pl-info"></p>
+<div id="pl-tabla" class="pl-tabla"></div>
+<div class="sheet pl" id="pl-sheet" hidden><iframe id="pl-frame" title="Mi planilla de Google Sheets" loading="lazy"></iframe></div>
+<p class="muted">Lo que cambies en Google Sheets aparece aquí al recargar la página (Google puede tardar unos minutos). Si la ves vacía, revisa que en Compartir diga "Cualquier persona con el enlace puede ver". <a href="planilla-online.xlsx" download>Descargar la plantilla</a>.</p></div>
+<script>(()=>{const ID='{SHEET}',$=(i)=>document.getElementById(i),bs=[...document.querySelectorAll('.pl-hojas [data-gid]')];let gid=bs[0].dataset.gid,google=false;
+const NUM=/^[+-]?\$?[\d,]*\.?\d+%?$/;
+const es=(x)=>NUM.test(x)?x.replace(/[,.]/g,(m)=>m===','?'.':','):x;
+const csv=(t)=>{const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
+else if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f='';}else f+=ch;}
+if(f||row.length){row.push(f);out.push(row);}return out;};
+const pintar=(t)=>{const rows=t.map((r)=>r.map((x)=>es(x.trim())));const n=Math.max(0,...rows.map((r)=>{let k=r.length;while(k&&!r[k-1])k--;return k;}));
+const tb=document.createElement('table');tb.className='pl-t';const body=document.createElement('tbody');
+rows.forEach((r,i)=>{const cs=r.slice(0,n);if(!cs.some((x)=>x)){const tr=document.createElement('tr');tr.className='pl-sp';const td=document.createElement('td');td.colSpan=n;tr.append(td);body.append(tr);return;}
+const tr=document.createElement('tr');const solo=cs[0]&&cs.slice(1).every((x)=>!x);const head=!solo&&cs.slice(1).filter((x)=>x).length>0&&cs.slice(1).filter((x)=>x).every((x)=>!/\d/.test(x)||/^\d{4}E?$/.test(x));
+if(solo){tr.className=i===0?'pl-h1':'pl-h2';const td=document.createElement('td');td.colSpan=n;td.textContent=cs[0];tr.append(td);}
+else cs.forEach((x,j)=>{const td=document.createElement(head?'th':'td');td.textContent=x;if(j&&/^[+-]?\$?\d/.test(x))td.className='n';if(!head&&/^-/.test(x)&&j)td.classList.add('neg');tr.append(td);});
+if(head)tr.className='pl-hd';body.append(tr);});
+tb.append(body);const w=document.createElement('div');w.className='tw';w.append(tb);$('pl-tabla').replaceChildren(w);};
+const cargar=async()=>{bs.forEach(b=>b.className='btn'+(b.dataset.gid===gid?'':' ghost'));
+if(google){$('pl-frame').src=`https://docs.google.com/spreadsheets/d/${ID}/htmlview?widget=true&headers=false&gid=${gid}`;return;}
+$('pl-info').textContent='Cargando…';
+try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${ID}/export?format=csv&gid=${gid}`);if(!r.ok)throw 0;
+pintar(csv(await r.text()));$('pl-info').textContent='';}
+catch(e){$('pl-info').textContent='No se pudo leer la planilla; se muestra como Google Sheets.';google=true;modo();}};
+const modo=()=>{$('pl-sheet').hidden=!google;$('pl-tabla').hidden=google;$('pl-modo').textContent=google?'Ver como tabla del sitio':'Ver como Google Sheets';cargar();};
+bs.forEach((b)=>b.addEventListener('click',()=>{gid=b.dataset.gid;cargar();}));$('pl-modo').addEventListener('click',()=>{google=!google;modo();});
+let ok=false;const go=()=>{if(!ok&&location.hash==='#planilla'){ok=true;cargar();}};window.addEventListener('hashchange',go);go();})();</script>
 </section>
