@@ -1,14 +1,14 @@
 {
-  "nota": "Supuestos de partida del panel de estimaciones (2027-2031), a mano. Los de META salen de la planilla del curso de Oscar (25 nov 2026); los demás son un punto de partida de Claude para que Oscar los cambie. Cada escenario: crec_ini / crec_fin = crecimiento de ventas en 2027 y 2031 (%), entre medio en línea recta; margen_ebit = margen operativo en 2031 (%), parte del de hoy en línea recta; impuesto = % de impuestos sobre la utilidad antes de impuestos; acciones = cambio anual de acciones (%; negativo = recompras); payout = % de la utilidad que paga en dividendos; per = PER al que valoras la utilidad de cada año. En el sitio se pueden cambiar año por año.",
+  "nota": "Supuestos de partida del panel de estimaciones (2027-2031), a mano. Los de META salen de la planilla del curso de Oscar (25 nov 2026); los demás son un punto de partida de Claude para que Oscar los cambie. Cada escenario: crec_ini / crec_fin = crecimiento de ventas en 2027 y 2031 (%), entre medio en línea recta; margen_ebit = margen operativo en 2031 (%), parte del de hoy en línea recta; impuesto = % de impuestos sobre la utilidad antes de impuestos; acciones = cambio anual de acciones (%; negativo = recompras); payout = % de la utilidad que paga en dividendos; per = PER al que valoras la utilidad de cada año. Cash Flow (opcionales): capex_mant = CapEx de mantenimiento en % de las ventas (número o lista por año; si falta, la depreciación de los últimos 12 meses en % de las ventas); pfcf = múltiplo precio / flujo de caja libre (si falta, igual al PER). En el sitio se pueden cambiar año por año.",
   "anios": [2027, 2028, 2029, 2030, 2031],
   "retorno_objetivo": 15,
   "prob": {"pes": 25, "base": 50, "opt": 25},
   "empresas": {
     "META": {
-      "origen": "Base = tu planilla del curso del 25 nov 2026 (ventas +22% frenando a +16%, margen operativo 34–35%, impuestos 16%, acciones +2% al año por la ampliación de capital, PER 25).",
-      "pes":  {"crec_ini": 12, "crec_fin": 6,  "margen_ebit": 29, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 18, "nota": "La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos."},
-      "base": {"crec_ini": 22, "crec_fin": 16, "margen_ebit": 35, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 25, "nota": "Supuestos de tu planilla del curso."},
-      "opt":  {"crec_ini": 26, "crec_fin": 20, "margen_ebit": 39, "impuesto": 16, "acciones": 1,  "payout": 7, "per": 28, "nota": "La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera."}
+      "origen": "Base = tu planilla del curso del 25 nov 2026 (ventas +22% frenando a +16%, margen operativo 34–35%, impuestos 16%, acciones +2% al año por la ampliación de capital, PER 25; CapEx de mantenimiento 11–12% de las ventas, como en su hoja Cash Flow).",
+      "pes":  {"crec_ini": 12, "crec_fin": 6,  "margen_ebit": 29, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 18, "capex_mant": [11, 12, 12, 12, 12], "nota": "La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos."},
+      "base": {"crec_ini": 22, "crec_fin": 16, "margen_ebit": 35, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 25, "capex_mant": [11, 12, 12, 12, 12], "nota": "Supuestos de tu planilla del curso."},
+      "opt":  {"crec_ini": 26, "crec_fin": 20, "margen_ebit": 39, "impuesto": 16, "acciones": 1,  "payout": 7, "per": 28, "capex_mant": [11, 12, 12, 12, 12], "nota": "La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera."}
     },
     "GOOGL": {
       "origen": "Punto de partida de Claude: ventas crecieron 15% en 2025 y ~17% en los últimos 12 meses; margen operativo de 33%.",

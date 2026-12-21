@@ -2,6 +2,7 @@
 <div class="card"><div class="grid">
  <label>Empresa<select id="es-tk"></select></label>
  <label>Retorno anual que buscas (%)<input id="es-ret" type="number" min="1" max="50" step="1" value="15"></label>
+ <label>Valorar por<select id="es-met"></select></label>
 </div>
 <div class="res" id="es-hoy"></div>
 <p class="muted" id="es-origen"></p></div>
@@ -23,6 +24,13 @@
 <label class="es-wide">Por qué lo crees<textarea id="es-nota" rows="2"></textarea></label></div>
 <p class="actions"><button type="button" class="btn ghost" id="es-reset">Volver a los supuestos de partida</button> <button type="button" class="btn ghost" id="es-link">Copiar enlace con mis estimaciones</button> <button type="button" class="btn ghost" id="es-csv">Descargar Excel</button> <span class="muted" id="es-msg"></span></p></div>
 
+<div class="card" id="es-cash"><h3>Cash Flow <small id="es-cf-esc"></small></h3>
+<p class="muted">Como la hoja Cash Flow Statement de tu planilla del curso. <b>Flujo de caja libre del dueño</b> = EBITDA − impuestos − CapEx de mantenimiento: la caja que queda para el accionista después de mantener el negocio (el CapEx de expansión es una decisión de la empresa, como las recompras). El CapEx de mantenimiento no se publica: en los años reales se estima igual a la depreciación. En azul, lo que tú decides: CapEx de mantenimiento / ventas y el múltiplo P/FCF de cada año. Las ventas, el margen y los impuestos vienen de tus supuestos de arriba.</p>
+<div class="es-tabs" id="es-cf-tabs"></div>
+<div class="tw"><table class="es-t es-cf" id="es-cf"></table></div>
+<div class="es-mini es-mini2"><div><h4 class="es-ct">Flujo de caja libre del dueño (miles de millones de US$)</h4><div id="es-g-fcf"></div></div><div><h4 class="es-ct">FCF por acción (US$)</h4><div id="es-g-fcfps"></div></div></div>
+<p class="warn">Precio objetivo por Cash Flow = (FCF × P/FCF + caja neta de hoy) ÷ acciones. Arriba, en "Valorar por", eliges si el veredicto usa utilidades, Cash Flow o el promedio de los dos. Capital de trabajo: se supone que no cambia (como en la planilla, 0%).</p></div>
+
 <div class="card"><h3>Mi tesis de inversión</h3><p class="muted">En pocas líneas: por qué esta empresa y por qué ahora. Se guarda en este navegador y va en el enlace que compartas.</p>
 <textarea id="es-tesis" rows="4" maxlength="800" class="es-tesis"></textarea></div>
 
@@ -40,6 +48,6 @@
 </ol></div>
 
 <div class="card"><h3>Cómo se calcula</h3>
-<p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen el % que pongas cada año. <b>Resultado operativo</b> = ventas × margen. <b>Utilidad</b> = resultado operativo × (1 − impuestos). <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio objetivo de cada año</b> = (utilidad × PER + caja neta de hoy) ÷ acciones. <b>Dividendos:</b> utilidad por acción × % que reparte; se suman al retorno. <b>Retorno anual</b> = lo que ganarías al año si compras hoy (precio + dividendos). <b>Precio máximo de compra</b> (como en la planilla del curso) = el precio al que tendrías que comprar hoy para ganar el retorno que buscas hasta 2031.</p>
+<p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen el % que pongas cada año. <b>Resultado operativo</b> = ventas × margen. <b>Utilidad</b> = resultado operativo × (1 − impuestos). <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio objetivo de cada año</b>: por utilidades = (utilidad × PER + caja neta de hoy) ÷ acciones; por Cash Flow = (flujo de caja libre × P/FCF + caja neta de hoy) ÷ acciones; o el promedio de los dos, según lo que elijas en "Valorar por". <b>Flujo de caja libre</b> = EBITDA − impuestos − CapEx de mantenimiento. <b>Dividendos:</b> utilidad por acción × % que reparte; se suman al retorno. <b>Retorno anual</b> = lo que ganarías al año si compras hoy (precio + dividendos). <b>Precio máximo de compra</b> (como en la planilla del curso) = el precio al que tendrías que comprar hoy para ganar el retorno que buscas hasta 2031.</p>
 <p class="muted"><b>¿Compro hoy?</b> Con el escenario ponderado: si el retorno anual llega a lo que buscas, <b>Comprar</b>; si le faltan hasta 5 puntos, <b>Comprar de a poco</b>; si es positivo pero menor, <b>Esperar</b>; si es negativo, <b>No comprar</b>. Baja un nivel si en la última semana hay una noticia negativa, una caída de 5% o más, o resultados trimestrales en 7 días o menos. Es un ejercicio para ordenar tus ideas, no una predicción ni asesoría financiera.</p></div>
 </section>

@@ -7,7 +7,9 @@
   const B = D.base, S0 = D.supuestos, X = D.extra || {}, MESES = D.meses || {}, ANIOS = S0.anios, N = ANIOS.length;
   const T = Object.keys(B);
   const ESC = [['pes', 'Pesimista', '#c4314b'], ['base', 'Base', '#2952cc'], ['opt', 'Optimista', '#12805c']];
-  const IN = {crec: 'Crecimiento de ventas (%)', margen: 'Margen operativo (%)', imp: 'Impuestos (%)', acc: 'Cambio de acciones (%)', payout: 'Dividendos: % de la utilidad', per: 'PER'};
+  const IN = {crec: 'Crecimiento de ventas (%)', margen: 'Margen operativo (%)', imp: 'Impuestos (%)', acc: 'Cambio de acciones (%)', payout: 'Dividendos: % de la utilidad', per: 'PER',
+    capex: 'CapEx de mantenimiento / ventas (%)', pfcf: 'P/FCF (precio ÷ flujo de caja libre)'};
+  const MET = {prom: 'Promedio de los dos', per: 'Utilidades (PER)', fcf: 'Cash Flow (P/FCF)'};
   const NIV = [['No comprar', 'bad'], ['Esperar', 'mid'], ['Comprar de a poco', 'ok'], ['Comprar', 'ok']];
   const KEY = 'radar-estimaciones-v2';
   const num = (v, d = 0) => v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -25,20 +27,23 @@
     const r = (v) => Array(N).fill(v);
     return {crec: ANIOS.map((_, i) => lin(s.crec_ini, s.crec_fin, i)),
       margen: ANIOS.map((_, i) => +(b.margen_ebit + (s.margen_ebit - b.margen_ebit) * (i + 1) / N).toFixed(2)),
-      imp: r(s.impuesto), acc: r(s.acciones), payout: r(s.payout), per: r(s.per)};
+      imp: r(s.impuesto), acc: r(s.acciones), payout: r(s.payout), per: r(s.per),
+      capex: Array.isArray(s.capex_mant) ? s.capex_mant.slice() : r(s.capex_mant != null ? s.capex_mant : b.da_pct || 0), pfcf: r(s.pfcf != null ? s.pfcf : s.per)};
   };
   const partida = (t) => {
     const e = {prob: copia(S0.prob), tesis: ''};
     ESC.forEach(([k]) => { e[k] = {x: expandir(B[t], S0.empresas[t][k]), nota: S0.empresas[t][k].nota || ''}; });
     return e;
   };
-  let E = Object.fromEntries(T.map((t) => [t, partida(t)])), ret = S0.retorno_objetivo, tk = T[0], esc = 'base';
+  let E = Object.fromEntries(T.map((t) => [t, partida(t)])), ret = S0.retorno_objetivo, tk = T[0], esc = 'base', met = 'prom';
   const valido = (e) => e && ESC.every(([k]) => e[k] && e[k].x && Object.keys(IN).every((c) => Array.isArray(e[k].x[c]) && e[k].x[c].length === N));
-  const cargar = (s) => { if (!s) return; T.forEach((t) => { if (s.E && valido(s.E[t])) E[t] = s.E[t]; }); ret = s.ret || ret; tk = T.includes(s.tk) ? s.tk : tk; };
+  // estimaciones guardadas antes de Cash Flow: se completan con los supuestos de partida de CapEx y P/FCF
+  const completar = (t, e) => { if (!e) return e; const p0 = partida(t); ESC.forEach(([k]) => { if (e[k] && e[k].x) ['capex', 'pfcf'].forEach((c) => { if (!Array.isArray(e[k].x[c])) e[k].x[c] = p0[k].x[c]; }); }); return e; };
+  const cargar = (s) => { if (!s) return; T.forEach((t) => { if (s.E && valido(completar(t, s.E[t]))) E[t] = s.E[t]; }); ret = s.ret || ret; tk = T.includes(s.tk) ? s.tk : tk; if (MET[s.met]) met = s.met; };
   try { cargar(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   const q = new URLSearchParams(location.search).get('e');
   if (q) { try { cargar(JSON.parse(decodeURIComponent(escape(atob(q))))); } catch (e) {} }
-  const guardar = () => localStorage.setItem(KEY, JSON.stringify({E, ret, tk}));
+  const guardar = () => localStorage.setItem(KEY, JSON.stringify({E, ret, tk, met}));
 
   // ---------- cálculo ----------
   const proyectar = (b, x) => {
@@ -47,8 +52,11 @@
       v *= 1 + x.crec[i] / 100; a *= 1 + x.acc[i] / 100;
       const ebit = v * x.margen[i] / 100, u = ebit * (1 - x.imp[i] / 100), bpa = u / a, dps = bpa * x.payout[i] / 100;
       dac += dps;
-      const precio = (u * x.per[i] + b.caja_neta) / a, tot = (precio + dac) / b.precio;
+      const ebitda = ebit + v * (b.da_pct || 0) / 100, impuestos = ebit * x.imp[i] / 100, capex = v * x.capex[i] / 100, fcf = ebitda - impuestos - capex;
+      const p_per = (u * x.per[i] + b.caja_neta) / a, p_fcf = (fcf * x.pfcf[i] + b.caja_neta) / a;
+      const precio = met === 'per' ? p_per : met === 'fcf' ? p_fcf : (p_per + p_fcf) / 2, tot = (precio + dac) / b.precio;
       out.push({anio: y, ventas: v, crec: x.crec[i], ebit, margen: x.margen[i], imp: x.imp[i], utilidad: u, acciones: a, acc: x.acc[i], bpa, dps, payout: x.payout[i],
+        ebitda, impuestos, capex, capex_pct: x.capex[i], fcf, fcfps: fcf / a, pfcf: x.pfcf[i], precio_per: p_per, precio_fcf: p_fcf,
         per: x.per[i], precio, div_acum: dac, total: (tot - 1) * 100, irr: tot > 0 ? (Math.pow(tot, 1 / (i + 1)) - 1) * 100 : -100});
     });
     return out;
@@ -81,7 +89,8 @@
 
   // ---------- pintar ----------
   T.forEach((t) => $('es-tk').add(new Option(`${t} · ${B[t].empresa}`, t)));
-  $('es-tk').value = tk; $('es-ret').value = ret;
+  Object.entries(MET).forEach(([k, n]) => $('es-met').add(new Option(n, k)));
+  $('es-tk').value = tk; $('es-ret').value = ret; $('es-met').value = met;
   const item = (l, v, s, cls) => { const d = el('div', 'item'); d.append(el('span', 'l', l), el('span', 'v' + (cls ? ' ' + cls : ''), v)); if (s) d.append(el('small', 'muted', s)); return d; };
 
   const pintarHoy = () => {
@@ -104,7 +113,7 @@
     const box = el('div', 'es-v');
     box.append(el('span', 'pill big ' + cls, txt));
     const dif = b.precio / r.pond.compra - 1;
-    box.append(el('p', null, `Con tus escenarios ponderados, ${b.empresa} valdría ${usd(r.pond.precio)} en ${ANIOS[N - 1]} (más ${usd(r.pond.div)} en dividendos): ${pct(r.pond.ret)} al año comprando hoy a ${usd(b.precio)}. ` +
+    box.append(el('p', null, `Con tus escenarios ponderados, ${b.empresa} valdría ${usd(r.pond.precio)} en ${ANIOS[N - 1]} (valorando por ${MET[met].toLowerCase()}; más ${usd(r.pond.div)} en dividendos): ${pct(r.pond.ret)} al año comprando hoy a ${usd(b.precio)}. ` +
       (dif <= 0 ? `Está ${num(-dif * 100, 0)}% bajo tu precio máximo de compra (${usd(r.pond.compra)}) para ganar ${num(ret)}% al año.` : `Para ganar ${num(ret)}% al año tendrías que comprarla bajo ${usd(r.pond.compra)}: hoy está ${num(dif * 100, 0)}% más cara.`)));
     if (s.nivel < s.base) box.append(el('p', 'muted', `Sin las alertas de abajo sería "${NIV[s.base][0]}".`));
     $('es-veredicto').replaceChildren(box);
@@ -138,11 +147,17 @@
       body.append(tr);
     };
     const f = (k) => r[k].filas[N - 1];
+    const pondK = (c) => { const w = ESC.reduce((s2, [k]) => s2 + (+E[tk].prob[k] || 0), 0) || 1; return ESC.reduce((s2, [k]) => s2 + f(k)[c] * (+E[tk].prob[k] || 0), 0) / w; };
     fila('Crecimiento de ventas (al año)', pct(b.crec_ultimo_anio), pct(b.crec_hist), (k) => pct(cagr(b.ventas_udm, f(k).ventas)));
     fila('Margen operativo', pp(b.margen_ebit_ultimo_anio), pp(b.margen_ebit_hist) + ' prom.', (k) => pp(f(k).margen) + ` en ${ANIOS[N - 1]}`);
     fila('Crecimiento utilidad por acción (al año)', pct(b.crec_bpa_ultimo_anio), pct(b.crec_bpa_hist), (k) => pct(cagr(bpa0(k), f(k).bpa)));
     fila('PER', num(b.per_actual, 1) + 'x hoy', '—', (k) => num(f(k).per, 1) + `x (${pct(cagr(b.per_actual, f(k).per))} al año)`);
-    fila(`Precio objetivo ${ANIOS[N - 1]}`, '—', '—', (k) => usd(r[k].precio), () => usd(r.pond.precio));
+    const fcf0 = B[tk].flujo.slice(-1)[0], fps0 = fcf0 && fcf0.ebitda != null ? (fcf0.ebitda - fcf0.imp - fcf0.da) / b.acciones_mill : null;
+    fila('Crecimiento FCF por acción (al año)', '—', '—', (k) => pct(cagr(fps0, f(k).fcfps)));
+    fila('P/FCF', fps0 > 0 ? num(b.precio / fps0, 1) + 'x hoy' : '—', '—', (k) => num(f(k).pfcf, 1) + 'x');
+    fila(`Precio ${ANIOS[N - 1]} por utilidades (PER)`, '—', '—', (k) => usd(f(k).precio_per), () => usd(pondK('precio_per')), met === 'per' ? () => 'es-sel' : null);
+    fila(`Precio ${ANIOS[N - 1]} por Cash Flow (P/FCF)`, '—', '—', (k) => usd(f(k).precio_fcf), () => usd(pondK('precio_fcf')), met === 'fcf' ? () => 'es-sel' : null);
+    fila(`Precio objetivo ${ANIOS[N - 1]} (${MET[met].toLowerCase()})`, '—', '—', (k) => usd(r[k].precio), () => usd(r.pond.precio), () => 'es-sel');
     fila('Dividendos acumulados', '—', '—', (k) => usd(r[k].div), () => usd(r.pond.div));
     fila('Retorno total', '—', '—', (k) => pct(r[k].total), () => pct(r.pond.total));
     fila('Retorno anual', '—', '—', (k) => pct(r[k].ret), () => pct(r.pond.ret), (k) => r[k].ret >= ret ? 'ok' : r[k].ret < 0 ? 'bad' : '');
@@ -201,6 +216,9 @@
 
   const pintarTabs = () => {
     $('es-esc').replaceChildren(...ESC.map(([k, n, c]) => { const bt = el('button', 'btn' + (k === esc ? '' : ' ghost'), n); bt.type = 'button';
+      if (k === esc) { bt.style.background = c; bt.style.borderColor = c; } else bt.style.color = c;
+      bt.addEventListener('click', () => { esc = k; pintarTabs(); pintarTabla(); }); return bt; }));
+    $('es-cf-tabs').replaceChildren(...ESC.map(([k, n, c]) => { const bt = el('button', 'btn' + (k === esc ? '' : ' ghost'), n); bt.type = 'button';
       if (k === esc) { bt.style.background = c; bt.style.borderColor = c; } else bt.style.color = c;
       bt.addEventListener('click', () => { esc = k; pintarTabs(); pintarTabla(); }); return bt; }));
     $('es-prob').value = E[tk].prob[esc]; $('es-nota').value = E[tk][esc].nota || '';
@@ -269,12 +287,79 @@
     fila('Dividendo por acción (US$)', (h) => num(h.dps || 0, 2), (p) => num(p.dps, 2));
     fila(IN.payout, (h) => pp(h.payout || 0), null, 'payout');
     fila(IN.per, (h) => h.anio === 'UDM' ? num(b.per_actual, 1) + ' hoy' : '', null, 'per');
-    fila('Precio objetivo (US$)', () => '', (p) => usd(p.precio), null, 'es-y');
+    fila(`Precio objetivo (US$) · ${MET[met].toLowerCase()}`, () => '', (p) => usd(p.precio), null, 'es-y');
     fila('Dividendos acumulados (US$)', () => '', (p) => usd(p.div_acum), null, 'es-y');
     fila('Retorno total', () => '', (p) => pct(p.total), null, 'es-y');
     fila('Retorno anual', () => '', (p) => pct(p.irr), null, 'es-y');
     t.append(body);
     pintarMini(b, f, H);
+    pintarCF(b, e, f);
+  };
+
+  // ---------- Cash Flow (como la hoja del curso) ----------
+  const mediana = (a) => { const v = a.filter((z) => z != null && isFinite(z)).sort((p, q2) => p - q2); if (!v.length) return null; const m2 = v.length >> 1; return v.length % 2 ? v[m2] : (v[m2 - 1] + v[m2]) / 2; };
+  const pintarCF = (b, e, f) => {
+    const H = b.flujo, t = $('es-cf'), nom = ESC.find(([k]) => k === esc);
+    $('es-cf-esc').textContent = `Escenario ${nom[1].toLowerCase()}`; $('es-cf-esc').style.color = nom[2];
+    t.replaceChildren();
+    const hr = el('tr'); hr.append(el('th', null, 'Millones de US$'));
+    H.forEach((h) => hr.append(el('th', 'es-h', h.anio === 'UDM' ? '12 meses' : h.anio + 'A'))); ANIOS.forEach((y) => hr.append(el('th', null, y + 'E')));
+    hr.append(el('th', 'es-h', 'Mediana')); const th = el('thead'); th.append(hr); t.append(th);
+    const body = el('tbody');
+    const own = (h) => h.ebitda != null && h.imp != null ? h.ebitda - h.imp - h.da : null;
+    const sec = (txt) => { const tr = el('tr', 'es-sec'), td = el('td', null, txt); td.colSpan = 2 + H.length + N; tr.append(td); body.append(tr); };
+    const fila = (lab, hv, pv, key, cls, med) => {
+      const tr = el('tr', cls || ''), td0 = el('td', null, lab);
+      if (key) { const bt = el('button', 'es-lin', '↘'); bt.type = 'button'; bt.title = 'Rellenar en línea recta del primer al último año';
+        bt.addEventListener('click', () => { const a = e.x[key]; for (let i = 1; i < N - 1; i++) a[i] = +(a[0] + (a[N - 1] - a[0]) * i / (N - 1)).toFixed(2); guardar(); calcular(); });
+        td0.append(' ', bt); }
+      tr.append(td0);
+      const hvals = H.map((h, i) => hv(h, i));
+      hvals.forEach((v) => tr.append(el('td', 'es-h', v == null ? '—' : v.txt != null ? v.txt : v)));
+      f.forEach((p, i) => {
+        if (!key) { tr.append(el('td', null, pv ? pv(p, i) : '')); return; }
+        const td = el('td'), inp = el('input', 'es-in'); inp.type = 'number'; inp.step = key === 'pfcf' ? 0.5 : 0.1; inp.value = e.x[key][i];
+        inp.addEventListener('change', () => { const v = parseFloat(inp.value); if (isFinite(v)) { e.x[key][i] = v; guardar(); calcular(); } });
+        td.append(inp); tr.append(td);
+      });
+      const md = med ? mediana(H.filter((h) => h.anio !== 'UDM').map(med)) : null;
+      tr.append(el('td', 'es-h es-med', md == null ? '' : pp(md * 100)));
+      body.append(tr);
+    };
+    const m0 = (v) => v == null ? null : num(v, 0), rat = (a, z) => a == null || !z ? null : a / z;
+    const pr = (v) => v == null || !isFinite(v) ? null : pp(v * 100);
+    const yoyH = (fn) => (h, i) => i && h.anio !== 'UDM' && fn(H[i - 1]) > 0 && fn(h) != null ? pct((fn(h) / fn(H[i - 1]) - 1) * 100) : '';
+    const fps = (h) => own(h) != null && h.acciones ? own(h) / h.acciones : null;
+    sec('Flujo de caja libre del dueño (como en la planilla del curso)');
+    fila('EBITDA (resultado operativo + depreciación)', (h) => m0(h.ebitda), (p) => num(p.ebitda, 0), null, 'es-b');
+    fila('(−) Impuestos', (h) => m0(h.imp == null ? null : -h.imp), (p) => num(-p.impuestos, 0));
+    fila('(−) CapEx de mantenimiento', (h) => m0(h.da == null ? null : -h.da), (p) => num(-p.capex, 0));
+    fila(IN.capex, (h) => pr(rat(h.da, h.ventas)), null, 'capex', '', (h) => rat(h.da, h.ventas));
+    fila('Flujo de caja libre (FCF)', (h) => m0(own(h)), (p) => num(p.fcf, 0), null, 'es-b');
+    fila('Margen FCF (FCF / ventas)', (h) => pr(rat(own(h), h.ventas)), (p) => pp(p.fcf / p.ventas * 100), null, '', (h) => rat(own(h), h.ventas));
+    fila('Crecimiento FCF', yoyH(own), (p, i) => { const a = i ? f[i - 1].fcf : own(H[H.length - 1]); return a > 0 ? pct((p.fcf / a - 1) * 100) : ''; });
+    fila('FCF por acción (US$)', (h) => fps(h) == null ? null : num(fps(h), 2), (p) => num(p.fcfps, 2), null, 'es-b');
+    fila('Crecimiento FCF por acción', yoyH(fps), (p, i) => { const a = i ? f[i - 1].fcfps : fps(H[H.length - 1]); return a > 0 ? pct((p.fcfps / a - 1) * 100) : ''; });
+    fila('Conversión en caja (FCF / EBITDA)', (h) => pr(rat(own(h), h.ebitda)), (p) => pp(p.fcf / p.ebitda * 100), null, '', (h) => rat(own(h), h.ebitda));
+    fila(IN.pfcf, (h) => h.anio === 'UDM' && fps(h) > 0 ? num(b.precio / fps(h), 1) + ' hoy' : '', null, 'pfcf');
+    fila('Precio objetivo por Cash Flow (US$)', () => '', (p) => usd(p.precio_fcf), null, 'es-y');
+    sec('Lo que la empresa realmente hizo (cifras oficiales)');
+    fila('Flujo de caja operativo', (h) => m0(h.cfo), null, null, 'es-b');
+    fila('Margen flujo operativo (/ ventas)', (h) => pr(rat(h.cfo, h.ventas)), null, null, '', (h) => rat(h.cfo, h.ventas));
+    fila('CapEx total', (h) => m0(h.capex == null ? null : -h.capex));
+    fila('CapEx total / ventas', (h) => pr(rat(h.capex, h.ventas)), null, null, '', (h) => rat(h.capex, h.ventas));
+    fila('FCF oficial (flujo operativo − CapEx total)', (h) => m0(h.fcf), null, null, 'es-b');
+    fila('Compensación en acciones', (h) => m0(h.sbc));
+    sec('En qué usa el FCF del dueño (% del FCF)');
+    const usoFcf = (fn) => (h) => { const o = own(h); return o > 0 && fn(h) != null ? fn(h) / o : null; };
+    const expa = (h) => h.capex != null && h.da != null ? Math.max(h.capex - h.da, 0) : null;
+    fila('CapEx de expansión (CapEx total − mantenimiento)', (h) => pr(usoFcf(expa)(h)), null, null, '', usoFcf(expa));
+    fila('Recompras de acciones', (h) => pr(usoFcf((z) => z.recompras)(h)), null, null, '', usoFcf((z) => z.recompras));
+    fila('Dividendos', (h) => pr(usoFcf((z) => z.div)(h)), null, null, '', usoFcf((z) => z.div));
+    t.append(body);
+    const color = nom[2], hs = H.filter((h) => h.anio !== 'UDM' && fps(h) != null);
+    barras($('es-g-fcf'), [...hs.map((h) => ({l: String(h.anio).replace('FY', '').replace(/^20/, ''), v: own(h) / 1000})), ...f.map((p) => ({l: String(p.anio).slice(2) + 'E', v: p.fcf / 1000, e: 1}))], color, (v) => num(v, 0));
+    barras($('es-g-fcfps'), [...hs.map((h) => ({l: String(h.anio).replace('FY', '').replace(/^20/, ''), v: fps(h)})), ...f.map((p) => ({l: String(p.anio).slice(2) + 'E', v: p.fcfps, e: 1}))], color, (v) => num(v, 1));
   };
 
   const pintarComp = () => {
@@ -300,6 +385,7 @@
   const todo = () => { pintarHoy(); pintarTabs(); $('es-tesis').value = E[tk].tesis || ''; calcular(); };
 
   $('es-tk').addEventListener('change', () => { tk = $('es-tk').value; guardar(); todo(); });
+  $('es-met').addEventListener('change', () => { met = $('es-met').value; guardar(); calcular(); });
   $('es-ret').addEventListener('input', () => { const v = parseFloat($('es-ret').value); if (isFinite(v) && v > 0) { ret = v; guardar(); calcular(); } });
   $('es-prob').addEventListener('input', () => { const v = parseFloat($('es-prob').value); if (isFinite(v) && v >= 0) { E[tk].prob[esc] = v; guardar(); calcular(); } });
   $('es-nota').addEventListener('input', () => { E[tk][esc].nota = $('es-nota').value; guardar(); });
@@ -307,7 +393,7 @@
   const msg = (t) => { $('es-msg').textContent = t; setTimeout(() => { $('es-msg').textContent = ''; }, 4000); };
   $('es-reset').addEventListener('click', () => { const tesis = E[tk].tesis; E[tk] = partida(tk); E[tk].tesis = tesis; guardar(); todo(); msg(`Supuestos de ${tk} restablecidos.`); });
   $('es-link').addEventListener('click', async () => {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify({E, ret, tk}))));
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify({E, ret, tk, met}))));
     const url = location.origin + location.pathname + '?e=' + encodeURIComponent(code) + '#estimaciones';
     try { await navigator.clipboard.writeText(url); msg('Enlace copiado: quien lo abra verá tus estimaciones.'); } catch (e) { prompt('Copia este enlace:', url); }
   });
@@ -332,7 +418,7 @@
     // Hoja Resumen
     const rs = wb.addWorksheet('Resumen', {views: [{showGridLines: false}]});
     rs.columns = [{width: 30}, {width: 14}, {width: 18}, {width: 14}, {width: 20}, {width: 18}, {width: 20}, {width: 44}];
-    titulo(rs, 'Mis estimaciones · Radar de acciones', `Generado el ${hoyTxt} · Retorno anual buscado: ${num(ret)}% · Información educativa, no es asesoría financiera`, 8);
+    titulo(rs, 'Mis estimaciones · Radar de acciones', `Generado el ${hoyTxt} · Retorno anual buscado: ${num(ret)}% · Valorado por: ${MET[met].toLowerCase()} · Información educativa, no es asesoría financiera`, 8);
     cab(rs.getRow(4), ['Empresa', 'Precio hoy', `Precio ${ANIOS[N - 1]} ponderado`, 'Retorno anual', `Precio máx. de compra (${num(ret)}%)`, 'Hoy vs. ese máximo', '¿Compro hoy?', 'Alertas de la semana']);
     T.map((x) => [x, resumen(x)]).sort((a, c) => c[1].pond.ret - a[1].pond.ret).forEach(([x, r], i) => {
       const s2 = senal(x, r), row = rs.getRow(5 + i), dif = B[x].precio / r.pond.compra - 1;
@@ -347,7 +433,7 @@
     let rr = 11;
     seccion(rs, rr, 'Cómo se calcula', 8); rr++;
     ['Ventas: parten de los últimos 12 meses y crecen el % de cada año. Resultado operativo = ventas × margen. Utilidad = resultado operativo × (1 − impuestos).',
-      'Precio objetivo de cada año = (utilidad × PER + caja neta de hoy) ÷ acciones. Dividendo por acción = utilidad por acción × % que reparte.',
+      'Precio objetivo de cada año: por utilidades = (utilidad × PER + caja neta de hoy) ÷ acciones; por Cash Flow = (FCF × P/FCF + caja neta de hoy) ÷ acciones; FCF = EBITDA − impuestos − CapEx de mantenimiento. Dividendo por acción = utilidad por acción × % que reparte.',
       'Retorno anual = lo que ganarías al año comprando hoy (precio + dividendos). Precio máximo de compra = (precio 2031 + dividendos) ÷ (1 + retorno buscado)^5.',
       '¿Compro hoy?: Comprar si el retorno ponderado llega a lo que buscas; De a poco si le faltan hasta 5 puntos; Esperar si es positivo; No comprar si es negativo. Baja un nivel con alertas de la semana.']
       .forEach((t2) => { rs.mergeCells(rr, 1, rr, 8); const c = rs.getCell(rr, 1); c.value = t2; c.alignment = {wrapText: true}; c.font = {size: 10, color: {argb: 'FF374151'}}; rs.getRow(rr).height = 28; rr++; });
@@ -398,7 +484,16 @@
           ['Dividendo por acción (US$)', H.map((h) => h.dps || 0), f.map((p) => p.dps), F.n2],
           ['Dividendos: % de la utilidad', H.map((h) => (h.payout || 0) / 100), f.map((p) => p.payout / 100), F.pct, 'in'],
           ['PER', H.map((h) => h.anio === 'UDM' ? b.per_actual : null), f.map((p) => p.per), F.x, 'in'],
-          ['Precio objetivo (US$)', H.map(() => null), f.map((p) => p.precio), F.usd, 'y'],
+          ['EBITDA', H.map((h) => h.da == null ? null : h.ebit + h.da), f.map((p) => p.ebitda), F.mill, 'b'],
+          ['(−) Impuestos', H.map((h) => h.imp_usd == null ? null : -h.imp_usd), f.map((p) => -p.impuestos), F.mill],
+          ['(−) CapEx de mantenimiento', H.map((h) => h.da == null ? null : -h.da), f.map((p) => -p.capex), F.mill],
+          ['CapEx de mantenimiento / ventas', H.map((h) => h.da == null ? null : h.da / h.ventas), f.map((p) => p.capex_pct / 100), F.pct, 'in'],
+          ['Flujo de caja libre (FCF)', H.map((h) => h.da == null || h.imp_usd == null ? null : h.ebit - h.imp_usd), f.map((p) => p.fcf), F.mill, 'b'],
+          ['FCF por acción (US$)', H.map((h) => h.da == null || h.imp_usd == null || !h.acciones ? null : (h.ebit - h.imp_usd) / h.acciones), f.map((p) => p.fcfps), F.n2, 'b'],
+          ['P/FCF', H.map(() => null), f.map((p) => p.pfcf), F.x, 'in'],
+          ['Precio por utilidades (PER)', H.map(() => null), f.map((p) => p.precio_per), F.usd],
+          ['Precio por Cash Flow (P/FCF)', H.map(() => null), f.map((p) => p.precio_fcf), F.usd],
+          [`Precio objetivo (US$) · ${MET[met].toLowerCase()}`, H.map(() => null), f.map((p) => p.precio), F.usd, 'y'],
           ['Dividendos acumulados (US$)', H.map(() => null), f.map((p) => p.div_acum), F.usd, 'y'],
           ['Retorno total', H.map(() => null), f.map((p) => p.total / 100), F.pctS, 'y'],
           ['Retorno anual', H.map(() => null), f.map((p) => p.irr / 100), F.pctS, 'y'],
@@ -418,6 +513,21 @@
         ws.mergeCells(nr.number, 2, nr.number, nc); const ncell = nr.getCell(2); ncell.value = e[k].nota || ''; ncell.alignment = {wrapText: true}; ncell.font = {italic: true, color: {argb: 'FF374151'}}; nr.height = 30;
         f0++;
       });
+      // Cash Flow histórico (todos los años con cifras oficiales)
+      const FL = b.flujo, ncf = 1 + FL.length;
+      seccion(ws, f0, 'Cash Flow histórico (cifras oficiales, US$ millones)', Math.max(nc, ncf)); f0++;
+      cab(ws.getRow(f0), ['', ...FL.map((h) => h.anio === 'UDM' ? '12 meses' : h.anio + 'A')]); f0++;
+      const own = (h) => h.ebitda != null && h.imp != null ? h.ebitda - h.imp - h.da : null;
+      [['EBITDA', (h) => h.ebitda, F.mill, 1], ['(−) Impuestos', (h) => h.imp == null ? null : -h.imp, F.mill], ['(−) CapEx de mantenimiento (≈ depreciación)', (h) => h.da == null ? null : -h.da, F.mill],
+        ['FCF del dueño', own, F.mill, 1], ['Margen FCF', (h) => own(h) == null ? null : own(h) / h.ventas, F.pct], ['FCF por acción (US$)', (h) => own(h) == null || !h.acciones ? null : own(h) / h.acciones, F.n2],
+        ['Conversión en caja (FCF / EBITDA)', (h) => own(h) == null ? null : own(h) / h.ebitda, F.pct],
+        ['Flujo de caja operativo', (h) => h.cfo, F.mill, 1], ['CapEx total', (h) => h.capex == null ? null : -h.capex, F.mill], ['CapEx total / ventas', (h) => h.capex == null ? null : h.capex / h.ventas, F.pct],
+        ['FCF oficial (operativo − CapEx total)', (h) => h.fcf, F.mill, 1], ['Recompras (% del FCF del dueño)', (h) => own(h) > 0 ? h.recompras / own(h) : null, F.pct], ['Dividendos (% del FCF del dueño)', (h) => own(h) > 0 ? h.div / own(h) : null, F.pct]]
+        .forEach(([l, fn, nf, bold]) => {
+          const row = ws.getRow(f0++); const c0 = row.getCell(1); c0.value = l; borde(c0); if (bold) c0.font = {bold: true};
+          FL.forEach((h, j) => { const c = row.getCell(2 + j); const v = fn(h); c.value = v == null || !isFinite(v) ? null : v; c.numFmt = nf; borde(c); c.font = {color: {argb: 'FF374151'}, bold: !!bold}; });
+        });
+      f0++;
       seccion(ws, f0, 'Mi tesis de inversión', nc); f0++;
       ws.mergeCells(f0, 1, f0 + 2, nc); const tc = ws.getCell(f0, 1); tc.value = e.tesis || '(sin escribir)'; tc.alignment = {wrapText: true, vertical: 'top'};
       ws.getCell(f0 + 4, 1).value = 'Celdas naranjas con números azules: tus supuestos. Gris: años reales (cifras oficiales). Amarillo: resultado. Información educativa, no es asesoría financiera.';
