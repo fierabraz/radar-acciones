@@ -8,53 +8,46 @@
       "fecha": "2026-12-20",
       "url": "https://www.youtube.com/watch?v=Xhszb0_Sdh0",
       "estado": "listo",
-      "resumen": "Alejandro Estebaranz (True Value) explica la oportunidad que ve Bill Ackman (Pershing Square) tras la caída por el pánico con la IA, y muestra las 4 acciones que compran los mejores inversores para 2027. Ackman escribió el 16 de diciembre que las acciones que conoce están \"estúpidamente baratas\"; sus mayores posiciones tecnológicas son Microsoft, Amazon y Meta.",
-      "aviso": "No pude ver el video (YouTube bloquea la lectura desde aquí) y la descripción no nombra las 4 acciones: los números son los de Ackman que el video comenta (informe de Pershing Square del 3T 2026, datos a fines de septiembre, antes de la caída). PER = PER de los próximos 12 meses; crecimiento = de la utilidad por acción estimado.",
+      "resumen": "Alejandro Estebaranz (True Value) parte de la advertencia de Bill Ackman sobre la oportunidad tras la caída y repasa las acciones que más compran los grandes inversores. Sus tesis principales del video son Uber, Booking y Fiserv; de tus empresas, la que más analiza es Meta.",
+      "aviso": "Leído de la transcripción del video (subtítulos automáticos) y de las láminas en pantalla, el 21 dic 2026. Los minutos llevan al momento exacto.",
       "mercado": [
-        "Ackman (16 dic): \"todas las acciones que conozco están muy baratas\"; compara con marzo de 2020, octubre de 2022 y abril de 2025, que fueron mínimos del mercado.",
-        "Advierte que una subida de tasas de la Fed podría traer recesión.",
-        "S&P 500: PER 20 con crecimiento de 13%; sus tecnológicas crecen más y cuestan parecido."
-      ],
-      "fuentes": [
-        [
-          "24/7 Wall St., 18 dic 2026",
-          "https://247wallst.com/investing/2026/12/18/bill-ackman-says-stocks-are-stupid-cheap-wall-streets-ai-panic-has-created-the-best-buying-opportunity-in-6-years/"
-        ],
-        [
-          "Motley Fool, 17 dic 2026",
-          "https://fool.com/investing/2026/12/17/bill-ackman-just-called-the-market-bottom-time-to-buy"
-        ],
-        [
-          "BigGo, 17 ago 2026 (13F 2T)",
-          "https://finance.biggo.com/news/1076a244-6973-4463-a0c1-60d630b02aa5"
-        ]
+        "Ackman concentra su fondo en Uber, Microsoft y Meta (min 7:05).",
+        "Meta fue la acción más comprada por los grandes inversores el último trimestre, según Dataroma (min 39:46).",
+        "No da precio actual ni precio objetivo de ninguna acción."
       ],
       "opiniones": [
         {
           "ticker": "META",
           "postura": "comprar",
-          "per": 22,
-          "crec_bpa": 22,
-          "cita": "Ackman la tiene y subió la posición 20% en el 2T; la ve barata: PER 22 creciendo 22% al año."
+          "per": 21,
+          "crec_bpa": 16.7,
+          "precio_objetivo": 1084,
+          "anio_objetivo": 2029,
+          "calculo": true,
+          "minuto": "41:33",
+          "seg": 2493,
+          "cita": "La más comprada por los grandes inversores; sube 8% en el año. PER 21 vs. 23 de media. Utilidad por acción de casi 30 este año a 35, 40 y casi 50 en 3 años (TIKR: 47,14 en 2029), unos 16,7% al año. Precio objetivo = 47,14 × PER medio 23 (cálculo nuestro, el video no da precio)."
         },
         {
           "ticker": "MSFT",
-          "postura": "comprar",
-          "per": 25,
-          "crec_bpa": 19,
-          "cita": "Su 3ª mayor posición; vendió Alphabet para comprar más Microsoft. PER 25 creciendo 19%."
+          "postura": "",
+          "minuto": "7:13",
+          "seg": 433,
+          "cita": "La comentaron cuando cayó a 300–350 dólares y desde ahí subió; está entre las más compradas por los grandes inversores (min 40:26). Sin PER ni crecimiento."
         },
         {
           "ticker": "AMZN",
-          "postura": "mantener",
-          "per": 26,
-          "crec_bpa": 24,
-          "cita": "La mantiene pero la redujo 25% en el 2T. PER 26 creciendo 24%."
+          "postura": "",
+          "minuto": "40:26",
+          "seg": 2426,
+          "cita": "Solo aparece entre las más compradas por los grandes inversores."
         },
         {
           "ticker": "GOOGL",
-          "postura": "vender",
-          "cita": "Vendió toda su posición en el 2T 2026 para comprar Microsoft."
+          "postura": "",
+          "minuto": "8:14",
+          "seg": 494,
+          "cita": "Sin tesis: solo menciona a Waymo como competidor de Uber."
         }
       ],
       "publicado": "2026-12-20T17:15:28+00:00"
@@ -109,29 +102,46 @@
       "tipo": "En vivo",
       "url": "https://www.youtube.com/live/MYZJWxHY14Q",
       "estado": "listo",
-      "resumen": "Directo sobre la caída de la bolsa, que el canal describe como la más fuerte desde la burbuja puntocom, y sobre si viene una crisis de deuda por la IA. Parte de lo que escribió Elon Musk el 11 de diciembre.",
-      "aviso": "No pude ver el directo (YouTube bloquea la lectura desde aquí): el resumen sale de su descripción y de las noticias que comenta. La descripción no da precios objetivo ni una postura por empresa.",
+      "resumen": "Fernando Sánchez Collados analiza la caída de la bolsa y si viene una crisis de deuda por la IA. Su conclusión: las cuatro grandes de la nube (Alphabet, Microsoft, Amazon y Meta) son su opción más atractiva para 2027 y un \"caballo ganador garantizado a 5 años\", aunque 2027 puede ser volátil.",
+      "aviso": "Leído de la transcripción del video (subtítulos automáticos) y de las láminas en pantalla, el 21 dic 2026. Los minutos llevan al momento exacto.",
       "mercado": [
-        "Musk (11 dic, en X): la crisis de deuda de la IA \"ya está aquí\"; ni Meta, con su enorme caja de publicidad, consigue deuda fácil.",
-        "El riesgo apunta sobre todo a los \"neoclouds\" (empresas que arriendan centros de datos y viven de préstamos), más que a las grandes con caja propia.",
-        "Ese jueves el Dow Jones cayó más de 1.200 puntos por ventas de acciones ligadas a la IA."
-      ],
-      "fuentes": [
-        [
-          "Portafolio, 11 dic 2026",
-          "https://www.portafolio.co/negocios/empresas/ni-siquiera-meta-esta-a-salvo-elon-musk-advierte-sobre-la-crisis-de-deuda-de-los-centros-de-datos-de-ia-508112"
-        ]
+        "El CapEx de las grandes de la nube sube 44% en 2027, a cerca de 1 billón de dólares, un récord; desde 2028 crece más lento (min 39:14).",
+        "En 2026 captaron 380.000 millones de dólares en deuda, 92% para centros de datos, pero su deuda neta es 1 vez el EBITDA o menos (min 27:18 y 28:46).",
+        "El flujo de caja libre del grupo vuelve a ser positivo camino a 2028 (min 40:26).",
+        "S&P 500 a 17 veces utilidades y Nasdaq 100 a 18 veces (min 18:33)."
       ],
       "opiniones": [
         {
-          "ticker": "META",
-          "postura": "",
-          "cita": "Riesgo: Musk la pone de ejemplo de que hasta las más fuertes tienen problemas para financiar centros de datos (vendió US$15.000 millones en bonos en noviembre). Tu panel ya supone CapEx alto (11–12% de las ventas)."
+          "ticker": "GOOGL",
+          "postura": "comprar",
+          "per": 19.3,
+          "minuto": "41:30",
+          "seg": 2490,
+          "cita": "Entre sus opciones más atractivas para 2027. PER 19,3 hoy vs. 21,9 de media y 31,3 de máximo (lámina de Fiscal.ai). No da precio objetivo."
         },
         {
           "ticker": "MSFT",
-          "postura": "",
-          "cita": "Riesgo indirecto: se retiró de un acuerdo para usar un centro de datos de Nscale, uno de los \"neoclouds\" endeudados."
+          "postura": "comprar",
+          "per": 21.1,
+          "minuto": "41:30",
+          "seg": 2490,
+          "cita": "Entre sus opciones más atractivas para 2027. PER 21,1 hoy vs. 29,0 de media y 35,7 de máximo. No da precio objetivo."
+        },
+        {
+          "ticker": "AMZN",
+          "postura": "comprar",
+          "per": 25.5,
+          "minuto": "41:30",
+          "seg": 2490,
+          "cita": "Entre sus opciones más atractivas para 2027. PER 25,5 hoy vs. unos 31 de media y 43,2 de máximo. No da precio objetivo."
+        },
+        {
+          "ticker": "META",
+          "postura": "comprar",
+          "per": 21.1,
+          "minuto": "28:15",
+          "seg": 1695,
+          "cita": "Entre sus opciones más atractivas para 2027. PER 21,1 vs. 22,7 de media y 29,6 de máximo (min 41:30). Por el CapEx, su flujo de caja libre sería negativo en 2027 (unos −48 mil millones) y 2028 (−15 mil millones) y vuelve en 2029 (+50) y 2030 (+93), según una lámina de TIKR."
         }
       ],
       "publicado": "2026-12-15T19:00:07+00:00"

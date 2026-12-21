@@ -44,7 +44,7 @@
       const tr = el('tr', cls || ''), td = el('td'); td.append(fuente);
       const pt = el('td'); if (post) pt.append(el('span', 'pill ' + post[1], post[0]));
       const p = panelEn(o, anio), dif = obj != null && p ? (obj / p - 1) * 100 : null;
-      tr.append(td, pt, el('td', null, usd(obj)), el('td', null, anio ? String(anio) : '—'), el('td', obj ? (obj >= b.precio ? 'ok' : 'bad') : '', obj ? pct((obj / b.precio - 1) * 100, 0) : '—'),
+      tr.append(td, pt, el('td', null, usd(obj) + (extra.calculo && obj != null ? ' (cálculo)' : '')), el('td', null, anio ? String(anio) : '—'), el('td', obj ? (obj >= b.precio ? 'ok' : 'bad') : '', obj ? pct((obj / b.precio - 1) * 100, 0) : '—'),
         el('td', null, cls === 'yt-our' ? '—' : usd(p)), el('td', dif == null ? '' : dif >= 0 ? 'ok' : 'bad', cls === 'yt-our' ? '—' : dif == null ? '—' : pct(dif, 0)),
         el('td', null, extra.crec_ventas == null ? '—' : pp(extra.crec_ventas)), el('td', null, extra.crec_bpa == null ? '—' : pp(extra.crec_bpa)), el('td', null, extra.margen == null ? '—' : pp(extra.margen)),
         el('td', null, extra.per_txt || (extra.per == null ? '—' : num(extra.per, 1) + 'x')));
@@ -56,7 +56,7 @@
     ops.forEach((x) => {
       const f = el('span'), a = el('a', null, x.v.canal); a.href = x.v.url + (x.seg ? (x.v.url.includes('?') ? '&' : '?') + 't=' + x.seg : ''); a.target = '_blank'; a.rel = 'noopener';
       f.append(a); f.append(el('small', 'muted', [x.v.fecha ? ` · video del ${fecha(x.v.fecha)}` : '', x.minuto ? ` · min ${x.minuto}` : ''].join('')));
-      const dif = fila(f, POST[x.postura] || ['Advierte riesgo', 'mid'], x.precio_objetivo, x.anio_objetivo, x);
+      const dif = fila(f, POST[x.postura] || ['Solo la menciona', 'mid'], x.precio_objetivo, x.anio_objetivo, x);
       if (x.cita) notas.push([x, dif]);
     });
     t.append(body);
@@ -89,9 +89,9 @@
         op.forEach((y) => {
           const p = panelEn(o, y.anio_objetivo), dif = y.precio_objetivo != null && p ? (y.precio_objetivo / p - 1) * 100 : null, P = POST[y.postura];
           const dv = el('div'); if (y.v.fecha) dv.append(el('small', 'muted', fecha(y.v.fecha) + ' ')); if (P) dv.append(el('span', 'pill ' + P[1], P[0]), document.createTextNode(' '));
-          if (!P) dv.append(el('span', 'pill mid', 'Advierte riesgo'), document.createTextNode(' '));
+          if (!P) dv.append(el('span', 'pill mid', 'Solo la menciona'), document.createTextNode(' '));
           if (y.precio_objetivo == null && (y.per != null || y.crec_bpa != null)) dv.append(el('small', 'muted', [y.per != null ? `PER ${num(y.per, 0)}x` : '', y.crec_bpa != null ? `crece ${pp(y.crec_bpa, 0)}` : ''].filter(Boolean).join(' · ')));
-          if (y.precio_objetivo != null) { dv.append(document.createTextNode(`${usd(y.precio_objetivo)} (${y.anio_objetivo}) `)); if (dif != null) dv.append(el('small', dif >= 0 ? 'ok' : 'bad', pct(dif, 0) + ' vs. tu panel')); }
+          if (y.precio_objetivo != null) { dv.append(document.createTextNode(`${usd(y.precio_objetivo)}${y.calculo ? '*' : ''} (${y.anio_objetivo}) `)); if (dif != null) dv.append(el('small', dif >= 0 ? 'ok' : 'bad', pct(dif, 0) + ' vs. tu panel')); }
           td.append(dv);
         });
         tr.append(td);
