@@ -163,6 +163,7 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 .pl-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .yt-f{display:flex;gap:10px;align-items:center;margin:4px 0 12px}.yt-v{border-top:1px solid var(--line,#e5e7eb);padding:12px 0}.yt-v:first-child{border-top:0}.yt-v h4{margin:0 0 4px;font-size:15px}.yt-v p{margin:6px 0;font-size:14px;line-height:1.5}.yt-v ul{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.55}.yt-dif ul{margin:8px 0 0;padding-left:18px;line-height:1.6;font-size:14px}tr.yt-our td{background:#eef2ff;font-weight:600}
 .yt-f select{max-width:340px}
+.yt-nt{list-style:none;margin:0;padding:0}.yt-nt li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line,#e5e7eb);font-size:14px;line-height:1.45}.yt-nt li:first-child{border-top:0}.yt-nt time{flex:0 0 150px;color:#6b7280;font-variant-numeric:tabular-nums}.yt-nt .pill{flex:0 0 auto}
 [hidden]{display:none!important}</style></head><body data-ocultas="aprende cartera comprar historial vender">
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
 <nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#youtubers">Youtubers</a></nav></div></header>
@@ -469,6 +470,7 @@ let ok=false;const go=()=>{if(!ok&&location.hash==='#planilla'){ok=true;cargar()
 <p class="warn" id="ev-nota"></p></section>
 
 <section id="youtubers" class="tab tools" data-tab><div class="head"><h2>Lo que dicen los youtubers</h2><p>Lo que estiman algunos canales de inversión en sus últimos videos, al lado de lo que tienes en tu panel de Estimaciones y de lo que esperan los analistas. Esta pestaña solo lee tus números: no cambia nada de tu planilla ni de tus escenarios.</p></div>
+<div class="card"><h3>Últimas noticias</h3><p class="muted" id="yt-rev"></p><ul class="yt-nt" id="yt-nt"></ul></div>
 <div class="card"><h3>Comparativa por empresa</h3><div class="yt-f"><label for="yt-tk">Empresa</label><select id="yt-tk"></select></div><div id="yt-msg" class="muted"></div><div class="tw"><table class="es-t" id="yt-comp"></table></div><div id="yt-dif"></div></div>
 <div class="card"><h3>Todas las empresas</h3><p class="muted">Postura de cada canal, con su PER y crecimiento o su precio objetivo comparado con tu panel para el mismo año.</p><div class="tw"><table class="es-t" id="yt-todas"></table></div></div>
 <div class="card"><h3>Videos analizados</h3><div id="yt-videos"></div></div>
