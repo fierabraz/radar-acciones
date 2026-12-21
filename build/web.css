@@ -157,3 +157,4 @@ table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbo
 .pl-card{max-width:1400px}
 .es-t.es-cf td,.es-t.es-cf th{padding:9px 8px}
 .es-t.es-cf td:first-child{white-space:normal;min-width:190px;max-width:250px}
+.pl-emp{display:flex;align-items:center;gap:8px;font-weight:600}.pl-emp select{font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);min-width:230px}
