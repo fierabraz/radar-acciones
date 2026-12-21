@@ -136,6 +136,11 @@ table.pl-t tr.pl-h1 td{font-size:20px;font-weight:800;border:0;padding-top:4px}t
 table.pl-t tr.pl-hd th{background:var(--bg);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:#374151;text-align:right}table.pl-t tr.pl-hd th:first-child{text-align:left}
 table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(.pl-h2):not(.pl-sp):not(.pl-hd):hover td{background:#f7f8fb}
 .sheet.pl iframe{height:80vh;min-height:600px}
+.es-vs{display:grid;gap:18px}
+.es-ct{margin:4px 0 6px;font-size:14px;color:#374151}.es-chart{position:relative}
+.es-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(17,24,39,.12);padding:8px 10px;font-size:12px;line-height:1.5;min-width:170px;z-index:2}
+.es-tip b{display:block;font-size:13px;margin-bottom:2px}
+.es-mini{display:grid;gap:16px;margin-top:16px}@media (min-width:900px){.es-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
 <nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
@@ -305,14 +310,16 @@ table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(
 <div class="card es-veredicto" id="es-ver-card"><h3>¿Compro hoy?</h3><div id="es-veredicto"></div><div id="es-alertas"></div></div>
 
 <div class="card"><h3 id="es-rt">Resumen de valoración</h3>
-<div class="tw"><table id="es-resumen"></table></div>
-<div id="es-chart" class="chart"></div>
+<div class="es-vs"><div class="tw"><table id="es-resumen"></table></div>
+<div><h4 class="es-ct">Pronóstico del precio de la acción</h4><div id="es-chart" class="chart es-chart"><div class="es-tip" id="es-tip" hidden></div></div></div></div>
 <p class="warn" id="es-leg"></p></div>
 
 <div class="card"><h3>Tus supuestos año a año</h3>
 <p class="muted">Como en TIKR: las celdas en azul son tuyas y puedes cambiarlas año por año. Los años con A son reales (cifras oficiales); los con E son tu estimación. El botón ↘ rellena en línea recta entre el primer y el último año.</p>
 <div class="es-tabs" id="es-esc"></div>
 <div class="tw"><table class="es-t" id="es-tabla"></table></div>
+<div class="es-mini"><div><h4 class="es-ct">Ventas (miles de millones de US$)</h4><div id="es-g-ventas"></div></div><div><h4 class="es-ct">Utilidad por acción (US$)</h4><div id="es-g-bpa"></div></div><div><h4 class="es-ct">Precio objetivo y retorno anual</h4><div id="es-g-precio"></div></div></div>
+<p class="warn">Gris: años reales. Color: tu estimación para el escenario elegido.</p>
 <div class="grid es-esc-extra"><label>Probabilidad de este escenario (%)<input id="es-prob" type="number" min="0" max="100" step="5"></label>
 <label class="es-wide">Por qué lo crees<textarea id="es-nota" rows="2"></textarea></label></div>
 <p class="actions"><button type="button" class="btn ghost" id="es-reset">Volver a los supuestos de partida</button> <button type="button" class="btn ghost" id="es-link">Copiar enlace con mis estimaciones</button> <button type="button" class="btn ghost" id="es-csv">Descargar CSV</button> <span class="muted" id="es-msg"></span></p></div>

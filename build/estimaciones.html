@@ -9,14 +9,16 @@
 <div class="card es-veredicto" id="es-ver-card"><h3>¿Compro hoy?</h3><div id="es-veredicto"></div><div id="es-alertas"></div></div>
 
 <div class="card"><h3 id="es-rt">Resumen de valoración</h3>
-<div class="tw"><table id="es-resumen"></table></div>
-<div id="es-chart" class="chart"></div>
+<div class="es-vs"><div class="tw"><table id="es-resumen"></table></div>
+<div><h4 class="es-ct">Pronóstico del precio de la acción</h4><div id="es-chart" class="chart es-chart"><div class="es-tip" id="es-tip" hidden></div></div></div></div>
 <p class="warn" id="es-leg"></p></div>
 
 <div class="card"><h3>Tus supuestos año a año</h3>
 <p class="muted">Como en TIKR: las celdas en azul son tuyas y puedes cambiarlas año por año. Los años con A son reales (cifras oficiales); los con E son tu estimación. El botón ↘ rellena en línea recta entre el primer y el último año.</p>
 <div class="es-tabs" id="es-esc"></div>
 <div class="tw"><table class="es-t" id="es-tabla"></table></div>
+<div class="es-mini"><div><h4 class="es-ct">Ventas (miles de millones de US$)</h4><div id="es-g-ventas"></div></div><div><h4 class="es-ct">Utilidad por acción (US$)</h4><div id="es-g-bpa"></div></div><div><h4 class="es-ct">Precio objetivo y retorno anual</h4><div id="es-g-precio"></div></div></div>
+<p class="warn">Gris: años reales. Color: tu estimación para el escenario elegido.</p>
 <div class="grid es-esc-extra"><label>Probabilidad de este escenario (%)<input id="es-prob" type="number" min="0" max="100" step="5"></label>
 <label class="es-wide">Por qué lo crees<textarea id="es-nota" rows="2"></textarea></label></div>
 <p class="actions"><button type="button" class="btn ghost" id="es-reset">Volver a los supuestos de partida</button> <button type="button" class="btn ghost" id="es-link">Copiar enlace con mis estimaciones</button> <button type="button" class="btn ghost" id="es-csv">Descargar CSV</button> <span class="muted" id="es-msg"></span></p></div>
