@@ -28,6 +28,7 @@ def _oficial(B):
 def base(B):
     of = _oficial(B)
     precios = {a['ticker']: a for a in json.load(open(os.path.join(B, 'acciones_full.json')))['rows']}
+    pa = json.load(open(os.path.join(B, 'precios_anuales.json')))['cierres'] if os.path.exists(os.path.join(B, 'precios_anuales.json')) else {}
     res = {}
     for t in TICKERS:
         o, a = of[t], precios[t]
@@ -54,7 +55,8 @@ def base(B):
             flujo.append({'anio': o['anios'][i], 'ventas': v[i], 'ebit': eb, 'da': da, 'ebitda': eb + da if da is not None else None,
                           'imp': g('imp', i), 'cfo': g('cfo', i), 'capex': g('capex', i), 'fcf': g('fcf', i),
                           'recompras': g('recompras', i) or 0, 'div': g('div', i) or 0, 'sbc': g('sbc', i), 'acciones': round(ac, 1) if ac else None,
-                          'neta': g('neta', i), 'patrimonio': g('patrimonio', i), 'deuda': g('deuda', i), 'caja': g('caja', i)})
+                          'neta': g('neta', i), 'patrimonio': g('patrimonio', i), 'deuda': g('deuda', i), 'caja': g('caja', i),
+                          'precio': a['precio'] if o['anios'][i] == 'UDM' else pa.get(t, {}).get(o['anios'][i])})
         da_pct = round(u('da') / v[-1] * 100, 1) if u('da') else None
         # últimos 3 años completos + UDM, para la tabla año a año
         hist = []
@@ -102,7 +104,8 @@ def expandir(b, s, n):
     return {'crec': [lin(s['crec_ini'], s['crec_fin'], i) for i in range(n)],
             'margen': [round(b['margen_ebit'] + (s['margen_ebit'] - b['margen_ebit']) * (i + 1) / n, 2) for i in range(n)],
             'imp': [s['impuesto']] * n, 'acc': [s['acciones']] * n, 'payout': [s['payout']] * n, 'per': [s['per']] * n,
-            'capex': _lista(s.get('capex_mant', b['da_pct']), n), 'pfcf': _lista(s.get('pfcf', s['per']), n)}
+            'capex': _lista(s.get('capex_mant', b['da_pct']), n), 'pfcf': _lista(s.get('pfcf', s['per']), n),
+            'mocf': _lista(s.get('ev_ocf', s['per']), n), 'mebitda': _lista(s.get('ev_ebitda', s['per']), n), 'mebit': _lista(s.get('ev_ebit', s['per']), n)}
 
 
 def _lista(v, n):
@@ -111,7 +114,8 @@ def _lista(v, n):
 
 def proyectar(b, x, anios, metodo='prom'):
     """Misma cuenta que estimaciones.js. x = supuestos año por año.
-    metodo: 'per' (utilidades × PER), 'fcf' (flujo de caja libre × P/FCF) o 'prom' (promedio de los dos)."""
+    metodo: 'per' (PER ex cash), 'fcf' (EV/FCF), 'ocf' (EV/OCF), 'ebitda' (EV/EBITDA), 'ebit' (EV/EBIT) o 'prom' (promedio de los cinco).
+    Todos: (métrica del año × múltiplo + caja neta de hoy) ÷ acciones del año."""
     filas = []; v, a, dac = b['ventas_udm'], b['acciones_mill'], 0
     for i, y in enumerate(anios):
         v *= 1 + x['crec'][i] / 100; a *= 1 + x['acc'][i] / 100
@@ -119,12 +123,15 @@ def proyectar(b, x, anios, metodo='prom'):
         dps = bpa * x['payout'][i] / 100; dac += dps
         ebitda = ebit + v * (b['da_pct'] or 0) / 100; imp = ebit * x['imp'][i] / 100; capex = v * x['capex'][i] / 100
         fcf = ebitda - imp - capex
-        p_per = (util * x['per'][i] + b['caja_neta']) / a; p_fcf = (fcf * x['pfcf'][i] + b['caja_neta']) / a
-        precio = {'per': p_per, 'fcf': p_fcf}.get(metodo, (p_per + p_fcf) / 2)
+        ocf = ebitda - imp
+        pm = {'per': util * x['per'][i], 'fcf': fcf * x['pfcf'][i], 'ocf': ocf * x['mocf'][i], 'ebitda': ebitda * x['mebitda'][i], 'ebit': ebit * x['mebit'][i]}
+        pm = {k: (v + b['caja_neta']) / a for k, v in pm.items()}
+        p_per, p_fcf = pm['per'], pm['fcf']
+        precio = pm.get(metodo, sum(pm.values()) / len(pm))
         tot = (precio + dac) / b['precio']
         filas.append({'anio': y, 'ventas': v, 'ebit': ebit, 'utilidad': util, 'acciones': a, 'bpa': bpa, 'dps': dps,
                       'ebitda': ebitda, 'impuestos': imp, 'capex': capex, 'fcf': fcf, 'fcfps': fcf / a,
-                      'precio_per': p_per, 'precio_fcf': p_fcf, 'precio': precio, 'div_acum': dac, 'retorno_total': (tot - 1) * 100, 'irr': (tot ** (1 / (i + 1)) - 1) * 100})
+                      'ocf': ocf, 'precio_per': p_per, 'precio_fcf': p_fcf, 'precios': pm, 'precio': precio, 'div_acum': dac, 'retorno_total': (tot - 1) * 100, 'irr': (tot ** (1 / (i + 1)) - 1) * 100})
     return filas
 
 
