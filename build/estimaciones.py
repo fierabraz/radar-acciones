@@ -46,6 +46,15 @@ def base(B):
         caja, deuda = u('caja') or 0, u('deuda') or 0
         ebit = u('ebit')
         imp_hoy = u('imp') / (u('neta') + u('imp')) * 100
+        g = lambda k, i: (m.get(k) or [None] * n)[i]
+        # Cash Flow: todos los años disponibles (cifras oficiales)
+        flujo = []
+        for i in range(n):
+            ac = accs[i]; eb = m['ebit'][i]; da = g('da', i)
+            flujo.append({'anio': o['anios'][i], 'ventas': v[i], 'ebit': eb, 'da': da, 'ebitda': eb + da if da is not None else None,
+                          'imp': g('imp', i), 'cfo': g('cfo', i), 'capex': g('capex', i), 'fcf': g('fcf', i),
+                          'recompras': g('recompras', i) or 0, 'div': g('div', i) or 0, 'sbc': g('sbc', i), 'acciones': round(ac, 1) if ac else None})
+        da_pct = round(u('da') / v[-1] * 100, 1) if u('da') else None
         # últimos 3 años completos + UDM, para la tabla año a año
         hist = []
         for i in range(max(0, n - 4), n):
@@ -54,7 +63,8 @@ def base(B):
                          'imp': round(m['imp'][i] / (m['neta'][i] + m['imp'][i]) * 100, 1) if m['imp'][i] else None,
                          'acciones': round(ac, 1) if ac else None, 'bpa': round(m['neta'][i] / ac, 2) if ac else None,
                          'dps': round(div / ac, 2) if div and ac else 0,
-                         'payout': round(div / m['neta'][i] * 100, 1) if div else 0})
+                         'payout': round(div / m['neta'][i] * 100, 1) if div else 0,
+                         'da': g('da', i), 'capex': g('capex', i), 'cfo': g('cfo', i), 'fcf': g('fcf', i), 'imp_usd': g('imp', i)})
         bpa_ant = m['neta'][-3] / accs[-3] if accs[-3] else None
         res[t] = {
             'ticker': t, 'empresa': a['empresa'],
@@ -79,7 +89,8 @@ def base(B):
             'crec_bpa_ultimo_anio': round((m['neta'][-2] / accs[-2] / bpa_ant - 1) * 100, 1) if bpa_ant else None,
             'crec_bpa_hist': round(((m['neta'][-2] / accs[-2]) / (m['neta'][0] / accs[0])) ** (1 / (completos - 1)) * 100 - 100, 1) if accs[0] else None,
             'ultimo_anio': o['anios'][-2], 'primer_anio': o['anios'][0], 'corte_udm': o['corte'],
-            'historico': hist,
+            'historico': hist, 'flujo': flujo,
+            'da_pct': da_pct, 'da_udm': u('da'), 'ebitda_udm': ebit + u('da') if u('da') else None,
         }
     return res
 
@@ -89,20 +100,30 @@ def expandir(b, s, n):
     lin = lambda a, z, i: round(a + (z - a) * i / (n - 1), 2)
     return {'crec': [lin(s['crec_ini'], s['crec_fin'], i) for i in range(n)],
             'margen': [round(b['margen_ebit'] + (s['margen_ebit'] - b['margen_ebit']) * (i + 1) / n, 2) for i in range(n)],
-            'imp': [s['impuesto']] * n, 'acc': [s['acciones']] * n, 'payout': [s['payout']] * n, 'per': [s['per']] * n}
+            'imp': [s['impuesto']] * n, 'acc': [s['acciones']] * n, 'payout': [s['payout']] * n, 'per': [s['per']] * n,
+            'capex': _lista(s.get('capex_mant', b['da_pct']), n), 'pfcf': _lista(s.get('pfcf', s['per']), n)}
 
 
-def proyectar(b, x, anios):
-    """Misma cuenta que estimaciones.js. x = supuestos año por año."""
+def _lista(v, n):
+    return list(v) if isinstance(v, list) else [v] * n
+
+
+def proyectar(b, x, anios, metodo='prom'):
+    """Misma cuenta que estimaciones.js. x = supuestos año por año.
+    metodo: 'per' (utilidades × PER), 'fcf' (flujo de caja libre × P/FCF) o 'prom' (promedio de los dos)."""
     filas = []; v, a, dac = b['ventas_udm'], b['acciones_mill'], 0
     for i, y in enumerate(anios):
         v *= 1 + x['crec'][i] / 100; a *= 1 + x['acc'][i] / 100
         ebit = v * x['margen'][i] / 100; util = ebit * (1 - x['imp'][i] / 100); bpa = util / a
         dps = bpa * x['payout'][i] / 100; dac += dps
-        precio = (util * x['per'][i] + b['caja_neta']) / a
+        ebitda = ebit + v * (b['da_pct'] or 0) / 100; imp = ebit * x['imp'][i] / 100; capex = v * x['capex'][i] / 100
+        fcf = ebitda - imp - capex
+        p_per = (util * x['per'][i] + b['caja_neta']) / a; p_fcf = (fcf * x['pfcf'][i] + b['caja_neta']) / a
+        precio = {'per': p_per, 'fcf': p_fcf}.get(metodo, (p_per + p_fcf) / 2)
         tot = (precio + dac) / b['precio']
         filas.append({'anio': y, 'ventas': v, 'ebit': ebit, 'utilidad': util, 'acciones': a, 'bpa': bpa, 'dps': dps,
-                      'precio': precio, 'div_acum': dac, 'retorno_total': (tot - 1) * 100, 'irr': (tot ** (1 / (i + 1)) - 1) * 100})
+                      'ebitda': ebitda, 'impuestos': imp, 'capex': capex, 'fcf': fcf, 'fcfps': fcf / a,
+                      'precio_per': p_per, 'precio_fcf': p_fcf, 'precio': precio, 'div_acum': dac, 'retorno_total': (tot - 1) * 100, 'irr': (tot ** (1 / (i + 1)) - 1) * 100})
     return filas
 
 
@@ -111,18 +132,21 @@ def _csvs(R, b, sup):
     cols = ['ticker', 'empresa', 'fecha_precio', 'precio', 'objetivo_analistas', 'per_actual', 'ventas_udm', 'crec_ultimo_anio', 'crec_3a',
             'ebit_udm', 'margen_ebit', 'utilidad_udm', 'margen_neto_udm', 'margen_neto_normal', 'acciones_mill', 'bpa_udm',
             'cfo_udm', 'capex_udm', 'fcf_udm', 'caja', 'deuda', 'caja_neta', 'corte_udm',
-            'cambio_7d_pct', 'crec_hist', 'impuesto_udm']
+            'cambio_7d_pct', 'crec_hist', 'impuesto_udm', 'da_udm', 'ebitda_udm']
     with open(os.path.join(R, 'planilla.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(cols)
         for t in TICKERS: w.writerow([b[t][c] if b[t].get(c) is not None else '' for c in cols])
     with open(os.path.join(R, 'escenarios.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['ticker', 'escenario', 'prob', 'crec_ini', 'crec_fin', 'margen_ebit', 'impuesto', 'acciones', 'payout', 'per', 'precio_2031', 'retorno_anual', 'nota'])
+        w = csv.writer(f); w.writerow(['ticker', 'escenario', 'prob', 'crec_ini', 'crec_fin', 'margen_ebit', 'impuesto', 'acciones', 'payout', 'per', 'precio_2031', 'retorno_anual', 'nota',
+                    'capex_mant_2031', 'pfcf_2031', 'precio_2031_cash_flow', 'precio_2031_promedio'])
         for t in TICKERS:
             for k, nom in ESC:
                 s = sup['empresas'][t][k]
-                p = proyectar(b[t], expandir(b[t], s, len(sup['anios'])), sup['anios'])[-1]
+                x = expandir(b[t], s, len(sup['anios']))
+                p = proyectar(b[t], x, sup['anios'], 'per')[-1]; pr = proyectar(b[t], x, sup['anios'])[-1]
+                # precio_2031 y retorno_anual siguen siendo por PER (como antes); las columnas nuevas van al final
                 w.writerow([t, nom, sup['prob'][k], s['crec_ini'], s['crec_fin'], s['margen_ebit'], s['impuesto'], s['acciones'], s['payout'], s['per'],
-                            round(p['precio'], 2), round(p['irr'], 1), s['nota']])
+                            round(p['precio'], 2), round(p['irr'], 1), s['nota'], x['capex'][-1], x['pfcf'][-1], round(p['precio_fcf'], 2), round(pr['precio'], 2)])
     return cols
 
 

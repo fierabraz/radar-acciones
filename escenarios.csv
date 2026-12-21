@@ -1,13 +1,13 @@
-ticker,escenario,prob,crec_ini,crec_fin,margen_ebit,impuesto,acciones,payout,per,precio_2031,retorno_anual,nota
-META,Pesimista,25,12,6,29,16,2,7,18,575.43,-3.8,"La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos."
-META,Base,50,22,16,35,16,2,7,25,1495.38,16.2,Supuestos de tu planilla del curso.
-META,Optimista,25,26,20,39,16,1,7,28,2312.72,26.8,La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera.
-GOOGL,Pesimista,25,8,5,29,17,0,8,16,214.62,-4.9,Los asistentes de IA le quitan búsquedas y los juicios antimonopolio pesan.
-GOOGL,Base,50,15,10,34,17,-1,8,22,464.96,10.8,Búsqueda resiste y la nube sigue creciendo rápido.
-GOOGL,Optimista,25,20,14,37,17,-2,8,27,786.84,23.0,Gemini y la nube aceleran; vuelven las recompras grandes.
-MSFT,Pesimista,25,10,6,40,18,0,20,22,496.86,2.8,Azure se frena y el gasto en centros de datos aprieta el margen.
-MSFT,Base,50,16,12,46,18,-0.5,20,28,973.52,17.2,Azure y Copilot mantienen un crecimiento de dos dígitos.
-MSFT,Optimista,25,20,15,49,18,-1,20,33,1455.81,26.9,La IA en Office y Azure se vuelve un negocio muy rentable.
-AMZN,Pesimista,25,7,5,10,17,1,0,22,164.41,-9.1,El comercio se estanca y AWS pierde terreno frente a Azure y Google.
-AMZN,Base,50,11,9,13,17,0.5,0,30,366.24,6.7,AWS y publicidad suben el margen poco a poco.
-AMZN,Optimista,25,14,12,17,17,0,0,35,659.85,20.1,AWS acelera con la IA y la logística se vuelve más eficiente.
+ticker,escenario,prob,crec_ini,crec_fin,margen_ebit,impuesto,acciones,payout,per,precio_2031,retorno_anual,nota,capex_mant_2031,pfcf_2031,precio_2031_cash_flow,precio_2031_promedio
+META,Pesimista,25,12,6,29,16,2,7,18,575.43,-3.8,"La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos.",12,18,535.31,555.37
+META,Base,50,22,16,35,16,2,7,25,1495.38,16.2,Supuestos de tu planilla del curso.,12,25,1408.94,1452.16
+META,Optimista,25,26,20,39,16,1,7,28,2312.72,26.8,La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera.,12,28,2192.73,2252.73
+GOOGL,Pesimista,25,8,5,29,17,0,8,16,214.62,-4.9,Los asistentes de IA le quitan búsquedas y los juicios antimonopolio pesan.,5.9,16,214.62,214.62
+GOOGL,Base,50,15,10,34,17,-1,8,22,464.96,10.8,Búsqueda resiste y la nube sigue creciendo rápido.,5.9,22,464.96,464.96
+GOOGL,Optimista,25,20,14,37,17,-2,8,27,786.84,23.0,Gemini y la nube aceleran; vuelven las recompras grandes.,5.9,27,786.84,786.84
+MSFT,Pesimista,25,10,6,40,18,0,20,22,496.86,2.8,Azure se frena y el gasto en centros de datos aprieta el margen.,12.2,22,496.86,496.86
+MSFT,Base,50,16,12,46,18,-0.5,20,28,973.52,17.2,Azure y Copilot mantienen un crecimiento de dos dígitos.,12.2,28,973.52,973.52
+MSFT,Optimista,25,20,15,49,18,-1,20,33,1455.81,26.9,La IA en Office y Azure se vuelve un negocio muy rentable.,12.2,33,1455.81,1455.81
+AMZN,Pesimista,25,7,5,10,17,1,0,22,164.41,-9.1,El comercio se estanca y AWS pierde terreno frente a Azure y Google.,10.0,22,164.41,164.41
+AMZN,Base,50,11,9,13,17,0.5,0,30,366.24,6.7,AWS y publicidad suben el margen poco a poco.,10.0,30,366.24,366.24
+AMZN,Optimista,25,14,12,17,17,0,0,35,659.85,20.1,AWS acelera con la IA y la logística se vuelve más eficiente.,10.0,35,659.85,659.85
