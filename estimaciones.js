@@ -294,6 +294,58 @@
     t.append(body);
     pintarMini(b, f, H);
     pintarCF(b, e, f);
+    pintarRoic(b, e, f);
+  };
+
+  // ---------- Retornos sobre el capital invertido (solo fórmulas) ----------
+  const tasaImp = (h) => h.imp != null && h.neta != null && h.neta + h.imp ? h.imp / (h.neta + h.imp) : null;
+  const nopatH = (h) => tasaImp(h) == null ? null : h.ebit * (1 - tasaImp(h));
+  const capInv = (h) => h.patrimonio == null ? null : h.patrimonio + (h.deuda || 0) - (h.caja || 0);
+  const roicProy = (b, f) => {
+    const u = b.flujo[b.flujo.length - 1], ic0 = capInv(u), s2c = ic0 > 0 ? u.ventas / ic0 : null;
+    let icAnt = ic0, vAnt = u.ventas, patAnt = u.patrimonio;
+    return f.map((p) => {
+      const nopat = p.ebit * (1 - p.imp / 100), ic = s2c ? p.ventas / s2c : null, pat = patAnt + p.utilidad - p.dps * p.acciones;
+      const o = {nopat, ic, pat, roic: ic > 0 ? nopat / ic : null, roe: pat > 0 ? p.utilidad / pat : null, reinv: ic != null && icAnt != null ? (ic - icAnt) / nopat : null, s2c};
+      icAnt = ic; vAnt = p.ventas; patAnt = pat; return o;
+    });
+  };
+  const pintarRoic = (b, e, f) => {
+    const H = b.flujo, t = $('es-roic'), nom = ESC.find(([k]) => k === esc), R = roicProy(b, f);
+    $('es-roic-esc').textContent = `Escenario ${nom[1].toLowerCase()}`; $('es-roic-esc').style.color = nom[2];
+    t.replaceChildren();
+    const hr = el('tr'); hr.append(el('th', null, 'Millones de US$'));
+    H.forEach((h) => hr.append(el('th', 'es-h', h.anio === 'UDM' ? '12 meses' : h.anio + 'A'))); ANIOS.forEach((y) => hr.append(el('th', null, y + 'E')));
+    hr.append(el('th', 'es-h', 'Mediana')); const th = el('thead'); th.append(hr); t.append(th);
+    const body = el('tbody');
+    const sec = (txt) => { const tr = el('tr', 'es-sec'), td = el('td', null, txt); td.colSpan = 2 + H.length + N; tr.append(td); body.append(tr); };
+    const fila = (lab, hv, pv, fmt, cls, med) => {
+      const tr = el('tr', cls || ''); tr.append(el('td', null, lab));
+      H.forEach((h) => { const v = hv(h); tr.append(el('td', 'es-h', v == null || !isFinite(v) ? '—' : fmt(v))); });
+      R.forEach((r2, i) => { const v = pv ? pv(r2, i) : null; tr.append(el('td', null, v == null || !isFinite(v) ? '' : fmt(v))); });
+      const md = med ? mediana(H.filter((h) => h.anio !== 'UDM').map(hv)) : null;
+      tr.append(el('td', 'es-h es-med', md == null ? '' : fmt(md)));
+      body.append(tr);
+    };
+    const m0 = (v) => num(v, 0), p0 = (v) => pp(v * 100, 0), x2 = (v) => num(v, 2) + 'x';
+    const roic = (h) => capInv(h) > 0 && nopatH(h) != null ? nopatH(h) / capInv(h) : null;
+    const roe = (h) => h.patrimonio > 0 && h.neta != null ? h.neta / h.patrimonio : null;
+    const reinv = (h) => h.capex != null && h.da != null && nopatH(h) > 0 ? (h.capex - h.da) / nopatH(h) : null;
+    sec('Capital invertido');
+    fila('NOPAT: resultado operativo × (1 − impuestos)', nopatH, (r2) => r2.nopat, m0, 'es-b');
+    fila('Patrimonio', (h) => h.patrimonio, (r2) => r2.pat, m0);
+    fila('(+) Deuda', (h) => h.deuda, null, m0);
+    fila('(−) Caja e inversiones de corto plazo', (h) => h.caja == null ? null : -h.caja, null, m0);
+    fila('Capital invertido', capInv, (r2) => r2.ic, m0, 'es-b');
+    fila('Ventas / capital invertido', (h) => capInv(h) > 0 ? h.ventas / capInv(h) : null, (r2) => r2.s2c, x2, '', true);
+    sec('Ratios de rentabilidad');
+    fila('ROE (utilidad ÷ patrimonio)', roe, (r2) => r2.roe, p0, 'es-b', true);
+    fila('ROIC (NOPAT ÷ capital invertido)', roic, (r2) => r2.roic, p0, 'es-b', true);
+    fila('Tasa de reinversión', reinv, (r2) => r2.reinv, p0, '', true);
+    t.append(body);
+    const color = nom[2], hs = H.filter((h) => h.anio !== 'UDM'), lab = (h) => String(h.anio).replace('FY', '').replace(/^20/, '');
+    barras($('es-g-roic'), [...hs.filter((h) => roic(h) != null).map((h) => ({l: lab(h), v: roic(h) * 100})), ...R.map((r2, i) => ({l: String(ANIOS[i]).slice(2) + 'E', v: (r2.roic || 0) * 100, e: 1}))], color, (v) => num(v, 0));
+    barras($('es-g-roe'), [...hs.filter((h) => roe(h) != null).map((h) => ({l: lab(h), v: roe(h) * 100})), ...R.map((r2, i) => ({l: String(ANIOS[i]).slice(2) + 'E', v: (r2.roe || 0) * 100, e: 1}))], color, (v) => num(v, 0));
   };
 
   // ---------- Cash Flow (como la hoja del curso) ----------
@@ -515,14 +567,16 @@
       });
       // Cash Flow histórico (todos los años con cifras oficiales)
       const FL = b.flujo, ncf = 1 + FL.length;
-      seccion(ws, f0, 'Cash Flow histórico (cifras oficiales, US$ millones)', Math.max(nc, ncf)); f0++;
+      seccion(ws, f0, 'Cash Flow y retornos sobre el capital, histórico (cifras oficiales, US$ millones)', Math.max(nc, ncf)); f0++;
       cab(ws.getRow(f0), ['', ...FL.map((h) => h.anio === 'UDM' ? '12 meses' : h.anio + 'A')]); f0++;
       const own = (h) => h.ebitda != null && h.imp != null ? h.ebitda - h.imp - h.da : null;
       [['EBITDA', (h) => h.ebitda, F.mill, 1], ['(−) Impuestos', (h) => h.imp == null ? null : -h.imp, F.mill], ['(−) CapEx de mantenimiento (≈ depreciación)', (h) => h.da == null ? null : -h.da, F.mill],
         ['FCF del dueño', own, F.mill, 1], ['Margen FCF', (h) => own(h) == null ? null : own(h) / h.ventas, F.pct], ['FCF por acción (US$)', (h) => own(h) == null || !h.acciones ? null : own(h) / h.acciones, F.n2],
         ['Conversión en caja (FCF / EBITDA)', (h) => own(h) == null ? null : own(h) / h.ebitda, F.pct],
         ['Flujo de caja operativo', (h) => h.cfo, F.mill, 1], ['CapEx total', (h) => h.capex == null ? null : -h.capex, F.mill], ['CapEx total / ventas', (h) => h.capex == null ? null : h.capex / h.ventas, F.pct],
-        ['FCF oficial (operativo − CapEx total)', (h) => h.fcf, F.mill, 1], ['Recompras (% del FCF del dueño)', (h) => own(h) > 0 ? h.recompras / own(h) : null, F.pct], ['Dividendos (% del FCF del dueño)', (h) => own(h) > 0 ? h.div / own(h) : null, F.pct]]
+        ['FCF oficial (operativo − CapEx total)', (h) => h.fcf, F.mill, 1], ['Recompras (% del FCF del dueño)', (h) => own(h) > 0 ? h.recompras / own(h) : null, F.pct], ['Dividendos (% del FCF del dueño)', (h) => own(h) > 0 ? h.div / own(h) : null, F.pct],
+        ['NOPAT', nopatH, F.mill, 1], ['Capital invertido (patrimonio + deuda − caja)', capInv, F.mill, 1], ['ROE', (h) => h.patrimonio > 0 ? h.neta / h.patrimonio : null, F.pct, 1],
+        ['ROIC', (h) => capInv(h) > 0 && nopatH(h) != null ? nopatH(h) / capInv(h) : null, F.pct, 1], ['Tasa de reinversión ((CapEx − depreciación) ÷ NOPAT)', (h) => h.capex != null && h.da != null && nopatH(h) > 0 ? (h.capex - h.da) / nopatH(h) : null, F.pct]]
         .forEach(([l, fn, nf, bold]) => {
           const row = ws.getRow(f0++); const c0 = row.getCell(1); c0.value = l; borde(c0); if (bold) c0.font = {bold: true};
           FL.forEach((h, j) => { const c = row.getCell(2 + j); const v = fn(h); c.value = v == null || !isFinite(v) ? null : v; c.numFmt = nf; borde(c); c.font = {color: {argb: 'FF374151'}, bold: !!bold}; });
