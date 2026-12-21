@@ -19,7 +19,7 @@ def pedir(url):
         return r.status, json.loads(r.read().decode('utf-8'))
 
 def transcripcion(vid):
-    q = urllib.parse.urlencode({'url': 'https://www.youtube.com/watch?v=' + vid, 'lang': 'es', 'text': 'true', 'mode': 'native'})
+    q = urllib.parse.urlencode({'url': 'https://www.youtube.com/watch?v=' + vid, 'lang': 'es', 'text': 'false', 'mode': 'native'})
     st, d = pedir(f'{API}?{q}')
     # videos largos: la API responde con un jobId y hay que consultar hasta que termine
     job = d.get('jobId')
@@ -33,8 +33,8 @@ def transcripcion(vid):
         if d.get('status') == 'completed' or d.get('content'):
             break
     c = d.get('content')
-    if isinstance(c, list):
-        c = ' '.join(x.get('text', '') for x in c)
+    if isinstance(c, list):  # trozos con offset en ms: una línea [mm:ss] por trozo, para anotar el minuto
+        c = '\n'.join(f"[{int(x.get('offset', 0) // 60000)}:{int(x.get('offset', 0) // 1000 % 60):02d}] {x.get('text', '')}" for x in c)
     if not c:
         raise RuntimeError(f'sin transcripción: {json.dumps(d)[:300]}')
     return c
