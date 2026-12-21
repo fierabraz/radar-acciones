@@ -119,9 +119,10 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 #estimaciones .item>span,#estimaciones .item>small{display:block}#estimaciones .item .v.big{font-size:26px}
 #es-hoy{margin-top:14px}.es-t td{vertical-align:top}.es-t input{padding:6px 8px}.es-t textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 #estimaciones ol{padding-left:20px;line-height:1.6}
+.sheet.pl iframe{height:78vh;min-height:560px}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a><a href="#tikr">TIKR vs Meta</a><a href="#tikr-googl">TIKR vs Alphabet</a><a href="#tikr-msft">TIKR vs Microsoft</a><a href="#tikr-amzn">TIKR vs Amazon</a><a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -312,6 +313,17 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 
 <div class="card"><h3>Cómo se calcula</h3>
 <p class="muted"><b>Ventas:</b> parten de los últimos 12 meses y crecen cada año; el crecimiento va en línea recta del que pongas para 2027 al de 2031 (normalmente se frena). <b>Margen neto:</b> parte del margen "normal" de hoy (margen operativo menos 17% de impuestos, para no contar ganancias puntuales) y llega en línea recta al que pongas para 2031. <b>Acciones:</b> suben si la empresa emite o paga en acciones, bajan si recompra. <b>Precio 2031</b> = (utilidad 2031 × PER + caja neta de hoy) ÷ acciones de 2031. <b>Retorno anual</b> = lo que ganarías al año si compras hoy y en 2031 vale eso. <b>Precio máximo de compra</b> = el precio al que tendrías que comprar hoy para ganar el retorno que buscas. Es un ejercicio para ordenar tus ideas, no una predicción ni asesoría financiera.</p></div>
+</section>
+
+<section id="planilla" class="tab" data-tab><div class="head"><h2>Mi planilla</h2><p>Tu planilla de Google Sheets, dentro del sitio. Los datos y el precio se actualizan solos; para cambiar tus estimaciones (celdas naranjas) ábrela en Google Sheets.</p></div>
+<div class="card">
+<p class="pl-hojas"><button type="button" class="btn" data-gid="1575188691">Estimaciones</button> <button type="button" class="btn ghost" data-gid="606281981">Datos</button> <button type="button" class="btn ghost" data-gid="1459245597">Precio en vivo</button> <button type="button" class="btn ghost" data-gid="882465554">Léeme</button></p>
+<div class="sheet pl"><iframe id="pl-frame" data-src="https://docs.google.com/spreadsheets/d/16TX0S7OLB8HNtAp_a4zZzIB4aX1b_EoemmpncxC7kj8/htmlview?widget=true&amp;headers=false&amp;gid=" title="Mi planilla de Google Sheets" loading="lazy"></iframe></div>
+<p><a class="btn" href="https://docs.google.com/spreadsheets/d/16TX0S7OLB8HNtAp_a4zZzIB4aX1b_EoemmpncxC7kj8/edit" target="_blank" rel="noopener">Abrir en Google Sheets para editar</a> <a class="btn ghost" href="planilla-online.xlsx" download>Descargar la plantilla</a></p>
+<p class="muted">Lo que cambies en Google Sheets aparece aquí al recargar la página (Google puede tardar unos minutos). Si la ves vacía, revisa que en Compartir diga "Cualquier persona con el enlace puede ver".</p></div>
+<script>(()=>{const f=document.getElementById('pl-frame'),bs=[...document.querySelectorAll('.pl-hojas [data-gid]')];
+const ver=(g)=>{f.src=f.dataset.src+g;bs.forEach(b=>b.className='btn'+(b.dataset.gid===g?'':' ghost'));};
+bs.forEach(b=>b.addEventListener('click',()=>ver(b.dataset.gid)));ver(bs[0].dataset.gid);})();</script>
 </section>
 
 <section id="simulador" class="tab tools" data-tab><div class="head"><h2>Simulador de inversión mensual</h2><p>¿Cuánto tendrías hoy si hubieras invertido un monto fijo cada mes? Compra al cierre de cada mes y se valora al último precio.</p></div>
@@ -675,7 +687,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 <p><b>Índice de riesgo (0 a 100):</b> la mitad es el movimiento de los últimos 6 meses (50% o más, hacia arriba o abajo, cuenta como máximo) y la otra mitad el desacuerdo de los analistas (si la mitad o más no recomienda comprar, cuenta como máximo).</p>
 <p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre 18 dic 2026); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com (18 dic 2026); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>
 
-<footer class="foot">Actualizado el 20 de diciembre de 2026 · Información educativa, no es asesoría financiera.</footer>
+<footer class="foot">Actualizado el 21 de diciembre de 2026 · Información educativa, no es asesoría financiera.</footer>
 </main>
 <script>
 window.rxFav=()=>{try{return JSON.parse(localStorage.getItem('radar-favoritas'))||[]}catch(e){return []}};
