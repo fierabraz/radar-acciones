@@ -141,3 +141,4 @@ table.pl-t tr.pl-sp td{border:0;padding:6px}table.pl-t tbody tr:not(.pl-h1):not(
 .es-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(17,24,39,.12);padding:8px 10px;font-size:12px;line-height:1.5;min-width:170px;z-index:2}
 .es-tip b{display:block;font-size:13px;margin-bottom:2px}
 .es-mini{display:grid;gap:16px;margin-top:16px}@media (min-width:900px){.es-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+table.pl-t td.ed{background:#fce4cc;color:#1d4ed8;font-weight:600}table.pl-t tbody tr:hover td.ed{background:#fbd5ae}table.pl-t tr.pl-nota td{white-space:normal;max-width:none;border:0;padding:0 14px 6px;color:var(--muted,#6b7280);font-size:14px}.pl-nar{background:#fce4cc;color:#1d4ed8;font-weight:600;padding:1px 6px;border-radius:4px}
