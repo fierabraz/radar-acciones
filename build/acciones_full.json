@@ -40,7 +40,8 @@
    "potencial": "26 de 32 analistas recomiendan compra; su objetivo mediano está muy por encima del precio.",
    "riesgo": "Cayó cerca de 21% en 6 meses; la búsqueda enfrenta competencia de asistentes de IA y procesos antimonopolio.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com"
+   "fuente_precio": "statmuse.com",
+   "cambio_7d_pct": 4.6
   },
   {
    "ticker": "NVDA",
@@ -82,7 +83,8 @@
    "potencial": "Casi unanimidad: 31 analistas recomiendan compra y solo 1 mantener.",
    "riesgo": "Bajó ~13% en el último mes; el gasto masivo en centros de datos de IA presiona márgenes.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com"
+   "fuente_precio": "statmuse.com",
+   "cambio_7d_pct": 2.5
   },
   {
    "ticker": "AMZN",
@@ -103,7 +105,8 @@
    "potencial": "AWS aceleró a 39% de crecimiento anual en el último trimestre.",
    "riesgo": "Planea ~$220.000M de inversión en capital este año, lo que presiona el flujo de caja.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com"
+   "fuente_precio": "statmuse.com",
+   "cambio_7d_pct": 4.5
   },
   {
    "ticker": "TSM",
@@ -145,7 +148,8 @@
    "potencial": "Subió 25% en 6 meses y 14% en el último mes; 34 analistas recomiendan compra.",
    "riesgo": "Gasto elevado en IA y escrutinio regulatorio sobre privacidad y publicidad.",
    "fecha_precio": "2026-12-18",
-   "fuente_precio": "statmuse.com"
+   "fuente_precio": "statmuse.com",
+   "cambio_7d_pct": 3.6
   },
   {
    "ticker": "TSLA",

@@ -1,183 +1,282 @@
-// ---------- Panel de estimaciones ----------
+// ---------- Panel de estimaciones (modelo año a año, estilo TIKR + planilla del curso) ----------
 (async () => {
   const $ = (id) => document.getElementById(id);
-  if (!$('es-sup')) return;
+  if (!$('es-tabla')) return;
   let D;
   try { D = await fetch('estimaciones.json').then((r) => r.json()); } catch (e) { $('es-hoy').textContent = 'No se pudieron cargar los datos.'; return; }
-  const B = D.base, S0 = D.supuestos, ANIOS = S0.anios, N = ANIOS.length;
+  const B = D.base, S0 = D.supuestos, X = D.extra || {}, MESES = D.meses || {}, ANIOS = S0.anios, N = ANIOS.length;
   const T = Object.keys(B);
   const ESC = [['pes', 'Pesimista', '#c4314b'], ['base', 'Base', '#2952cc'], ['opt', 'Optimista', '#12805c']];
-  const CAMPOS = [
-    ['crec_ini', 'Crecimiento de ventas en 2027 (%)', 0.5],
-    ['crec_fin', 'Crecimiento de ventas en 2031 (%)', 0.5],
-    ['margen', 'Margen neto en 2031 (%)', 0.5],
-    ['acciones', 'Cambio anual de acciones (%)', 0.5],
-    ['per', 'PER en 2031 (veces la utilidad)', 1],
-  ];
-  const KEY = 'radar-estimaciones';
+  const IN = {crec: 'Crecimiento de ventas (%)', margen: 'Margen operativo (%)', imp: 'Impuestos (%)', acc: 'Cambio de acciones (%)', payout: 'Dividendos: % de la utilidad', per: 'PER'};
+  const NIV = [['No comprar', 'bad'], ['Esperar', 'mid'], ['Comprar de a poco', 'ok'], ['Comprar', 'ok']];
+  const KEY = 'radar-estimaciones-v2';
   const num = (v, d = 0) => v.toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
   const usd = (v, d = 2) => (v < 0 ? '-$' : '$') + num(Math.abs(v), d);
   const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : '') + num(v, d) + '%';
+  const pp = (v, d = 1) => v == null || !isFinite(v) ? '—' : num(v, d) + '%';
   const mm = (v) => 'US$' + num(v / 1000, 0) + ' mil M';
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const copia = (o) => JSON.parse(JSON.stringify(o));
+  const fechaCorta = (s) => { const [y, m, d] = s.split('-'); return `${+d}-${m}-${y}`; };
 
-  // Estado: supuestos por empresa (+ prob y retorno). Prioridad: enlace compartido > guardado > partida.
-  const partida = () => Object.fromEntries(T.map((t) => [t, {prob: copia(S0.prob), ...copia(S0.empresas[t])}]));
-  let E = partida(), ret = S0.retorno_objetivo, tk = T[0];
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { T.forEach((t) => { if (s.E && s.E[t]) E[t] = {...E[t], ...s.E[t]}; }); ret = s.ret || ret; tk = T.includes(s.tk) ? s.tk : tk; } } catch (e) {}
+  // Supuestos compactos -> año por año (igual que build/estimaciones.py)
+  const expandir = (b, s) => {
+    const lin = (a, z, i) => +(a + (z - a) * i / (N - 1)).toFixed(2);
+    const r = (v) => Array(N).fill(v);
+    return {crec: ANIOS.map((_, i) => lin(s.crec_ini, s.crec_fin, i)),
+      margen: ANIOS.map((_, i) => +(b.margen_ebit + (s.margen_ebit - b.margen_ebit) * (i + 1) / N).toFixed(2)),
+      imp: r(s.impuesto), acc: r(s.acciones), payout: r(s.payout), per: r(s.per)};
+  };
+  const partida = (t) => {
+    const e = {prob: copia(S0.prob), tesis: ''};
+    ESC.forEach(([k]) => { e[k] = {x: expandir(B[t], S0.empresas[t][k]), nota: S0.empresas[t][k].nota || ''}; });
+    return e;
+  };
+  let E = Object.fromEntries(T.map((t) => [t, partida(t)])), ret = S0.retorno_objetivo, tk = T[0], esc = 'base';
+  const valido = (e) => e && ESC.every(([k]) => e[k] && e[k].x && Object.keys(IN).every((c) => Array.isArray(e[k].x[c]) && e[k].x[c].length === N));
+  const cargar = (s) => { if (!s) return; T.forEach((t) => { if (s.E && valido(s.E[t])) E[t] = s.E[t]; }); ret = s.ret || ret; tk = T.includes(s.tk) ? s.tk : tk; };
+  try { cargar(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   const q = new URLSearchParams(location.search).get('e');
-  if (q) { try { const s = JSON.parse(decodeURIComponent(escape(atob(q)))); T.forEach((t) => { if (s.E && s.E[t]) E[t] = {...E[t], ...s.E[t]}; }); ret = s.ret || ret; tk = T.includes(s.tk) ? s.tk : tk; } catch (e) {} }
+  if (q) { try { cargar(JSON.parse(decodeURIComponent(escape(atob(q))))); } catch (e) {} }
   const guardar = () => localStorage.setItem(KEY, JSON.stringify({E, ret, tk}));
 
-  // Misma cuenta que build/estimaciones.py
-  const proyectar = (b, s) => {
-    let v = b.ventas_udm, a = b.acciones_mill; const m0 = b.margen_neto_normal, out = [];
+  // ---------- cálculo ----------
+  const proyectar = (b, x) => {
+    let v = b.ventas_udm, a = b.acciones_mill, dac = 0; const out = [];
     ANIOS.forEach((y, i) => {
-      const g = s.crec_ini + (s.crec_fin - s.crec_ini) * (i / (N - 1));
-      const mg = m0 + (s.margen - m0) * ((i + 1) / N);
-      v *= 1 + g / 100; a *= 1 + s.acciones / 100;
-      const u = v * mg / 100;
-      out.push({anio: y, crec: g, ventas: v, margen: mg, utilidad: u, acciones: a, bpa: u / a, precio: (u * s.per + b.caja_neta) / a});
+      v *= 1 + x.crec[i] / 100; a *= 1 + x.acc[i] / 100;
+      const ebit = v * x.margen[i] / 100, u = ebit * (1 - x.imp[i] / 100), bpa = u / a, dps = bpa * x.payout[i] / 100;
+      dac += dps;
+      const precio = (u * x.per[i] + b.caja_neta) / a, tot = (precio + dac) / b.precio;
+      out.push({anio: y, ventas: v, crec: x.crec[i], ebit, margen: x.margen[i], imp: x.imp[i], utilidad: u, acciones: a, acc: x.acc[i], bpa, dps, payout: x.payout[i],
+        per: x.per[i], precio, div_acum: dac, total: (tot - 1) * 100, irr: tot > 0 ? (Math.pow(tot, 1 / (i + 1)) - 1) * 100 : -100});
     });
     return out;
   };
   const resumen = (t) => {
     const b = B[t], e = E[t], r = {};
-    ESC.forEach(([k]) => { const p = proyectar(b, e[k]); r[k] = {filas: p, precio: p[N - 1].precio}; });
+    ESC.forEach(([k]) => { const f = proyectar(b, e[k].x); r[k] = {filas: f, precio: f[N - 1].precio, div: f[N - 1].div_acum}; });
     const w = ESC.reduce((s, [k]) => s + (+e.prob[k] || 0), 0) || 1;
-    r.pond = {precio: ESC.reduce((s, [k]) => s + r[k].precio * (+e.prob[k] || 0), 0) / w};
+    r.pond = {precio: ESC.reduce((s, [k]) => s + r[k].precio * (+e.prob[k] || 0), 0) / w, div: ESC.reduce((s, [k]) => s + r[k].div * (+e.prob[k] || 0), 0) / w};
     [...ESC.map(([k]) => k), 'pond'].forEach((k) => {
-      const p = r[k].precio;
-      r[k].ret = p > 0 ? (Math.pow(p / b.precio, 1 / N) - 1) * 100 : -100;
-      r[k].compra = p / Math.pow(1 + ret / 100, N);
+      const v = r[k].precio + r[k].div;
+      r[k].total = (v / b.precio - 1) * 100;
+      r[k].ret = v > 0 ? (Math.pow(v / b.precio, 1 / N) - 1) * 100 : -100;
+      r[k].compra = v / Math.pow(1 + ret / 100, N);
     });
     return r;
   };
+  const alertas = (t) => {
+    const b = B[t], x = X[t] || {}, out = [], hoy = new Date(), semana = new Date(hoy - 7 * 864e5).toISOString().slice(0, 10);
+    (x.noticias || []).filter((n) => n.impacto === 'negativo' && n.fecha >= semana).forEach((n) => out.push({txt: `Noticia negativa (${fechaCorta(n.fecha)}): ${n.titulo}`, url: n.url, fuente: n.fuente}));
+    if (b.cambio_7d_pct != null && b.cambio_7d_pct <= -5) out.push({txt: `Cayó ${num(-b.cambio_7d_pct, 1)}% en la última semana.`});
+    const rs = x.resultados;
+    if (rs && rs.fecha) { const dias = Math.ceil((new Date(rs.fecha + 'T12:00:00') - hoy) / 864e5); if (dias >= 0 && dias <= 7) out.push({txt: `Presenta resultados (${rs.periodo}) el ${fechaCorta(rs.fecha)}: el precio puede moverse fuerte.`}); }
+    return out;
+  };
+  const senal = (t, r) => {
+    const v = r.pond.ret, base = v >= ret ? 3 : v >= ret - 5 ? 2 : v >= 0 ? 1 : 0, al = alertas(t);
+    return {nivel: Math.max(0, base - (al.length ? 1 : 0)), base, al};
+  };
 
-  // Selector
+  // ---------- pintar ----------
   T.forEach((t) => $('es-tk').add(new Option(`${t} · ${B[t].empresa}`, t)));
   $('es-tk').value = tk; $('es-ret').value = ret;
+  const item = (l, v, s, cls) => { const d = el('div', 'item'); d.append(el('span', 'l', l), el('span', 'v' + (cls ? ' ' + cls : ''), v)); if (s) d.append(el('small', 'muted', s)); return d; };
 
   const pintarHoy = () => {
-    const b = B[tk], f = b.fecha_precio.split('-');
-    const it = (l, v, s) => { const d = el('div', 'item'); d.append(el('span', 'l', l), el('span', 'v', v)); if (s) d.append(el('small', 'muted', s)); return d; };
-    $('es-hoy').replaceChildren(
-      it('Precio de hoy', usd(b.precio), `cierre ${f[2]}-${f[1]}-${f[0]}`),
-      it('PER actual', num(b.per_actual, 1) + 'x', 'precio ÷ utilidad por acción'),
-      it('Ventas últimos 12 meses', mm(b.ventas_udm), `crecieron ${pct(b.crec_ultimo_anio)} en ${b.ultimo_anio}` + (b.crec_3a != null ? `, ${pct(b.crec_3a)} al año en 3 años` : '')),
-      it('Margen neto normal', num(b.margen_neto_normal, 1) + '%', `real últimos 12 meses: ${num(b.margen_neto_udm, 1)}%`),
-      it('Acciones', num(b.acciones_mill, 0) + ' M', b.caja_neta >= 0 ? `caja neta ${mm(b.caja_neta)}` : `deuda neta ${mm(-b.caja_neta)}`),
-      it('Objetivo analistas (1 año)', usd(b.objetivo_analistas), 'mediana de Wall Street'),
-    );
+    const b = B[tk], c = (X[tk] || {}).curso;
+    const its = [
+      item('Precio de hoy', usd(b.precio), `cierre ${fechaCorta(b.fecha_precio)}` + (b.cambio_7d_pct != null ? ` · ${pct(b.cambio_7d_pct)} en la semana` : '')),
+      item('PER actual', num(b.per_actual, 1) + 'x', 'precio ÷ utilidad por acción (12 meses)'),
+      item('Ventas últimos 12 meses', mm(b.ventas_udm), `${pct(b.crec_ultimo_anio)} en ${b.ultimo_anio}; ${pct(b.crec_hist)} al año desde ${b.primer_anio}`),
+      item('Margen operativo', pp(b.margen_ebit), `promedio ${b.primer_anio}–${b.ultimo_anio}: ${pp(b.margen_ebit_hist)}`),
+      item('Acciones', num(b.acciones_mill, 0) + ' M', b.caja_neta >= 0 ? `caja neta ${mm(b.caja_neta)}` : `deuda neta ${mm(-b.caja_neta)}`),
+      item('Objetivo analistas (1 año)', usd(b.objetivo_analistas), 'mediana de Wall Street'),
+    ];
+    if (c) its.push(item('Tu planilla del curso: comprar bajo', usd(c.precio_compra_15, 0), `${c.multiplo} ${c.multiplo_objetivo}x · justo 2031 ${usd(c.precio_justo['2031'], 0)} (${fechaCorta(c.fecha)})`));
+    $('es-hoy').replaceChildren(...its);
     $('es-origen').textContent = (S0.empresas[tk].origen || '') + ' ' + (b.corte_udm || '');
   };
 
-  const pintarSup = () => {
-    const e = E[tk], tb = $('es-sup'); tb.replaceChildren();
-    const hr = el('tr'); hr.append(el('th', null, ''));
-    ESC.forEach(([, n, c]) => { const th = el('th', null, n); th.style.color = c; hr.append(th); });
-    const th = el('thead'); th.append(hr); tb.append(th);
+  const pintarVeredicto = (r) => {
+    const b = B[tk], s = senal(tk, r), [txt, cls] = NIV[s.nivel];
+    const box = el('div', 'es-v');
+    box.append(el('span', 'pill big ' + cls, txt));
+    const dif = b.precio / r.pond.compra - 1;
+    box.append(el('p', null, `Con tus escenarios ponderados, ${b.empresa} valdría ${usd(r.pond.precio)} en ${ANIOS[N - 1]} (más ${usd(r.pond.div)} en dividendos): ${pct(r.pond.ret)} al año comprando hoy a ${usd(b.precio)}. ` +
+      (dif <= 0 ? `Está ${num(-dif * 100, 0)}% bajo tu precio máximo de compra (${usd(r.pond.compra)}) para ganar ${num(ret)}% al año.` : `Para ganar ${num(ret)}% al año tendrías que comprarla bajo ${usd(r.pond.compra)}: hoy está ${num(dif * 100, 0)}% más cara.`)));
+    if (s.nivel < s.base) box.append(el('p', 'muted', `Sin las alertas de abajo sería "${NIV[s.base][0]}".`));
+    $('es-veredicto').replaceChildren(box);
+    const wrap = el('div', 'es-al');
+    wrap.append(el('h4', null, 'Alertas de la última semana'));
+    if (!s.al.length) wrap.append(el('p', 'muted', 'Sin alertas: no hay noticias negativas registradas, caídas de 5% o más, ni resultados en los próximos 7 días.'));
+    else { const ul = el('ul'); s.al.forEach((a) => { const li = el('li', null, '⚠ ' + a.txt + ' '); if (a.url) { const l = el('a', null, a.fuente || 'ver'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; li.append(l); } ul.append(li); }); wrap.append(ul); }
+    const nt = (X[tk] || {}).noticias || [];
+    if (nt.length) {
+      wrap.append(el('h4', null, 'Noticias recientes'));
+      const ul = el('ul', 'es-nt');
+      nt.forEach((n) => { const li = el('li'); li.append(el('span', 'pill ' + (n.impacto === 'negativo' ? 'bad' : n.impacto === 'positivo' ? 'ok' : ''), n.impacto || 'noticia'), ` ${fechaCorta(n.fecha)}: ${n.titulo} `);
+        const l = el('a', null, n.fuente); l.href = n.url; l.target = '_blank'; l.rel = 'noopener'; li.append(l); ul.append(li); });
+      wrap.append(ul);
+    }
+    $('es-alertas').replaceChildren(wrap);
+  };
+
+  const pintarResumen = (r) => {
+    const b = B[tk], t = $('es-resumen'); t.replaceChildren();
+    const h = el('tr'); h.append(el('th', null, ''), el('th', null, `Último año (${b.ultimo_anio})`), el('th', null, `Histórico ${b.primer_anio}–${b.ultimo_anio}`));
+    ESC.forEach(([, n, c]) => { const th = el('th', null, n); th.style.color = c; h.append(th); }); h.append(el('th', null, 'Ponderado'));
+    const th = el('thead'); th.append(h); t.append(th);
     const body = el('tbody');
-    const fila = (lab, get, set, step, ancho) => {
-      const tr = el('tr'); tr.append(el('td', null, lab));
-      ESC.forEach(([k]) => {
-        const td = el('td'), i = el('input'); i.type = 'number'; i.step = step; i.value = get(k); i.style.width = ancho || '6.5em';
-        i.addEventListener('input', () => { const v = parseFloat(i.value); if (isFinite(v)) { set(k, v); guardar(); calcular(); } });
-        td.append(i); tr.append(td);
-      });
+    const cagr = (a, z) => a > 0 && z > 0 ? (Math.pow(z / a, 1 / N) - 1) * 100 : null;
+    const bpa0 = (k) => b.ebit_udm * (1 - E[tk][k].x.imp[0] / 100) / b.acciones_mill;
+    const fila = (lab, h1, h2, fn, pond, cls) => {
+      const tr = el('tr'); tr.append(el('td', null, lab), el('td', null, h1), el('td', null, h2));
+      ESC.forEach(([k]) => tr.append(el('td', cls ? cls(k) : '', fn(k))));
+      tr.append(el('td', pond && cls ? cls('pond') : '', pond ? pond() : ''));
       body.append(tr);
     };
-    fila('Probabilidad (%)', (k) => e.prob[k], (k, v) => { e.prob[k] = v; }, 5);
-    CAMPOS.forEach(([c, lab, st]) => fila(lab, (k) => e[k][c], (k, v) => { e[k][c] = v; }, st));
-    const tr = el('tr'); tr.append(el('td', null, 'Por qué lo crees'));
-    ESC.forEach(([k]) => { const td = el('td'), a = el('textarea'); a.rows = 3; a.value = e[k].nota || ''; a.style.width = '100%'; a.style.minWidth = '12em';
-      a.addEventListener('input', () => { e[k].nota = a.value; guardar(); }); td.append(a); tr.append(td); });
-    body.append(tr); tb.append(body);
+    const f = (k) => r[k].filas[N - 1];
+    fila('Crecimiento de ventas (al año)', pct(b.crec_ultimo_anio), pct(b.crec_hist), (k) => pct(cagr(b.ventas_udm, f(k).ventas)));
+    fila('Margen operativo', pp(b.margen_ebit_ultimo_anio), pp(b.margen_ebit_hist) + ' prom.', (k) => pp(f(k).margen) + ` en ${ANIOS[N - 1]}`);
+    fila('Crecimiento utilidad por acción (al año)', pct(b.crec_bpa_ultimo_anio), pct(b.crec_bpa_hist), (k) => pct(cagr(bpa0(k), f(k).bpa)));
+    fila('PER', num(b.per_actual, 1) + 'x hoy', '—', (k) => num(f(k).per, 1) + `x (${pct(cagr(b.per_actual, f(k).per))} al año)`);
+    fila(`Precio objetivo ${ANIOS[N - 1]}`, '—', '—', (k) => usd(r[k].precio), () => usd(r.pond.precio));
+    fila('Dividendos acumulados', '—', '—', (k) => usd(r[k].div), () => usd(r.pond.div));
+    fila('Retorno total', '—', '—', (k) => pct(r[k].total), () => pct(r.pond.total));
+    fila('Retorno anual', '—', '—', (k) => pct(r[k].ret), () => pct(r.pond.ret), (k) => r[k].ret >= ret ? 'ok' : r[k].ret < 0 ? 'bad' : '');
+    fila(`Precio máximo de compra (para ${num(ret)}% al año)`, '—', '—', (k) => usd(r[k].compra), () => usd(r.pond.compra), (k) => B[tk].precio <= r[k].compra ? 'ok' : 'bad');
+    t.append(body);
   };
 
   const svgNS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at) => { const n = document.createElementNS(svgNS, tag); Object.entries(at).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
   const pintarGrafico = (r) => {
-    const b = B[tk], W = 700, H = 300, ml = 64, mr = 128, mt = 14, mb = 34;
-    const xs = ['hoy', ...ANIOS];
-    const series = ESC.map(([k, n, c]) => ({k, n, c, v: [b.precio, ...r[k].filas.map((f) => f.precio)]}));
-    const all = series.flatMap((s) => s.v).concat([b.precio, r.pond.precio]);
+    const b = B[tk], W = 720, H = 300, ml = 62, mr = 130, mt = 14, mb = 30;
+    const hist = (MESES[tk] || []).map(([m, c]) => [+m.slice(0, 4) + (+m.slice(5) - 0.5) / 12, c]);
+    const [fy, fm] = b.fecha_precio.split('-').map(Number), x0 = fy + (fm - 1 + 0.6) / 12;
+    hist.push([x0, b.precio]);
+    const xs0 = hist[0][0], xs1 = ANIOS[N - 1] + 1;
+    const pts = (k) => [[x0, b.precio], ...r[k].filas.map((f, i) => [ANIOS[i] + 1, f.precio])];
+    const all = [...hist.map((p) => p[1]), ...ESC.flatMap(([k]) => pts(k).map((p) => p[1])), r.pond.compra];
     const lo = Math.min(0, ...all), hi = Math.max(...all) * 1.08;
-    const x = (i) => ml + i * (W - ml - mr) / (xs.length - 1), y = (v) => H - mb - (v - lo) / (hi - lo) * (H - mt - mb);
-    const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `Precio implícito por escenario de ${tk}`, 'font-size': 11, 'font-family': 'inherit'});
+    const x = (v) => ml + (v - xs0) / (xs1 - xs0) * (W - ml - mr), y = (v) => H - mb - (v - lo) / (hi - lo) * (H - mt - mb);
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `Precio histórico y proyectado de ${tk}`, 'font-size': 11, 'font-family': 'inherit'});
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: '#e6e9f0'})); const t = sv('text', {x: ml - 8, y: y(v) + 4, 'text-anchor': 'end', fill: '#6b7280'}); t.textContent = usd(v, 0); svg.append(t); }
-    xs.forEach((l, i) => { const t = sv('text', {x: x(i), y: H - mb + 18, 'text-anchor': 'middle', fill: '#6b7280'}); t.textContent = l; svg.append(t); });
-    svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(b.precio), y2: y(b.precio), stroke: '#9ca3af', 'stroke-dasharray': '4 4'}));
-    const comp = r.pond.compra;
-    svg.append(sv('line', {x1: ml, x2: W - mr, y1: y(comp), y2: y(comp), stroke: '#c27c0e', 'stroke-dasharray': '2 3'}));
+    for (let a = Math.ceil(xs0); a <= xs1; a++) { const t = sv('text', {x: x(a), y: H - mb + 18, 'text-anchor': 'middle', fill: '#6b7280'}); t.textContent = 'dic ' + String(a - 1).slice(2); svg.append(t); svg.append(sv('line', {x1: x(a), x2: x(a), y1: H - mb, y2: H - mb + 4, stroke: '#9ca3af'})); }
+    const lo_ = pts('pes'), hi_ = pts('opt');
+    svg.append(sv('polygon', {points: [...hi_, ...lo_.slice().reverse()].map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: '#2952cc', 'fill-opacity': 0.08}));
+    svg.append(sv('line', {x1: x(x0), x2: W - mr, y1: y(r.pond.compra), y2: y(r.pond.compra), stroke: '#c27c0e', 'stroke-dasharray': '3 3'}));
+    svg.append(sv('polyline', {points: hist.map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: 'none', stroke: '#6b7280', 'stroke-width': 2}));
     const labs = [];
-    series.forEach((s) => {
-      svg.append(sv('polyline', {points: s.v.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: s.c, 'stroke-width': 2.5}));
-      labs.push({y: y(s.v[s.v.length - 1]), t: `${s.n} ${usd(s.v[s.v.length - 1], 0)}`, c: s.c});
+    ESC.forEach(([k, n, c]) => {
+      const p = pts(k);
+      svg.append(sv('polyline', {points: p.map(([a, v]) => `${x(a)},${y(v)}`).join(' '), fill: 'none', stroke: c, 'stroke-width': k === 'base' ? 2.5 : 1.5, 'stroke-dasharray': k === 'base' ? '' : '5 4'}));
+      labs.push({y: y(p[N][1]), t: `${n} ${usd(p[N][1], 0)}`, c});
     });
-    labs.sort((a, b2) => a.y - b2.y).forEach((l, i, a) => { if (i && l.y - a[i - 1].y < 14) l.y = a[i - 1].y + 14; const t = sv('text', {x: W - mr + 6, y: l.y + 4, fill: l.c, 'font-weight': 600}); t.textContent = l.t; svg.append(t); });
+    labs.push({y: y(r.pond.compra), t: `Comprar bajo ${usd(r.pond.compra, 0)}`, c: '#c27c0e'});
+    labs.sort((a, c) => a.y - c.y).forEach((l, i, a) => { if (i && l.y - a[i - 1].y < 14) l.y = a[i - 1].y + 14; const t = sv('text', {x: W - mr + 6, y: l.y + 4, fill: l.c, 'font-weight': 600}); t.textContent = l.t; svg.append(t); });
+    svg.append(sv('circle', {cx: x(x0), cy: y(b.precio), r: 4, fill: '#111827'}));
     $('es-chart').replaceChildren(svg);
-    $('es-leg').textContent = `Líneas: precio que tendría ${tk} cada año con el PER de cada escenario. Gris punteado: precio de hoy (${usd(b.precio)}). Naranjo punteado: precio máximo de compra para ganar ${num(ret)}% al año con el escenario ponderado (${usd(comp)}).`;
+    const m0 = (MESES[tk] || [])[0];
+    $('es-leg').textContent = `Gris: precio mensual real${m0 ? ' desde ' + m0[0] : ''} y punto negro hoy (${usd(b.precio)}). Líneas de color: precio objetivo de cada año según tus escenarios; la franja va del pesimista al optimista. Naranjo punteado: precio máximo de compra para ganar ${num(ret)}% al año (ponderado).`;
   };
 
-  const pintarTabla = (r) => {
-    const k = $('es-ver').value, f = r[k].filas, t = $('es-tabla'); t.replaceChildren();
-    const hr = el('tr'); hr.append(el('th', null, '')); ANIOS.forEach((y) => hr.append(el('th', null, y)));
+  const pintarTabs = () => {
+    $('es-esc').replaceChildren(...ESC.map(([k, n, c]) => { const bt = el('button', 'btn' + (k === esc ? '' : ' ghost'), n); bt.type = 'button';
+      if (k === esc) { bt.style.background = c; bt.style.borderColor = c; } else bt.style.color = c;
+      bt.addEventListener('click', () => { esc = k; pintarTabs(); pintarTabla(); }); return bt; }));
+    $('es-prob').value = E[tk].prob[esc]; $('es-nota').value = E[tk][esc].nota || '';
+  };
+
+  const pintarTabla = () => {
+    const b = B[tk], e = E[tk][esc], f = proyectar(b, e.x), H = b.historico, t = $('es-tabla'); t.replaceChildren();
+    const hr = el('tr'); hr.append(el('th', null, 'Millones de US$'));
+    H.forEach((h) => hr.append(el('th', 'es-h', h.anio === 'UDM' ? '12 meses' : h.anio + 'A'))); ANIOS.forEach((y) => hr.append(el('th', null, y + 'E')));
     const th = el('thead'); th.append(hr); t.append(th);
     const body = el('tbody');
-    [['Crecimiento de ventas', (x) => pct(x.crec)], ['Ventas', (x) => mm(x.ventas)], ['Margen neto', (x) => num(x.margen, 1) + '%'], ['Utilidad neta', (x) => mm(x.utilidad)],
-      ['Acciones (millones)', (x) => num(x.acciones, 0)], ['Utilidad por acción', (x) => usd(x.bpa)], ['Precio con ese PER', (x) => usd(x.precio)]]
-      .forEach(([l, fn]) => { const tr = el('tr'); tr.append(el('td', null, l)); f.forEach((x) => tr.append(el('td', null, fn(x)))); body.append(tr); });
+    const fila = (lab, hv, pv, key, cls) => {
+      const tr = el('tr', cls || ''), td0 = el('td', null, lab);
+      if (key) { const bt = el('button', 'es-lin', '↘'); bt.type = 'button'; bt.title = 'Rellenar en línea recta del primer al último año';
+        bt.addEventListener('click', () => { const a = e.x[key]; for (let i = 1; i < N - 1; i++) a[i] = +(a[0] + (a[N - 1] - a[0]) * i / (N - 1)).toFixed(2); guardar(); calcular(); });
+        td0.append(' ', bt); }
+      tr.append(td0);
+      H.forEach((h, i) => tr.append(el('td', 'es-h', hv(h, i))));
+      f.forEach((p, i) => {
+        if (!key) { tr.append(el('td', null, pv(p, i))); return; }
+        const td = el('td'), inp = el('input', 'es-in'); inp.type = 'number'; inp.step = key === 'per' ? 0.5 : 0.1; inp.value = e.x[key][i];
+        inp.addEventListener('change', () => { const v = parseFloat(inp.value); if (isFinite(v)) { e.x[key][i] = v; guardar(); calcular(); } });
+        td.append(inp); tr.append(td);
+      });
+      body.append(tr);
+    };
+    const hn = (k) => (h) => h[k] == null ? '—' : num(h[k], 0);
+    const yoy = (k) => (h, i) => i && H[i - 1][k] && h[k] && h.anio !== 'UDM' ? pct((h[k] / H[i - 1][k] - 1) * 100) : '';
+    const bpaHoy = b.ebit_udm * (1 - e.x.imp[0] / 100) / b.acciones_mill;
+    fila('Ventas', hn('ventas'), (p) => num(p.ventas, 0), null, 'es-b');
+    fila(IN.crec, yoy('ventas'), null, 'crec');
+    fila('Resultado operativo', hn('ebit'), (p) => num(p.ebit, 0), null, 'es-b');
+    fila(IN.margen, (h) => pp(h.ebit / h.ventas * 100), null, 'margen');
+    fila(IN.imp, (h) => pp(h.imp), null, 'imp');
+    fila('Utilidad neta', hn('neta'), (p) => num(p.utilidad, 0), null, 'es-b');
+    fila('Margen neto', (h) => pp(h.neta / h.ventas * 100), (p) => pp(p.utilidad / p.ventas * 100));
+    fila('Acciones (millones)', (h) => h.acciones ? num(h.acciones, 0) : '—', (p) => num(p.acciones, 0));
+    fila(IN.acc, (h, i) => i && H[i - 1].acciones && h.anio !== 'UDM' ? pct((h.acciones / H[i - 1].acciones - 1) * 100) : '', null, 'acc');
+    fila('Utilidad por acción (US$)', (h) => h.bpa ? num(h.bpa, 2) : '—', (p) => num(p.bpa, 2), null, 'es-b');
+    fila('Crecimiento utilidad por acción', yoy('bpa'), (p, i) => pct((p.bpa / (i ? f[i - 1].bpa : bpaHoy) - 1) * 100));
+    fila('Dividendo por acción (US$)', (h) => num(h.dps || 0, 2), (p) => num(p.dps, 2));
+    fila(IN.payout, (h) => pp(h.payout || 0), null, 'payout');
+    fila(IN.per, (h) => h.anio === 'UDM' ? num(b.per_actual, 1) + ' hoy' : '', null, 'per');
+    fila('Precio objetivo (US$)', () => '', (p) => usd(p.precio), null, 'es-y');
+    fila('Dividendos acumulados (US$)', () => '', (p) => usd(p.div_acum), null, 'es-y');
+    fila('Retorno total', () => '', (p) => pct(p.total), null, 'es-y');
+    fila('Retorno anual', () => '', (p) => pct(p.irr), null, 'es-y');
     t.append(body);
   };
 
   const pintarComp = () => {
     const t = $('es-comp'); t.replaceChildren();
-    const hr = el('tr'); ['Empresa', 'Precio hoy', 'Precio 2031 ponderado', 'Retorno anual', `Precio máx. para ${num(ret)}%`, 'Hoy vs. ese máximo'].forEach((h) => hr.append(el('th', null, h)));
+    const hr = el('tr'); ['Empresa', 'Precio hoy', 'Precio 2031 ponderado', 'Retorno anual', `Precio máx. para ${num(ret)}%`, 'Señal'].forEach((h) => hr.append(el('th', null, h)));
     const th = el('thead'); th.append(hr); t.append(th);
     const body = el('tbody');
-    T.map((x) => [x, resumen(x)]).sort((a, b) => b[1].pond.ret - a[1].pond.ret).forEach(([x, r]) => {
-      const tr = el('tr'), d = B[x].precio / r.pond.compra - 1;
+    T.map((x) => [x, resumen(x)]).sort((a, c) => c[1].pond.ret - a[1].pond.ret).forEach(([x, r]) => {
+      const s = senal(x, r), [txt, cls] = NIV[s.nivel], tr = el('tr'), td = el('td');
+      td.append(el('span', 'pill ' + cls, txt)); if (s.al.length) td.append(el('small', 'muted', ` ⚠ ${s.al.length} alerta${s.al.length > 1 ? 's' : ''}`));
       tr.append(el('td', null, `${x} · ${B[x].empresa}`), el('td', null, usd(B[x].precio)), el('td', null, usd(r.pond.precio)),
-        el('td', r.pond.ret >= ret ? 'ok' : r.pond.ret < 0 ? 'bad' : '', pct(r.pond.ret)), el('td', null, usd(r.pond.compra)),
-        el('td', d <= 0 ? 'ok' : 'bad', d <= 0 ? `${num(-d * 100, 0)}% más barata` : `${num(d * 100, 0)}% más cara`));
+        el('td', r.pond.ret >= ret ? 'ok' : r.pond.ret < 0 ? 'bad' : '', pct(r.pond.ret)), el('td', null, usd(r.pond.compra)), td);
       body.append(tr);
     });
     t.append(body);
   };
 
   const calcular = () => {
-    const r = resumen(tk), b = B[tk];
-    $('es-rt').textContent = `Resultado para ${B[tk].empresa} en 2031`;
-    const box = (l, k, c) => { const d = el('div', 'item'); d.append(el('span', 'l', l)); const v = el('span', 'v big', usd(r[k].precio)); if (c) v.style.color = c; d.append(v);
-      d.append(el('small', r[k].ret >= ret ? 'ok' : r[k].ret < 0 ? 'bad' : 'muted', `${pct(r[k].ret)} al año · comprar bajo ${usd(r[k].compra)}`)); return d; };
-    const dif = b.precio / r.pond.compra - 1;
-    const v = el('p', 'warn');
-    v.textContent = `Con tus probabilidades, ${tk} valdría ${usd(r.pond.precio)} en 2031: ${pct(r.pond.ret)} al año comprando hoy a ${usd(b.precio)}. ` +
-      (dif <= 0 ? `Está ${num(-dif * 100, 0)}% bajo tu precio máximo de compra (${usd(r.pond.compra)}) para ganar ${num(ret)}% al año.` :
-        `Para ganar ${num(ret)}% al año tendrías que comprarla bajo ${usd(r.pond.compra)} (hoy está ${num(dif * 100, 0)}% más cara).`);
-    $('es-res').replaceChildren(...ESC.map(([k, n, c]) => box(n, k, c)), box('Ponderado', 'pond'), v);
-    pintarGrafico(r); pintarTabla(r); pintarComp();
+    const r = resumen(tk);
+    $('es-rt').textContent = `Resumen de valoración de ${B[tk].empresa} (${ANIOS[0]}–${ANIOS[N - 1]})`;
+    pintarVeredicto(r); pintarResumen(r); pintarGrafico(r); pintarTabla(); pintarComp();
   };
+  const todo = () => { pintarHoy(); pintarTabs(); $('es-tesis').value = E[tk].tesis || ''; calcular(); };
 
-  $('es-tk').addEventListener('change', () => { tk = $('es-tk').value; guardar(); pintarHoy(); pintarSup(); calcular(); });
+  $('es-tk').addEventListener('change', () => { tk = $('es-tk').value; guardar(); todo(); });
   $('es-ret').addEventListener('input', () => { const v = parseFloat($('es-ret').value); if (isFinite(v) && v > 0) { ret = v; guardar(); calcular(); } });
-  $('es-ver').addEventListener('change', calcular);
+  $('es-prob').addEventListener('input', () => { const v = parseFloat($('es-prob').value); if (isFinite(v) && v >= 0) { E[tk].prob[esc] = v; guardar(); calcular(); } });
+  $('es-nota').addEventListener('input', () => { E[tk][esc].nota = $('es-nota').value; guardar(); });
+  $('es-tesis').addEventListener('input', () => { E[tk].tesis = $('es-tesis').value; guardar(); });
   const msg = (t) => { $('es-msg').textContent = t; setTimeout(() => { $('es-msg').textContent = ''; }, 4000); };
-  $('es-reset').addEventListener('click', () => { E[tk] = partida()[tk]; guardar(); pintarSup(); calcular(); msg(`Supuestos de ${tk} restablecidos.`); });
+  $('es-reset').addEventListener('click', () => { const tesis = E[tk].tesis; E[tk] = partida(tk); E[tk].tesis = tesis; guardar(); todo(); msg(`Supuestos de ${tk} restablecidos.`); });
   $('es-link').addEventListener('click', async () => {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify({E, ret, tk}))));
     const url = location.origin + location.pathname + '?e=' + encodeURIComponent(code) + '#estimaciones';
     try { await navigator.clipboard.writeText(url); msg('Enlace copiado: quien lo abra verá tus estimaciones.'); } catch (e) { prompt('Copia este enlace:', url); }
   });
   $('es-csv').addEventListener('click', () => {
-    const rows = [['ticker', 'escenario', 'prob', ...CAMPOS.map(([c]) => c), 'precio_2031', 'retorno_anual_pct', 'precio_max_compra', 'nota']];
-    T.forEach((t) => { const r = resumen(t); ESC.forEach(([k, n]) => rows.push([t, n, E[t].prob[k], ...CAMPOS.map(([c]) => E[t][k][c]), r[k].precio.toFixed(2), r[k].ret.toFixed(1), r[k].compra.toFixed(2), E[t][k].nota || ''])); });
+    const rows = [['ticker', 'escenario', 'prob', 'anio', ...Object.keys(IN), 'ventas', 'utilidad', 'bpa', 'precio_objetivo', 'div_acum', 'retorno_anual', 'nota']];
+    T.forEach((t) => ESC.forEach(([k, n]) => proyectar(B[t], E[t][k].x).forEach((p, i) => rows.push([t, n, E[t].prob[k], p.anio, ...Object.keys(IN).map((c) => E[t][k].x[c][i]),
+      p.ventas.toFixed(0), p.utilidad.toFixed(0), p.bpa.toFixed(2), p.precio.toFixed(2), p.div_acum.toFixed(2), p.irr.toFixed(1), i ? '' : E[t][k].nota || '']))));
     const csv = rows.map((r) => r.map((v) => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
     const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv'})); a.download = 'mis-estimaciones.csv'; a.click();
   });
 
-  pintarHoy(); pintarSup(); calcular();
+  todo();
   if (q) { location.hash = '#estimaciones'; guardar(); }
 })();

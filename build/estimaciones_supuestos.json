@@ -1,32 +1,32 @@
 {
-  "nota": "Supuestos de partida del panel de estimaciones (2027-2031). Son a mano: los de META salen de la planilla de Oscar (25 nov 2026); los demás son un punto de partida de Claude para que Oscar los cambie. crec_ini = crecimiento de ventas en 2027 (%), crec_fin = en 2031 (%), entre medio baja en línea recta; margen = margen neto en 2031 (%), parte del margen normal de hoy y llega ahí en línea recta; acciones = cambio anual de acciones (%; negativo = recompras); per = PER al que valoras la utilidad de 2031.",
+  "nota": "Supuestos de partida del panel de estimaciones (2027-2031), a mano. Los de META salen de la planilla del curso de Oscar (25 nov 2026); los demás son un punto de partida de Claude para que Oscar los cambie. Cada escenario: crec_ini / crec_fin = crecimiento de ventas en 2027 y 2031 (%), entre medio en línea recta; margen_ebit = margen operativo en 2031 (%), parte del de hoy en línea recta; impuesto = % de impuestos sobre la utilidad antes de impuestos; acciones = cambio anual de acciones (%; negativo = recompras); payout = % de la utilidad que paga en dividendos; per = PER al que valoras la utilidad de cada año. En el sitio se pueden cambiar año por año.",
   "anios": [2027, 2028, 2029, 2030, 2031],
   "retorno_objetivo": 15,
   "prob": {"pes": 25, "base": 50, "opt": 25},
   "empresas": {
     "META": {
-      "origen": "Base = tu planilla del 25 nov 2026 (ventas +22% frenando a +16%, margen neto ~29%, acciones +2% al año por la ampliación de capital, PER 25).",
-      "pes":  {"crec_ini": 12, "crec_fin": 6,  "margen": 24, "acciones": 2,  "per": 18, "nota": "La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos."},
-      "base": {"crec_ini": 22, "crec_fin": 16, "margen": 29, "acciones": 2,  "per": 25, "nota": "Supuestos de tu planilla del curso."},
-      "opt":  {"crec_ini": 26, "crec_fin": 20, "margen": 33, "acciones": 1,  "per": 28, "nota": "La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera."}
+      "origen": "Base = tu planilla del curso del 25 nov 2026 (ventas +22% frenando a +16%, margen operativo 34–35%, impuestos 16%, acciones +2% al año por la ampliación de capital, PER 25).",
+      "pes":  {"crec_ini": 12, "crec_fin": 6,  "margen_ebit": 29, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 18, "nota": "La inversión en IA no se paga: el CapEx sigue alto, el margen baja y el mercado paga menos."},
+      "base": {"crec_ini": 22, "crec_fin": 16, "margen_ebit": 35, "impuesto": 16, "acciones": 2,  "payout": 7, "per": 25, "nota": "Supuestos de tu planilla del curso."},
+      "opt":  {"crec_ini": 26, "crec_fin": 20, "margen_ebit": 39, "impuesto": 16, "acciones": 1,  "payout": 7, "per": 28, "nota": "La IA mejora los anuncios y abre negocios nuevos; el CapEx se modera."}
     },
     "GOOGL": {
-      "origen": "Punto de partida de Claude: ventas crecieron 15% en 2025 y ~17% en los últimos 12 meses.",
-      "pes":  {"crec_ini": 8,  "crec_fin": 5,  "margen": 24, "acciones": 0,  "per": 16, "nota": "Los asistentes de IA le quitan búsquedas y los juicios antimonopolio pesan."},
-      "base": {"crec_ini": 15, "crec_fin": 10, "margen": 28, "acciones": -1, "per": 22, "nota": "Búsqueda resiste y la nube sigue creciendo rápido."},
-      "opt":  {"crec_ini": 20, "crec_fin": 14, "margen": 31, "acciones": -2, "per": 27, "nota": "Gemini y la nube aceleran; vuelven las recompras grandes."}
+      "origen": "Punto de partida de Claude: ventas crecieron 15% en 2025 y ~17% en los últimos 12 meses; margen operativo de 33%.",
+      "pes":  {"crec_ini": 8,  "crec_fin": 5,  "margen_ebit": 29, "impuesto": 17, "acciones": 0,  "payout": 8, "per": 16, "nota": "Los asistentes de IA le quitan búsquedas y los juicios antimonopolio pesan."},
+      "base": {"crec_ini": 15, "crec_fin": 10, "margen_ebit": 34, "impuesto": 17, "acciones": -1, "payout": 8, "per": 22, "nota": "Búsqueda resiste y la nube sigue creciendo rápido."},
+      "opt":  {"crec_ini": 20, "crec_fin": 14, "margen_ebit": 37, "impuesto": 17, "acciones": -2, "payout": 8, "per": 27, "nota": "Gemini y la nube aceleran; vuelven las recompras grandes."}
     },
     "MSFT": {
-      "origen": "Punto de partida de Claude: ventas crecieron 18% en su año fiscal 2026 (a junio).",
-      "pes":  {"crec_ini": 10, "crec_fin": 6,  "margen": 33, "acciones": 0,    "per": 22, "nota": "Azure se frena y el gasto en centros de datos aprieta el margen."},
-      "base": {"crec_ini": 16, "crec_fin": 12, "margen": 38, "acciones": -0.5, "per": 28, "nota": "Azure y Copilot mantienen un crecimiento de dos dígitos."},
-      "opt":  {"crec_ini": 20, "crec_fin": 15, "margen": 41, "acciones": -1,   "per": 33, "nota": "La IA en Office y Azure se vuelve un negocio muy rentable."}
+      "origen": "Punto de partida de Claude: ventas crecieron 18% en su año fiscal 2026 (a junio); margen operativo de 47%.",
+      "pes":  {"crec_ini": 10, "crec_fin": 6,  "margen_ebit": 40, "impuesto": 18, "acciones": 0,    "payout": 20, "per": 22, "nota": "Azure se frena y el gasto en centros de datos aprieta el margen."},
+      "base": {"crec_ini": 16, "crec_fin": 12, "margen_ebit": 46, "impuesto": 18, "acciones": -0.5, "payout": 20, "per": 28, "nota": "Azure y Copilot mantienen un crecimiento de dos dígitos."},
+      "opt":  {"crec_ini": 20, "crec_fin": 15, "margen_ebit": 49, "impuesto": 18, "acciones": -1,   "payout": 20, "per": 33, "nota": "La IA en Office y Azure se vuelve un negocio muy rentable."}
     },
     "AMZN": {
-      "origen": "Punto de partida de Claude: ventas crecieron 12% en 2025 y ~11% en los últimos 12 meses.",
-      "pes":  {"crec_ini": 7,  "crec_fin": 5,  "margen": 8,  "acciones": 1,   "per": 22, "nota": "El comercio se estanca y AWS pierde terreno frente a Azure y Google."},
-      "base": {"crec_ini": 11, "crec_fin": 9,  "margen": 11, "acciones": 0.5, "per": 30, "nota": "AWS y publicidad suben el margen poco a poco."},
-      "opt":  {"crec_ini": 14, "crec_fin": 12, "margen": 14, "acciones": 0,   "per": 35, "nota": "AWS acelera con la IA y la logística se vuelve más eficiente."}
+      "origen": "Punto de partida de Claude: ventas crecieron 12% en 2025 y ~11% en los últimos 12 meses; margen operativo de 13%.",
+      "pes":  {"crec_ini": 7,  "crec_fin": 5,  "margen_ebit": 10, "impuesto": 17, "acciones": 1,   "payout": 0, "per": 22, "nota": "El comercio se estanca y AWS pierde terreno frente a Azure y Google."},
+      "base": {"crec_ini": 11, "crec_fin": 9,  "margen_ebit": 13, "impuesto": 17, "acciones": 0.5, "payout": 0, "per": 30, "nota": "AWS y publicidad suben el margen poco a poco."},
+      "opt":  {"crec_ini": 14, "crec_fin": 12, "margen_ebit": 17, "impuesto": 17, "acciones": 0,   "payout": 0, "per": 35, "nota": "AWS acelera con la IA y la logística se vuelve más eficiente."}
     }
   }
 }

@@ -116,7 +116,15 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 .sleg-i{display:block}
 .sleg-i svg{vertical-align:middle;margin-right:6px}
 
-#estimaciones .item>span,#estimaciones .item>small{display:block}#estimaciones .item .v.big{font-size:26px}
-#es-hoy{margin-top:14px}.es-t td{vertical-align:top}.es-t input{padding:6px 8px}.es-t textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-#estimaciones ol{padding-left:20px;line-height:1.6}
+#estimaciones .item>span,#estimaciones .item>small{display:block}
+#es-hoy{margin-top:14px}#estimaciones ol{padding-left:20px;line-height:1.6}
+.es-tabs{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.es-t td,.es-t th{white-space:nowrap;text-align:right;padding:5px 6px;font-size:13px}.es-t td:first-child,.es-t th:first-child{text-align:left}
+.es-t .es-h{color:#6b7280;background:#f7f8fb}.es-t tr.es-b td{font-weight:700}.es-t tr.es-y td{background:#fff9e3;font-weight:600}
+.es-t input.es-in{width:4.6em;padding:3px 5px;text-align:right;color:#1f4fd1;font-weight:600;border:1px solid #c9d3f5;border-radius:6px;background:#fff}
+.es-lin{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:12px;padding:1px 6px;color:#1f4fd1}
+.es-esc-extra{margin-top:12px}.es-wide{grid-column:span 2}.es-esc-extra textarea,.es-tesis{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+.es-v .pill.big{font-size:18px;padding:6px 14px}.es-v p{margin:10px 0 0;font-size:15px}.es-al h4{margin:16px 0 6px;font-size:14px}.es-al ul{margin:0;padding-left:18px;line-height:1.6;font-size:14px}.es-al ul.es-nt{list-style:none;padding-left:0}
+#es-resumen td,#es-resumen th{text-align:right;white-space:nowrap;padding:7px 8px;font-size:13px}#es-resumen td:first-child,#es-resumen th:first-child{text-align:left;white-space:normal}
 .sheet.pl iframe{height:78vh;min-height:560px}
+#es-resumen td:first-child{min-width:190px}#es-comp td,#es-comp th{padding:7px 8px;font-size:13px}

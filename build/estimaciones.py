@@ -33,19 +33,33 @@ def base(B):
         o, a = of[t], precios[t]
         m = o['m']
         u = lambda k: m.get(k, [None])[-1]
-        # acciones (millones) = utilidad / utilidad por acción; si falta la del UDM, la del último año
-        acc = None
-        for i in range(len(o['anios']) - 1, -1, -1):
-            if m['bpa'][i] and m['neta'][i]:
-                acc = m['neta'][i] / m['bpa'][i]; break
+        n = len(o['anios'])
+        # acciones (millones) = utilidad / utilidad por acción; si falta, la del año anterior
+        accs = []
+        for i in range(n):
+            accs.append(m['neta'][i] / m['bpa'][i] if m['bpa'][i] and m['neta'][i] else (accs[-1] if accs else None))
+        acc = accs[-1]
         v = m['ventas']
-        crec_1a = (v[-2] / v[-3] - 1) * 100  # último año completo
-        crec_3a = ((v[-2] / v[-5]) ** (1 / 3) - 1) * 100 if len(v) >= 5 else None
+        completos = n - 1  # años completos (el último es UDM)
+        crec_1a = (v[-2] / v[-3] - 1) * 100
+        crec_n = ((v[-2] / v[0]) ** (1 / (completos - 1)) - 1) * 100
         caja, deuda = u('caja') or 0, u('deuda') or 0
         ebit = u('ebit')
+        imp_hoy = u('imp') / (u('neta') + u('imp')) * 100
+        # últimos 3 años completos + UDM, para la tabla año a año
+        hist = []
+        for i in range(max(0, n - 4), n):
+            ac = accs[i]; div = (m.get('div') or [None] * n)[i]
+            hist.append({'anio': o['anios'][i], 'ventas': v[i], 'ebit': m['ebit'][i], 'neta': m['neta'][i],
+                         'imp': round(m['imp'][i] / (m['neta'][i] + m['imp'][i]) * 100, 1) if m['imp'][i] else None,
+                         'acciones': round(ac, 1) if ac else None, 'bpa': round(m['neta'][i] / ac, 2) if ac else None,
+                         'dps': round(div / ac, 2) if div and ac else 0,
+                         'payout': round(div / m['neta'][i] * 100, 1) if div else 0})
+        bpa_ant = m['neta'][-3] / accs[-3] if accs[-3] else None
         res[t] = {
             'ticker': t, 'empresa': a['empresa'],
             'precio': a['precio'], 'fecha_precio': a['fecha_precio'],
+            'cambio_7d_pct': a.get('cambio_7d_pct'), 'cambio_1m_pct': a.get('cambio_1m_pct'),
             'objetivo_analistas': a['objetivo_mediano'],
             'ventas_udm': v[-1], 'ebit_udm': ebit, 'utilidad_udm': u('neta'),
             'cfo_udm': u('cfo'), 'capex_udm': u('capex'), 'fcf_udm': u('fcf'),
@@ -56,184 +70,203 @@ def base(B):
             'margen_ebit': round(ebit / v[-1] * 100, 1),
             'margen_neto_udm': round(u('neta') / v[-1] * 100, 1),
             'margen_neto_normal': round(ebit / v[-1] * (1 - IMPUESTO_NORMAL) * 100, 1),
+            'impuesto_udm': round(imp_hoy, 1),
             'crec_ultimo_anio': round(crec_1a, 1),
-            'crec_3a': None if crec_3a is None else round(crec_3a, 1),
-            'ultimo_anio': o['anios'][-2], 'corte_udm': o['corte'],
+            'crec_hist': round(crec_n, 1), 'anios_hist': completos - 1,
+            'crec_3a': round(((v[-2] / v[-5]) ** (1 / 3) - 1) * 100, 1) if completos >= 4 else None,
+            'margen_ebit_ultimo_anio': round(m['ebit'][-2] / v[-2] * 100, 1),
+            'margen_ebit_hist': round(sum(m['ebit'][i] / v[i] for i in range(completos)) / completos * 100, 1),
+            'crec_bpa_ultimo_anio': round((m['neta'][-2] / accs[-2] / bpa_ant - 1) * 100, 1) if bpa_ant else None,
+            'crec_bpa_hist': round(((m['neta'][-2] / accs[-2]) / (m['neta'][0] / accs[0])) ** (1 / (completos - 1)) * 100 - 100, 1) if accs[0] else None,
+            'ultimo_anio': o['anios'][-2], 'primer_anio': o['anios'][0], 'corte_udm': o['corte'],
+            'historico': hist,
         }
     return res
 
 
-def proyectar(b, s, anios):
-    """Misma cuenta que estimaciones.js. Devuelve filas por año y el precio final."""
-    n = len(anios); filas = []
-    ventas, acc = b['ventas_udm'], b['acciones_mill']
-    m0 = b['margen_neto_normal']
+def expandir(b, s, n):
+    """Supuestos compactos (inicio/fin) a valores año por año."""
+    lin = lambda a, z, i: round(a + (z - a) * i / (n - 1), 2)
+    return {'crec': [lin(s['crec_ini'], s['crec_fin'], i) for i in range(n)],
+            'margen': [round(b['margen_ebit'] + (s['margen_ebit'] - b['margen_ebit']) * (i + 1) / n, 2) for i in range(n)],
+            'imp': [s['impuesto']] * n, 'acc': [s['acciones']] * n, 'payout': [s['payout']] * n, 'per': [s['per']] * n}
+
+
+def proyectar(b, x, anios):
+    """Misma cuenta que estimaciones.js. x = supuestos año por año."""
+    filas = []; v, a, dac = b['ventas_udm'], b['acciones_mill'], 0
     for i, y in enumerate(anios):
-        g = s['crec_ini'] + (s['crec_fin'] - s['crec_ini']) * (i / (n - 1))
-        mg = m0 + (s['margen'] - m0) * ((i + 1) / n)
-        ventas *= 1 + g / 100; acc *= 1 + s['acciones'] / 100
-        util = ventas * mg / 100; bpa = util / acc
-        precio = (util * s['per'] + b['caja_neta']) / acc
-        filas.append({'anio': y, 'crec': g, 'ventas': ventas, 'margen': mg, 'utilidad': util, 'acciones': acc, 'bpa': bpa, 'precio': precio})
+        v *= 1 + x['crec'][i] / 100; a *= 1 + x['acc'][i] / 100
+        ebit = v * x['margen'][i] / 100; util = ebit * (1 - x['imp'][i] / 100); bpa = util / a
+        dps = bpa * x['payout'][i] / 100; dac += dps
+        precio = (util * x['per'][i] + b['caja_neta']) / a
+        tot = (precio + dac) / b['precio']
+        filas.append({'anio': y, 'ventas': v, 'ebit': ebit, 'utilidad': util, 'acciones': a, 'bpa': bpa, 'dps': dps,
+                      'precio': precio, 'div_acum': dac, 'retorno_total': (tot - 1) * 100, 'irr': (tot ** (1 / (i + 1)) - 1) * 100})
     return filas
 
 
 def _csvs(R, b, sup):
+    # El orden de las primeras columnas no se cambia: la planilla de Google de Oscar las lee por posición. Columnas nuevas, al final.
     cols = ['ticker', 'empresa', 'fecha_precio', 'precio', 'objetivo_analistas', 'per_actual', 'ventas_udm', 'crec_ultimo_anio', 'crec_3a',
             'ebit_udm', 'margen_ebit', 'utilidad_udm', 'margen_neto_udm', 'margen_neto_normal', 'acciones_mill', 'bpa_udm',
-            'cfo_udm', 'capex_udm', 'fcf_udm', 'caja', 'deuda', 'caja_neta', 'corte_udm']
+            'cfo_udm', 'capex_udm', 'fcf_udm', 'caja', 'deuda', 'caja_neta', 'corte_udm',
+            'cambio_7d_pct', 'crec_hist', 'impuesto_udm']
     with open(os.path.join(R, 'planilla.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(cols)
-        for t in TICKERS: w.writerow([b[t][c] if b[t][c] is not None else '' for c in cols])
+        for t in TICKERS: w.writerow([b[t][c] if b[t].get(c) is not None else '' for c in cols])
     with open(os.path.join(R, 'escenarios.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['ticker', 'escenario', 'prob', 'crec_ini', 'crec_fin', 'margen', 'acciones', 'per', 'precio_2031', 'nota'])
+        w = csv.writer(f); w.writerow(['ticker', 'escenario', 'prob', 'crec_ini', 'crec_fin', 'margen_ebit', 'impuesto', 'acciones', 'payout', 'per', 'precio_2031', 'retorno_anual', 'nota'])
         for t in TICKERS:
             for k, nom in ESC:
                 s = sup['empresas'][t][k]
-                p = proyectar(b[t], s, sup['anios'])[-1]['precio']
-                w.writerow([t, nom, sup['prob'][k], s['crec_ini'], s['crec_fin'], s['margen'], s['acciones'], s['per'], round(p, 2), s['nota']])
+                p = proyectar(b[t], expandir(b[t], s, len(sup['anios'])), sup['anios'])[-1]
+                w.writerow([t, nom, sup['prob'][k], s['crec_ini'], s['crec_fin'], s['margen_ebit'], s['impuesto'], s['acciones'], s['payout'], s['per'],
+                            round(p['precio'], 2), round(p['irr'], 1), s['nota']])
     return cols
 
 
 def _xlsx(R, b, sup, cols):
     from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.styles import Font, PatternFill
     from openpyxl.utils import get_column_letter as L
-    NAR = PatternFill('solid', fgColor='FCE4CC'); GRIS = PatternFill('solid', fgColor='EEF1F6')
-    B_ = Font(bold=True); H1 = Font(bold=True, size=14)
+    NAR = PatternFill('solid', fgColor='FCE4CC'); GRIS = PatternFill('solid', fgColor='EEF1F6'); AM = PatternFill('solid', fgColor='FFF6D6')
+    B_ = Font(bold=True); H1 = Font(bold=True, size=14); AZ = Font(color='1F4FD1')
     wb = Workbook()
     ws = wb.active; ws.title = 'Léeme'
     txt = [
         ('Planilla online del Radar de acciones', H1), ('',),
-        ('Cómo usarla',  B_),
+        ('Cómo usarla', B_),
         ('1. Sube este archivo a Google Drive y ábrelo con Google Sheets (Archivo > Importar, o doble clic en Drive).',),
-        ('2. La hoja "Datos" se llena sola con =IMPORTDATA: precio del día, objetivo de analistas y cifras oficiales de los últimos 12 meses.',),
+        ('2. La hoja "Datos" se llena sola con =IMPORTDATA: precio del día, cambio de la semana, objetivo de analistas y cifras oficiales de los últimos 12 meses.',),
         ('   El sitio la actualiza cada día hábil después del cierre; Google vuelve a leerla cada hora aprox.',),
         ('3. La hoja "Precio en vivo" usa =GOOGLEFINANCE (con unos 20 minutos de retraso).',),
-        ('4. En "Estimaciones" cambia solo las celdas naranjas: crecimiento, margen, acciones, PER y probabilidad de cada escenario.',),
-        ('   Todo lo demás se recalcula: ventas y utilidad hasta 2031, precio objetivo, retorno anual y precio máximo de compra.',),
+        ('4. En "Estimaciones" cambia solo las celdas naranjas (en azul), año por año, como en el modelo de TIKR: crecimiento de ventas, margen operativo,',),
+        ('   impuestos, cambio de acciones, % de dividendos y PER. Todo lo demás se recalcula: precio objetivo, dividendos, retorno total y anual, y precio máximo de compra.',),
         ('5. "Escenarios del sitio" trae los supuestos de partida que usa la pestaña Estimaciones del sitio (también con IMPORTDATA).',), ('',),
         ('Qué se actualiza solo y qué no', B_),
-        ('- Solo: el precio, el objetivo de los analistas y el PER actual (cada día hábil).',),
+        ('- Solo: el precio, el cambio de la semana, el objetivo de los analistas y el PER actual (cada día hábil).',),
         ('- Cuando hay resultados trimestrales: ventas, utilidad, flujo de caja, caja y deuda (los actualiza Claude cuando se lo pides).',),
         ('- Nunca solo: tus estimaciones. Eso es tu trabajo de inversionista.',), ('',),
-        ('Cómo se calcula', B_),
-        ('Ventas: parten de los últimos 12 meses y crecen cada año; el crecimiento va en línea recta del primer año al último.',),
-        ('Margen neto: parte del margen "normal" de hoy (margen operativo menos 17% de impuestos) y llega en línea recta al margen que pongas para 2031.',),
-        ('Precio 2031 = (utilidad 2031 x PER + caja neta de hoy) / acciones en 2031.',),
-        ('Retorno anual = (precio 2031 / precio de hoy) ^ (1/5) - 1. Precio máximo de compra = precio 2031 / (1 + retorno objetivo) ^ 5.',), ('',),
+        ('Cómo se calcula (igual que el sitio)', B_),
+        ('Ventas: parten de los últimos 12 meses y crecen el % de cada año. Resultado operativo = ventas x margen. Utilidad = resultado operativo x (1 - impuestos).',),
+        ('Precio objetivo de cada año = (utilidad x PER + caja neta de hoy) / acciones de ese año. Dividendo por acción = utilidad por acción x % de dividendos.',),
+        ('Retorno total = (precio objetivo + dividendos acumulados) / precio de hoy - 1. Retorno anual = (1 + retorno total) ^ (1 / años) - 1.',),
+        ('Precio máximo de compra = (precio 2031 + dividendos acumulados) / (1 + retorno que buscas) ^ 5.',), ('',),
         ('Información educativa, no es asesoría financiera.', Font(italic=True, color='666666')),
     ]
     for i, t in enumerate(txt, 1):
         c = ws.cell(i, 1, t[0])
         if len(t) > 1: c.font = t[1]
-    ws.column_dimensions['A'].width = 130
+    ws.column_dimensions['A'].width = 140
 
     d = wb.create_sheet('Datos')
     d['A1'] = f'=IMPORTDATA("{URL}planilla.csv",",","en_US")'
-    d.column_dimensions['A'].width = 10
     e2 = wb.create_sheet('Escenarios del sitio')
     e2['A1'] = f'=IMPORTDATA("{URL}escenarios.csv",",","en_US")'
-
     v = wb.create_sheet('Precio en vivo')
     for j, h in enumerate(['Ticker', 'Precio', 'Cambio hoy %', 'PER', 'Cap. de mercado (US$ mil M)', 'Máx. 52 semanas', 'Mín. 52 semanas'], 1):
         v.cell(1, j, h).font = B_
     for i, t in enumerate(TICKERS, 2):
         v.cell(i, 1, t)
-        v.cell(i, 2, f'=GOOGLEFINANCE("NASDAQ:{t}","price")')
-        v.cell(i, 3, f'=GOOGLEFINANCE("NASDAQ:{t}","changepct")')
-        v.cell(i, 4, f'=GOOGLEFINANCE("NASDAQ:{t}","pe")')
-        v.cell(i, 5, f'=GOOGLEFINANCE("NASDAQ:{t}","marketcap")/1e9')
-        v.cell(i, 6, f'=GOOGLEFINANCE("NASDAQ:{t}","high52")')
-        v.cell(i, 7, f'=GOOGLEFINANCE("NASDAQ:{t}","low52")')
+        for j, (attr, extra) in enumerate([('price', ''), ('changepct', ''), ('pe', ''), ('marketcap', '/1e9'), ('high52', ''), ('low52', '')], 2):
+            v.cell(i, j, f'=GOOGLEFINANCE("NASDAQ:{t}","{attr}"){extra}')
     for j in range(1, 8): v.column_dimensions[L(j)].width = 18
 
-    # Estimaciones: un bloque por empresa
     s = wb.create_sheet('Estimaciones', 1)
-    s.column_dimensions['A'].width = 34
-    for j in range(2, 12): s.column_dimensions[L(j)].width = 13
+    s.column_dimensions['A'].width = 36
+    for j in range(2, 9): s.column_dimensions[L(j)].width = 14
     s['A1'] = 'Panel de estimaciones (cambia las celdas naranjas)'; s['A1'].font = H1
     s['A2'] = 'Retorno anual que buscas'; s['B2'] = sup['retorno_objetivo'] / 100; s['B2'].fill = NAR; s['B2'].number_format = '0%'
     s['C2'] = 'Precio: usar'; s['D2'] = 'en vivo'; s['D2'].fill = NAR
     s['E2'] = '(escribe "en vivo" para GOOGLEFINANCE o "sitio" para el cierre del sitio)'
-    anios = sup['anios']
-    col = {c: L(i + 1) for i, c in enumerate(cols)}  # columna de cada dato en la hoja Datos
+    anios = sup['anios']; n = len(anios)
+    col = {c: L(i + 1) for i, c in enumerate(cols)}
     r = 4
     for t in TICKERS:
         dat = lambda c: f"INDEX(Datos!${col[c]}:${col[c]},MATCH(\"{t}\",Datos!$A:$A,0))"
-        s.cell(r, 1, f'{t} · {b[t]["empresa"]}').font = Font(bold=True, size=13)
-        r += 1
-        # datos de hoy
+        s.cell(r, 1, f'{t} · {b[t]["empresa"]}').font = Font(bold=True, size=13); r += 1
         hoy = r
         pairs = [('Precio de hoy (US$)', f'=IF($D$2="en vivo",IFERROR(GOOGLEFINANCE("NASDAQ:{t}","price"),{dat("precio")}),{dat("precio")})', '0.00'),
                  ('Ventas últimos 12 meses (US$ M)', '=' + dat('ventas_udm'), '#,##0'),
-                 ('Margen neto normal hoy', '=' + dat('margen_neto_normal') + '/100', '0.0%'),
+                 ('Margen operativo hoy', '=' + dat('margen_ebit') + '/100', '0.0%'),
                  ('Acciones (millones)', '=' + dat('acciones_mill'), '#,##0'),
                  ('Caja neta (US$ M)', '=' + dat('caja_neta'), '#,##0'),
                  ('PER actual', '=' + dat('per_actual'), '0.0'),
-                 ('Ventas crecieron (último año)', '=' + dat('crec_ultimo_anio') + '/100', '0.0%')]
+                 ('Cambio de la última semana', '=' + dat('cambio_7d_pct') + '/100', '+0.0%;-0.0%')]
         for k, (lab, f, nf) in enumerate(pairs):
             s.cell(r + k, 1, lab); c = s.cell(r + k, 2, f); c.number_format = nf; c.fill = GRIS
         P_, V_, M_, A_, CN_ = (f'$B${hoy + i}' for i in range(5))
         r += len(pairs) + 1
-        # supuestos
-        s.cell(r, 1, 'Supuestos').font = B_
-        for j, (_, nom) in enumerate(ESC): s.cell(r, 2 + j, nom).font = B_
-        filas_sup = [('Probabilidad', 'prob'), ('Crecimiento ventas 2027 (%)', 'crec_ini'), ('Crecimiento ventas 2031 (%)', 'crec_fin'),
-                     ('Margen neto 2031 (%)', 'margen'), ('Cambio anual de acciones (%)', 'acciones'), ('PER en 2031', 'per')]
-        ref = {}
-        for k, (lab, key) in enumerate(filas_sup, 1):
-            s.cell(r + k, 1, lab)
-            for j, (ek, _) in enumerate(ESC):
-                val = sup['prob'][ek] if key == 'prob' else sup['empresas'][t][ek][key]
-                c = s.cell(r + k, 2 + j, val); c.fill = NAR
-                ref[(key, ek)] = f'{L(2 + j)}{r + k}'
-        r += len(filas_sup) + 2
-        # resultados
-        s.cell(r, 1, 'Resultado').font = B_
+        # resumen arriba
+        s.cell(r, 1, 'Resumen de valoración 2031').font = B_
         for j, (_, nom) in enumerate(ESC): s.cell(r, 2 + j, nom).font = B_
         s.cell(r, 5, 'Ponderado').font = B_
-        res_r = r
-        r += 1
-        precio_row = r; s.cell(r, 1, 'Precio objetivo 2031 (US$)')
-        ret_row = r + 1; s.cell(ret_row, 1, 'Retorno anual')
-        compra_row = r + 2; s.cell(compra_row, 1, 'Precio máximo de compra')
-        dif_row = r + 3; s.cell(dif_row, 1, 'Precio de hoy vs. ese máximo')
-        r += 5
-        # proyección año a año por escenario
+        s.cell(r + 1, 1, 'Probabilidad (%)')
+        prow = r + 1; rows_res = {}
+        for k, lab in enumerate(['Precio objetivo 2031 (US$)', 'Dividendos acumulados (US$)', 'Retorno total', 'Retorno anual', 'Precio máximo de compra', 'Precio de hoy vs. ese máximo'], 2):
+            s.cell(r + k, 1, lab); rows_res[lab] = r + k
+        for j, (ek, _) in enumerate(ESC):
+            c = s.cell(prow, 2 + j, sup['prob'][ek]); c.fill = NAR
+        r += 9
+        bloques = {}
         for j, (ek, nom) in enumerate(ESC):
-            s.cell(r, 1, f'Proyección {nom.lower()}').font = B_
-            for i, y in enumerate(anios): s.cell(r, 2 + i, y).font = B_
-            n = len(anios)
-            labels = ['Crecimiento de ventas', 'Ventas (US$ M)', 'Margen neto', 'Utilidad neta (US$ M)', 'Acciones (millones)', 'Utilidad por acción (US$)', 'Precio con ese PER (US$)']
-            for k, lab in enumerate(labels, 1): s.cell(r + k, 1, lab)
+            x = expandir(b[t], sup['empresas'][t][ek], n)
+            s.cell(r, 1, f'Escenario {nom.lower()}').font = Font(bold=True, size=12)
+            for i, y in enumerate(anios): s.cell(r, 2 + i, f'{y}E').font = B_
+            ins = [('Crecimiento de ventas (%)', 'crec'), ('Margen operativo (%)', 'margen'), ('Impuestos (%)', 'imp'),
+                   ('Cambio anual de acciones (%)', 'acc'), ('Dividendos: % de la utilidad', 'payout'), ('PER', 'per')]
+            R0 = r + 1
+            for k, (lab, key) in enumerate(ins):
+                s.cell(R0 + k, 1, lab)
+                for i in range(n):
+                    c = s.cell(R0 + k, 2 + i, x[key][i]); c.fill = NAR; c.font = AZ
+            g, mg, im, ac, po, pe = (R0 + k for k in range(6))
+            C0 = R0 + 6
+            labs = ['Ventas (US$ M)', 'Resultado operativo (US$ M)', 'Utilidad neta (US$ M)', 'Acciones (millones)', 'Utilidad por acción (US$)',
+                    'Dividendo por acción (US$)', 'Precio objetivo (US$)', 'Dividendos acumulados (US$)', 'Retorno total', 'Retorno anual']
+            for k, lab in enumerate(labs): s.cell(C0 + k, 1, lab)
+            vr, er, ur, ar, br, dr, pr_, dar, tr, irr = (C0 + k for k in range(10))
             for i in range(n):
                 cl, pl = L(2 + i), L(1 + i)
-                gi, gf, mg, ac, pe = (ref[(x, ek)] for x in ('crec_ini', 'crec_fin', 'margen', 'acciones', 'per'))
-                s[f'{cl}{r+1}'] = f'=({gi}+({gf}-{gi})*{i}/{n-1})/100'; s[f'{cl}{r+1}'].number_format = '0.0%'
-                prev_v = V_ if i == 0 else f'{pl}{r+2}'
-                s[f'{cl}{r+2}'] = f'={prev_v}*(1+{cl}{r+1})'; s[f'{cl}{r+2}'].number_format = '#,##0'
-                s[f'{cl}{r+3}'] = f'={M_}+({mg}/100-{M_})*{i+1}/{n}'; s[f'{cl}{r+3}'].number_format = '0.0%'
-                s[f'{cl}{r+4}'] = f'={cl}{r+2}*{cl}{r+3}'; s[f'{cl}{r+4}'].number_format = '#,##0'
-                prev_a = A_ if i == 0 else f'{pl}{r+5}'
-                s[f'{cl}{r+5}'] = f'={prev_a}*(1+{ac}/100)'; s[f'{cl}{r+5}'].number_format = '#,##0'
-                s[f'{cl}{r+6}'] = f'={cl}{r+4}/{cl}{r+5}'; s[f'{cl}{r+6}'].number_format = '0.00'
-                s[f'{cl}{r+7}'] = f'=({cl}{r+4}*{pe}+{CN_})/{cl}{r+5}'; s[f'{cl}{r+7}'].number_format = '#,##0.00'
-            last = f'{L(1 + n)}{r+7}'
-            colr = L(2 + j)
-            s[f'{colr}{precio_row}'] = f'={last}'; s[f'{colr}{precio_row}'].number_format = '#,##0.00'
-            s[f'{colr}{ret_row}'] = f'=({colr}{precio_row}/{P_})^(1/{n})-1'; s[f'{colr}{ret_row}'].number_format = '0.0%'
-            s[f'{colr}{compra_row}'] = f'={colr}{precio_row}/(1+$B$2)^{n}'; s[f'{colr}{compra_row}'].number_format = '#,##0.00'
-            s[f'{colr}{dif_row}'] = f'={P_}/{colr}{compra_row}-1'; s[f'{colr}{dif_row}'].number_format = '+0%;-0%'
-            r += len(labels) + 2
-        pr = [ref[('prob', ek)] for ek, _ in ESC]
-        s[f'E{precio_row}'] = f'=({"+".join(f"{L(2+j)}{precio_row}*{p}" for j, p in enumerate(pr))})/({"+".join(pr)})'
-        s[f'E{precio_row}'].number_format = '#,##0.00'
-        s[f'E{ret_row}'] = f'=(E{precio_row}/{P_})^(1/{len(anios)})-1'; s[f'E{ret_row}'].number_format = '0.0%'
-        s[f'E{compra_row}'] = f'=E{precio_row}/(1+$B$2)^{len(anios)}'; s[f'E{compra_row}'].number_format = '#,##0.00'
-        s[f'E{dif_row}'] = f'={P_}/E{compra_row}-1'; s[f'E{dif_row}'].number_format = '+0%;-0%'
-        for rr in range(res_r + 1, res_r + 5):
-            for cc in range(2, 6): s.cell(rr, cc).font = B_
+                f = {
+                    vr: f'={V_ if i == 0 else pl + str(vr)}*(1+{cl}{g}/100)',
+                    er: f'={cl}{vr}*{cl}{mg}/100',
+                    ur: f'={cl}{er}*(1-{cl}{im}/100)',
+                    ar: f'={A_ if i == 0 else pl + str(ar)}*(1+{cl}{ac}/100)',
+                    br: f'={cl}{ur}/{cl}{ar}',
+                    dr: f'={cl}{br}*{cl}{po}/100',
+                    pr_: f'=({cl}{ur}*{cl}{pe}+{CN_})/{cl}{ar}',
+                    dar: f'={cl}{dr}' if i == 0 else f'={pl}{dar}+{cl}{dr}',
+                    tr: f'=({cl}{pr_}+{cl}{dar})/{P_}-1',
+                    irr: f'=(1+{cl}{tr})^(1/{i + 1})-1',
+                }
+                fmt = {vr: '#,##0', er: '#,##0', ur: '#,##0', ar: '#,##0', br: '0.00', dr: '0.00', pr_: '#,##0.00', dar: '0.00', tr: '0.0%', irr: '0.0%'}
+                for rr, ff in f.items():
+                    c = s.cell(rr, 2 + i, ff); c.number_format = fmt[rr]
+                    if rr in (pr_, tr, irr): c.fill = AM
+            last = L(1 + n)
+            bloques[ek] = (f'{last}{pr_}', f'{last}{dar}')
+            r = C0 + len(labs) + 1
+        prs = [f'{L(2 + j)}{prow}' for j in range(3)]
+        for j, (ek, _) in enumerate(ESC):
+            cl = L(2 + j); pc, dc = bloques[ek]
+            s[f'{cl}{rows_res["Precio objetivo 2031 (US$)"]}'] = f'={pc}'
+            s[f'{cl}{rows_res["Dividendos acumulados (US$)"]}'] = f'={dc}'
+        for j in range(4):
+            cl = L(2 + j)
+            if j == 3:
+                for lab in ('Precio objetivo 2031 (US$)', 'Dividendos acumulados (US$)'):
+                    rr = rows_res[lab]
+                    s[f'E{rr}'] = '=(' + '+'.join(f'{L(2 + q)}{rr}*{prs[q]}' for q in range(3)) + ')/(' + '+'.join(prs) + ')'
+            rp, rd = rows_res['Precio objetivo 2031 (US$)'], rows_res['Dividendos acumulados (US$)']
+            s[f'{cl}{rows_res["Retorno total"]}'] = f'=({cl}{rp}+{cl}{rd})/{P_}-1'
+            s[f'{cl}{rows_res["Retorno anual"]}'] = f'=(1+{cl}{rows_res["Retorno total"]})^(1/{n})-1'
+            s[f'{cl}{rows_res["Precio máximo de compra"]}'] = f'=({cl}{rp}+{cl}{rd})/(1+$B$2)^{n}'
+            s[f'{cl}{rows_res["Precio de hoy vs. ese máximo"]}'] = f'={P_}/{cl}{rows_res["Precio máximo de compra"]}-1'
+            for lab, nf in [('Precio objetivo 2031 (US$)', '#,##0.00'), ('Dividendos acumulados (US$)', '0.00'), ('Retorno total', '0.0%'), ('Retorno anual', '0.0%'),
+                            ('Precio máximo de compra', '#,##0.00'), ('Precio de hoy vs. ese máximo', '+0%;-0%')]:
+                c = s[f'{cl}{rows_res[lab]}']; c.number_format = nf; c.font = B_
         r += 1
     s.freeze_panes = 'B3'
     wb.save(os.path.join(R, 'planilla-online.xlsx'))
@@ -242,8 +275,17 @@ def _xlsx(R, b, sup, cols):
 def construir(B, R):
     sup = json.load(open(os.path.join(B, 'estimaciones_supuestos.json')))
     b = base(B)
-    json.dump({'generado': datetime.date.today().isoformat(), 'base': b, 'supuestos': sup,
-               'impuesto_normal': IMPUESTO_NORMAL}, open(os.path.join(R, 'estimaciones.json'), 'w'), ensure_ascii=False)
+    ld = lambda f, d: json.load(open(os.path.join(B, f))) if os.path.exists(os.path.join(B, f)) else d
+    nt = ld('noticias.json', {'noticias': {}})['noticias']
+    ev = ld('eventos.json', {'resultados': {}}).get('resultados', {})
+    val = ld('valoracion.json', {'valoraciones': {}}).get('valoraciones', {})
+    extra = {t: {'noticias': nt.get(t, []), 'resultados': ev.get(t),
+                 'curso': ({k: val[t][k] for k in ('fecha', 'precio_justo', 'precio_compra_15', 'multiplo', 'multiplo_objetivo')} if t in val else None)}
+             for t in TICKERS}
+    hist = json.load(open(os.path.join(B, 'historial_full.json')))['series']
+    meses = {t: [[r['mes'], r['cierre']] for r in hist.get(t, [])] for t in TICKERS}
+    json.dump({'generado': datetime.date.today().isoformat(), 'base': b, 'supuestos': sup, 'extra': extra, 'meses': meses},
+              open(os.path.join(R, 'estimaciones.json'), 'w'), ensure_ascii=False)
     cols = _csvs(R, b, sup)
     _xlsx(R, b, sup, cols)
     return open(os.path.join(B, 'estimaciones.html')).read().replace('{URL}', URL)
@@ -253,7 +295,7 @@ if __name__ == '__main__':
     B = os.path.dirname(os.path.abspath(__file__))
     b = base(B); sup = json.load(open(os.path.join(B, 'estimaciones_supuestos.json')))
     for t in TICKERS:
-        print(t, {k: b[t][k] for k in ('precio', 'ventas_udm', 'margen_neto_normal', 'acciones_mill', 'caja_neta', 'per_actual', 'crec_ultimo_anio')})
+        print(t, {k: b[t][k] for k in ('precio', 'margen_ebit', 'impuesto_udm', 'crec_hist', 'anios_hist', 'margen_ebit_hist', 'crec_bpa_hist', 'per_actual')})
         for k, _ in ESC:
-            p = proyectar(b[t], sup['empresas'][t][k], sup['anios'])[-1]['precio']
-            print('   ', k, round(p), f"{((p / b[t]['precio']) ** (1/5) - 1) * 100:.1f}%/año")
+            p = proyectar(b[t], expandir(b[t], sup['empresas'][t][k], 5), sup['anios'])[-1]
+            print('   ', k, round(p['precio']), f"{p['irr']:.1f}%/año")
