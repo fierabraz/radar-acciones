@@ -20,7 +20,26 @@ const deTk=(r)=>{const c=r.map((x)=>x.trim());const a=c[0]||'';for(const k of TK
 const filtrar=(t,tk)=>{if(!tk)return t;const bloq=t.some((r)=>{const a=(r[0]||'').trim();return TKS.some((k)=>a.startsWith(k+' ·'))&&r.slice(1).every((x)=>!x.trim());});
 if(bloq){let cur=null;return t.filter((r)=>{const a=(r[0]||'').trim(),k=TKS.find((z)=>a.startsWith(z+' ·'));if(k&&r.slice(1).every((x)=>!x.trim()))cur=k;return !cur||cur===tk;});}
 return t.filter((r)=>{const k=deTk(r);return !k||k===tk;});};
-const pintar=(t0)=>{ult=t0;const t=filtrar(t0,$('pl-tk').value);const rows=t.map((r)=>r.map((x)=>es(x.trim())));const n=Math.max(0,...rows.map((r)=>{let k=r.length;while(k&&!r[k-1])k--;return k;}));
+// Hoja Datos (columnas técnicas de planilla.csv): se muestra como ficha ordenada por grupos
+const GR=[['Precio y mercado',[['fecha_precio','Fecha del precio','f'],['precio','Precio','u'],['cambio_7d_pct','Cambio de la última semana','s'],['objetivo_analistas','Objetivo de analistas (1 año)','u'],['per_actual','PER actual','x'],['acciones_mill','Acciones (millones)','n']]],
+['Resultados de los últimos 12 meses',[['ventas_udm','Ventas (US$ M)','n'],['crec_ultimo_anio','Crecimiento de ventas, último año','p'],['crec_3a','Crecimiento de ventas, 3 años (anual)','p'],['crec_hist','Crecimiento de ventas, histórico (anual)','p'],['ebit_udm','Resultado operativo (US$ M)','n'],['margen_ebit','Margen operativo','p'],['ebitda_udm','EBITDA (US$ M)','n'],['utilidad_udm','Utilidad neta (US$ M)','n'],['margen_neto_udm','Margen neto','p'],['margen_neto_normal','Margen neto normalizado','p'],['impuesto_udm','Tasa de impuestos','p'],['bpa_udm','Utilidad por acción (US$)','u']]],
+['Flujo de caja (US$ M)',[['cfo_udm','Flujo de caja operativo','n'],['capex_udm','CapEx','n'],['fcf_udm','Flujo de caja libre (FCF)','n'],['da_udm','Depreciación y amortización','n']]],
+['Caja y deuda (US$ M)',[['caja','Caja e inversiones','n'],['deuda','Deuda','n'],['caja_neta','Caja neta (caja − deuda)','n']]]];
+const fmtD=(v,k)=>{if(v==null||v==='')return '—';const x=parseFloat(v);if(k==='f'){if(/^\d{4}-\d\d-\d\d$/.test(v)){const[a,m,d]=v.split('-');return `${+d}-${m}-${a}`;}if(isFinite(x)){const d=new Date(Date.UTC(1899,11,30)+x*864e5);return d.toLocaleDateString('es-CL',{timeZone:'UTC'});}return v;}
+if(!isFinite(x))return v;const n=(d)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+return k==='u'?'$'+n(2):k==='p'?n(1)+'%':k==='s'?(x>0?'+':'')+n(1)+'%':k==='x'?n(1)+'x':n(Math.abs(x)<100?1:0);};
+const pintarDatos=(t,tk)=>{const hd=t[0].map((x)=>x.trim()),filas=t.slice(1).filter((r)=>(r[0]||'').trim()),ob=(r)=>Object.fromEntries(hd.map((h,i)=>[h,(r[i]||'').trim()]));
+const emp=filas.map(ob).filter((o)=>!tk||o.ticker===tk),w=document.createElement('div');
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+if(emp.length===1){const o=emp[0],g=mk('div','pl-ficha');w.append(mk('h3','pl-ft',`${o.ticker} · ${o.empresa}`));
+let col3=null;GR.forEach(([tit,cs],gi)=>{const c=mk('div','pl-fc');c.append(mk('h4',null,tit));const tb=mk('table','pl-ft2');cs.forEach(([k,l,f])=>{const tr=mk('tr');tr.append(mk('td',null,l));const v=fmtD(o[k],f);tr.append(mk('td','n'+(/^-/.test(v)?' neg':''),v));tb.append(tr);});c.append(tb);if(gi>=2){if(!col3){col3=mk('div','pl-col');g.append(col3);}col3.append(c);}else g.append(c);});
+w.append(g);if(o.corte_udm)w.append(mk('p','muted',o.corte_udm));}
+else{const tb=mk('table','pl-t pl-todas'),hr=mk('tr','pl-hd');hr.append(mk('th',null,''));emp.forEach((o)=>hr.append(mk('th',null,`${o.ticker} · ${o.empresa}`)));tb.append(hr);
+GR.forEach(([tit,cs])=>{const sr=mk('tr','pl-h2'),sd=mk('td',null,tit);sd.colSpan=emp.length+1;sr.append(sd);tb.append(sr);
+cs.forEach(([k,l,f])=>{const tr=mk('tr');tr.append(mk('td',null,l));emp.forEach((o)=>{const v=fmtD(o[k],f);tr.append(mk('td','n'+(/^-/.test(v)?' neg':''),v));});tb.append(tr);});});
+const tw=mk('div','tw');tw.append(tb);w.append(tw);if(emp[0]&&emp[0].corte_udm)w.append(mk('p','muted',emp[0].corte_udm));}
+$('pl-tabla').replaceChildren(w);};
+const pintar=(t0)=>{ult=t0;if(t0[0]&&(t0[0][0]||'').trim()==='ticker'&&t0[0].some((x)=>x.trim()==='ventas_udm')){pintarDatos(t0,$('pl-tk').value);return;}const t=filtrar(t0,$('pl-tk').value);const rows=t.map((r)=>r.map((x)=>es(x.trim())));const n=Math.max(0,...rows.map((r)=>{let k=r.length;while(k&&!r[k-1])k--;return k;}));
 const tb=document.createElement('table');tb.className='pl-t';const body=document.createElement('tbody');
 rows.forEach((r,i)=>{const cs=r.slice(0,n);if(!cs.some((x)=>x)){const tr=document.createElement('tr');tr.className='pl-sp';const td=document.createElement('td');td.colSpan=n;tr.append(td);body.append(tr);return;}
 const tr=document.createElement('tr');const solo=cs[0]&&cs.slice(1).every((x)=>!x);const head=!solo&&cs.slice(1).filter((x)=>x).length>0&&cs.slice(1).filter((x)=>x).every((x)=>!/\d/.test(x)||/^\d{4}E?$/.test(x));
