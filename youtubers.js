@@ -115,6 +115,7 @@
       tm.setAttribute('datetime', n.t); a.href = n.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); if (n.sub) d.append(el('small', 'muted', ' · ' + n.sub));
       li.append(tm, el('span', 'pill ' + n.cls, n.tag), d); ul.append(li);
     });
+    if (ul.children.length > 6) { const bt = el('button', 'btn ghost yt-mas', 'Ver todas'); bt.type = 'button'; bt.addEventListener('click', () => { ul.classList.toggle('todas'); bt.textContent = ul.classList.contains('todas') ? 'Ver menos' : 'Ver todas'; }); ul.after(bt); }
   };
 
   const pintarVideos = () => {
@@ -137,12 +138,13 @@
     }
   };
 
+  const etiquetar = (t) => { t.classList.add('yt-st'); const hs = [...t.querySelectorAll('thead th')].map((h) => h.textContent); t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { td.setAttribute('data-label', hs[i] || ''); td.classList.toggle('yt-nd', i > 0 && /^[—\s]*$/.test(td.textContent)); })); };
   const iniciar = () => {
     const R = window.rxEstim; if (!R) return;
     if (!tk) { Object.keys(R.B).forEach((t) => $('yt-tk').add(new Option(`${t} · ${R.B[t].empresa}`, t))); tk = Object.keys(R.B)[0]; $('yt-tk').value = tk; }
-    tabla(); todas();
+    tabla(); todas(); etiquetar($('yt-comp')); etiquetar($('yt-todas'));
   };
-  $('yt-tk').addEventListener('change', () => { tk = $('yt-tk').value; tabla(); });
+  $('yt-tk').addEventListener('change', () => { tk = $('yt-tk').value; tabla(); etiquetar($('yt-comp')); });
   pintarVideos(); pintarNoticias();
   window.addEventListener('rx-estim', iniciar); iniciar();
   window.addEventListener('hashchange', () => { if (location.hash === '#youtubers') iniciar(); });
