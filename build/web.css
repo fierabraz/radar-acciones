@@ -119,3 +119,4 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-
 #estimaciones .item>span,#estimaciones .item>small{display:block}#estimaciones .item .v.big{font-size:26px}
 #es-hoy{margin-top:14px}.es-t td{vertical-align:top}.es-t input{padding:6px 8px}.es-t textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 #estimaciones ol{padding-left:20px;line-height:1.6}
+.sheet.pl iframe{height:78vh;min-height:560px}

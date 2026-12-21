@@ -118,6 +118,8 @@ import sys; sys.path.insert(0,B); from seccion_tikr import construir as _tikr
 tikr,tikr_nav=_tikr(B,R)
 from estimaciones import construir as _estim
 estim=_estim(B,R)
+PLANILLA_ID='16TX0S7OLB8HNtAp_a4zZzIB4aX1b_EoemmpncxC7kj8'  # planilla de Google de Oscar (21 dic 2026)
+planilla=open(P('planilla.html')).read().replace('{SHEET}',PLANILLA_ID)
 import shutil
 for _f in ['eventos.json','anterior.json']:
     if os.path.exists(P(_f)): shutil.copy(P(_f),O(_f))
@@ -135,7 +137,7 @@ apr=apr.replace('</section>','</div>'+f'''<div class="card"><h3>Metodología y f
 <p class="muted">Fuentes: precios, cambios a 1 y 6 meses y dólar de statmuse.com (cierre {FCORTA}); ranking de popularidad de stockscan.io (Robinhood Top 100); objetivos y recomendaciones de price-target.com ({FCORTA}); Robinhood Investor Index citado por The Motley Fool (7 dic 2026); 10 más tenidas en eToro al cierre del 2T 2026; historial mensual de statmuse.com. Los textos de potencial y riesgo son un resumen de Claude a partir de esas fuentes.</p></div></section>''')
 page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar de acciones: potencial y riesgo</title><style>{css}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="#resumen"><span class="logo">◎</span> Radar de acciones</a>
-<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a>{tikr_nav}<a href="#aprende">Aprende</a></nav></div></header>
+<nav id="nav"><a href="#resumen">Resumen</a><a href="#comprar-ahora">Qué comprar</a><a href="#empresas">Empresas</a><a href="#comprar">Comprar</a><a href="#vender">Vender</a><a href="#cartera">Mi cartera</a><a href="#historial">Historial</a><a href="#proyeccion">Proyección</a><a href="#estimaciones">Estimaciones</a><a href="#planilla">Mi planilla</a><a href="#simulador">Simulador</a><a href="#rotacion">Mover %</a><a href="#eventos">Resultados</a>{tikr_nav}<a href="#aprende">Aprende</a></nav></div></header>
 <main class="wrap">
 <section id="resumen" class="tab" data-tab>
 <div class="hero"><h1>Meta, Alphabet, Microsoft y Amazon</h1>
@@ -159,6 +161,7 @@ page=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="
 {hist}
 {proy}
 {estim}
+{planilla}
 {extra}
 {rot}
 {tikr}

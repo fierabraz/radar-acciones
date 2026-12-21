@@ -1,0 +1,10 @@
+<section id="planilla" class="tab" data-tab><div class="head"><h2>Mi planilla</h2><p>Tu planilla de Google Sheets, dentro del sitio. Los datos y el precio se actualizan solos; para cambiar tus estimaciones (celdas naranjas) ábrela en Google Sheets.</p></div>
+<div class="card">
+<p class="pl-hojas"><button type="button" class="btn" data-gid="1575188691">Estimaciones</button> <button type="button" class="btn ghost" data-gid="606281981">Datos</button> <button type="button" class="btn ghost" data-gid="1459245597">Precio en vivo</button> <button type="button" class="btn ghost" data-gid="882465554">Léeme</button></p>
+<div class="sheet pl"><iframe id="pl-frame" data-src="https://docs.google.com/spreadsheets/d/{SHEET}/htmlview?widget=true&amp;headers=false&amp;gid=" title="Mi planilla de Google Sheets" loading="lazy"></iframe></div>
+<p><a class="btn" href="https://docs.google.com/spreadsheets/d/{SHEET}/edit" target="_blank" rel="noopener">Abrir en Google Sheets para editar</a> <a class="btn ghost" href="planilla-online.xlsx" download>Descargar la plantilla</a></p>
+<p class="muted">Lo que cambies en Google Sheets aparece aquí al recargar la página (Google puede tardar unos minutos). Si la ves vacía, revisa que en Compartir diga "Cualquier persona con el enlace puede ver".</p></div>
+<script>(()=>{const f=document.getElementById('pl-frame'),bs=[...document.querySelectorAll('.pl-hojas [data-gid]')];
+const ver=(g)=>{f.src=f.dataset.src+g;bs.forEach(b=>b.className='btn'+(b.dataset.gid===g?'':' ghost'));};
+bs.forEach(b=>b.addEventListener('click',()=>ver(b.dataset.gid)));ver(bs[0].dataset.gid);})();</script>
+</section>
