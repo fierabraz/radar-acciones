@@ -1,5 +1,5 @@
 {
-  "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude a partir de cada video. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar. precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas / margen / per: lo que el canal supone (opcional). minuto y seg: dónde lo dice en el video. cita: resumen corto de lo que dice.",
+  "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. Oscar (21 dic 2026): solo los canales de los videos que mandó (Invertir desde Cero y Arte de Invertir). estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar (vacía si el canal no da una). precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas, crec_bpa (% al año), margen, per: lo que plantea el video (opcional). minuto y seg: dónde lo dice. cita: resumen corto. aviso: cómo se obtuvo el dato. Si Oscar pega la transcripción, reemplazar con lo que diga el video.",
   "videos": [
     {
       "id": "MYZJWxHY14Q",
@@ -8,19 +8,41 @@
       "fecha": "2026-12-15",
       "tipo": "En vivo",
       "url": "https://www.youtube.com/live/MYZJWxHY14Q",
-      "estado": "pendiente",
-      "pendiente": "Pendiente: falta leer la transcripción del directo para sacar sus estimaciones por empresa.",
-      "opiniones": []
+      "estado": "listo",
+      "resumen": "Directo sobre la caída de la bolsa, que el canal describe como la más fuerte desde la burbuja puntocom, y sobre si viene una crisis de deuda por la IA. Parte de lo que escribió Elon Musk el 11 de diciembre.",
+      "aviso": "No pude ver el directo (YouTube bloquea la lectura desde aquí): el resumen sale de su descripción y de las noticias que comenta. La descripción no da precios objetivo ni una postura por empresa.",
+      "mercado": [
+        "Musk (11 dic, en X): la crisis de deuda de la IA \"ya está aquí\"; ni Meta, con su enorme caja de publicidad, consigue deuda fácil.",
+        "El riesgo apunta sobre todo a los \"neoclouds\" (empresas que arriendan centros de datos y viven de préstamos), más que a las grandes con caja propia.",
+        "Ese jueves el Dow Jones cayó más de 1.200 puntos por ventas de acciones ligadas a la IA."
+      ],
+      "fuentes": [["Portafolio, 11 dic 2026", "https://www.portafolio.co/negocios/empresas/ni-siquiera-meta-esta-a-salvo-elon-musk-advierte-sobre-la-crisis-de-deuda-de-los-centros-de-datos-de-ia-508112"]],
+      "opiniones": [
+        {"ticker": "META", "postura": "", "cita": "Riesgo: Musk la pone de ejemplo de que hasta las más fuertes tienen problemas para financiar centros de datos (vendió US$15.000 millones en bonos en noviembre). Tu panel ya supone CapEx alto (11–12% de las ventas)."},
+        {"ticker": "MSFT", "postura": "", "cita": "Riesgo indirecto: se retiró de un acuerdo para usar un centro de datos de Nscale, uno de los \"neoclouds\" endeudados."}
+      ]
     },
     {
       "id": "Xhszb0_Sdh0",
-      "canal": "Segundo canal",
-      "titulo": "Video enviado por Oscar",
+      "canal": "Arte de Invertir",
+      "titulo": "La mayoría de la gente perderá esta oportunidad según B. Ackman | ¿Cuánto va a ganar?",
       "fecha": "",
       "url": "https://www.youtube.com/watch?v=Xhszb0_Sdh0",
-      "estado": "pendiente",
-      "pendiente": "Pendiente: falta leer el video para sacar sus estimaciones por empresa.",
-      "opiniones": []
+      "estado": "listo",
+      "resumen": "Video sobre la oportunidad que ve Bill Ackman (Pershing Square) tras la caída por el pánico con la IA: el 16 de diciembre escribió que las acciones que conoce están \"estúpidamente baratas\". Sus mayores posiciones tecnológicas son Microsoft, Amazon y Meta.",
+      "aviso": "No pude ver el video (YouTube bloquea la lectura desde aquí): los números son los de Ackman que el video comenta (informe de Pershing Square del 3T 2026, datos a fines de septiembre, antes de la caída). PER = PER de los próximos 12 meses; crecimiento = de la utilidad por acción estimado.",
+      "mercado": [
+        "Ackman (16 dic): \"todas las acciones que conozco están muy baratas\"; compara con marzo de 2020, octubre de 2022 y abril de 2025, que fueron mínimos del mercado.",
+        "Advierte que una subida de tasas de la Fed podría traer recesión.",
+        "S&P 500: PER 20 con crecimiento de 13%; sus tecnológicas crecen más y cuestan parecido."
+      ],
+      "fuentes": [["24/7 Wall St., 18 dic 2026", "https://247wallst.com/investing/2026/12/18/bill-ackman-says-stocks-are-stupid-cheap-wall-streets-ai-panic-has-created-the-best-buying-opportunity-in-6-years/"], ["Motley Fool, 17 dic 2026", "https://fool.com/investing/2026/12/17/bill-ackman-just-called-the-market-bottom-time-to-buy"], ["BigGo, 17 ago 2026 (13F 2T)", "https://finance.biggo.com/news/1076a244-6973-4463-a0c1-60d630b02aa5"]],
+      "opiniones": [
+        {"ticker": "META", "postura": "comprar", "per": 22, "crec_bpa": 22, "cita": "Ackman la tiene y subió la posición 20% en el 2T; la ve barata: PER 22 creciendo 22% al año."},
+        {"ticker": "MSFT", "postura": "comprar", "per": 25, "crec_bpa": 19, "cita": "Su 3ª mayor posición; vendió Alphabet para comprar más Microsoft. PER 25 creciendo 19%."},
+        {"ticker": "AMZN", "postura": "mantener", "per": 26, "crec_bpa": 24, "cita": "La mantiene pero la redujo 25% en el 2T. PER 26 creciendo 24%."},
+        {"ticker": "GOOGL", "postura": "vender", "cita": "Vendió toda su posición en el 2T 2026 para comprar Microsoft."}
+      ]
     }
   ]
 }
