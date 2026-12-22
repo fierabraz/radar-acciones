@@ -2,6 +2,40 @@
   "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. Oscar (21 dic 2026): solo los canales de los videos que mandó (Invertir desde Cero y Arte de Invertir). estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar (vacía si el canal no da una). precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas, crec_bpa (% al año), margen, per: lo que plantea el video (opcional). minuto y seg: dónde lo dice. cita: resumen corto. aviso: cómo se obtuvo el dato. Si Oscar pega la transcripción, reemplazar con lo que diga el video. canales: channel_id para el feed RSS (build/youtubers_rss.py) y desde = primera fecha seguida. descripcion: texto del feed. revisado: última revisión del feed. estado omitido (+ motivo): video que no habla de acciones ni de las 4 empresas; se lista en una línea.",
   "videos": [
     {
+      "id": "oIa9kTzNqOc",
+      "canal": "Invertir desde Cero",
+      "titulo": "No inviertas en ETFs o fondos indexados sin saber esto.",
+      "fecha": "2026-12-22",
+      "publicado": "2026-12-22T16:15:57+00:00",
+      "tipo": "Corto",
+      "url": "https://www.youtube.com/watch?v=oIa9kTzNqOc",
+      "estado": "listo",
+      "descripcion": "En este video te explico el coste de oportunidad de invertir en un ETF o fondo indexado del S&P 500 y por qué esa decisión podría estar lastrando tu rentabilidad potencial.",
+      "opiniones": [
+        {
+          "ticker": "GOOGL",
+          "postura": "",
+          "minuto": "0:32",
+          "seg": 32,
+          "cita": "Solo menciona que rindió 23,7% anual en los últimos 10 años. Sin postura ni precio objetivo."
+        },
+        {
+          "ticker": "MSFT",
+          "postura": "",
+          "minuto": "0:32",
+          "seg": 32,
+          "cita": "Solo menciona que rindió 24,9% anual en los últimos 10 años. Sin postura ni precio objetivo."
+        }
+      ],
+      "resumen": "Video de menos de un minuto sobre el coste de oportunidad de invertir en un ETF del S&P 500: dice que entrega la rentabilidad promedio del mercado y lo compara con lo que rindieron algunas empresas. No analiza a tus empresas; solo cita el rendimiento pasado de Google y Microsoft.",
+      "aviso": "Leído de la transcripción del video (subtítulos automáticos) el 22 dic 2026. Son rendimientos pasados que menciona el canal; no los verificamos.",
+      "mercado": [
+        "S&P 500: 13% anual en los últimos 10 años, según el canal (min 0:28).",
+        "En el mismo período cita Visa 16,6%, Google 23,7%, Microsoft 24,9%, Apple 27% y ASML 32% anual (min 0:30).",
+        "Prefiere una cartera de 10 empresas de calidad antes que un fondo indexado (min 0:45)."
+      ]
+    },
+    {
       "id": "Xhszb0_Sdh0",
       "canal": "Arte de Invertir",
       "titulo": "La mayoría de la gente perderá esta oportunidad según B. Ackman | ¿Cuánto va a ganar?",
@@ -161,5 +195,5 @@
       "desde": "2026-12-20"
     }
   ],
-  "revisado": "2026-12-21T22:51+00:00"
+  "revisado": "2026-12-22T22:51+00:00"
 }

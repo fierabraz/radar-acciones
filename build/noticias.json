@@ -1,8 +1,15 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-22",
+    "titulo": "El regulador de competencia de India examinará una denuncia de que Meta bloquea en WhatsApp a los agentes de IA rivales; el Reino Unido y la UE ya investigan lo mismo.",
+    "fuente": "Reuters vía The Kathmandu Post",
+    "url": "https://kathmandupost.com/world/2026/12/22/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-21",
     "hora": "2026-12-21T12:58:00-05:00",
@@ -44,19 +51,21 @@
     "impacto": "positivo"
    },
    {
-    "fecha": "2026-12-14",
-    "titulo": "Subió con el rebote de las acciones de IA; Google lanzó un agente Gemini gratuito y se informó de planes de chips TPU hasta 2029.",
-    "fuente": "Benzinga",
-    "url": "https://www.benzinga.com/node/64133954",
-    "impacto": "positivo"
+    "fecha": "2026-12-16",
+    "hora": "2026-12-16T22:15:00+00:00",
+    "titulo": "Google acordó pagar $1.000 millones a la FTC, un récord en privacidad infantil, por activar Gemini a menores de 13 años sin permiso claro de los padres.",
+    "fuente": "The National News Desk (KUTV)",
+    "url": "https://kutv.com/news/nation-world/google-settles-with-ftc-for-1b-allows-parents-schools-opt-out-of-ai-mode-for-children-gemini-chatbot-coppa-rrt",
+    "impacto": "negativo"
    }
   ],
   "MSFT": [
    {
-    "fecha": "2026-12-21",
-    "titulo": "Rebotó cerca de 7% en tres días desde su mínimo del 15 de diciembre, pero al cierre del 18 seguía 19% bajo su récord de noviembre.",
-    "fuente": "Trefis",
-    "url": "https://www.trefis.com/stock/msft/articles/637165/will-microsoft-stock-recover-its-bounces-say-wait/2026-12-21",
+    "fecha": "2026-12-22",
+    "hora": "2026-12-22T08:08:00+00:00",
+    "titulo": "Sumó 8,6% en cuatro sesiones hasta el 21 de diciembre, su mejor racha desde agosto, pero seguía 17,5% bajo su cierre récord del 4 de noviembre.",
+    "fuente": "The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/",
     "impacto": "neutro"
    },
    {
@@ -75,6 +84,14 @@
    }
   ],
   "AMZN": [
+   {
+    "fecha": "2026-12-22",
+    "hora": "2026-12-22T02:59:10+00:00",
+    "titulo": "Se alió con el asistente de IA Instinct para mostrar en sus conversaciones recomendaciones de Alexa for Shopping; la compra se hace en Amazon.",
+    "fuente": "Business News Today",
+    "url": "https://business-news-today.com/amazon-instinct-ai-shopping-agentic-commerce-partnership/",
+    "impacto": "positivo"
+   },
    {
     "fecha": "2026-12-21",
     "titulo": "Firmó un acuerdo de 20 años para comprar la electricidad de dos reactores nucleares de Vistra (1.872 MW) desde 2027; no se informó el precio.",
@@ -95,13 +112,6 @@
     "fuente": "Concejo de Nueva York",
     "url": "https://council.nyc.gov/press/2026/12/17/3448/",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-17",
-    "titulo": "Subió cerca de 3,6% en el segundo día seguido de compras en acciones de EE.UU. tras un mes de caídas.",
-    "fuente": "StockStory",
-    "url": "https://stockstory.org/us/stocks/nasdaq/amzn/news/why-up-down/why-amazon-stock-is-trading-up-today",
-    "impacto": "positivo"
    }
   ]
  }
