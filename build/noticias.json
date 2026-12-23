@@ -1,8 +1,16 @@
 {
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-23",
+    "hora": "2026-12-23T06:07:00-08:00",
+    "titulo": "KeyBanc bajó su precio objetivo de $905 a $880 (22 de diciembre) y recortó sus utilidades estimadas para 2027 y 2028 por el costo de operar Muse; mantuvo su recomendación favorable.",
+    "fuente": "TIKR vía Yahoo Finance",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/meta-near-high-keybanc-sees-140720639.html",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-22",
     "titulo": "El regulador de competencia de India examinará una denuncia de que Meta bloquea en WhatsApp a los agentes de IA rivales; el Reino Unido y la UE ya investigan lo mismo.",
@@ -25,16 +33,16 @@
     "fuente": "The Next Web",
     "url": "https://thenextweb.com/news/meta-ofcom-ruling-online-safety-act-fines-worldwide-revenue",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-17",
-    "titulo": "Subió 4,2%: cumplió antes de tiempo su meta anual de capacidad en centros de datos y la IA en sus apps ayuda a los precios de publicidad.",
-    "fuente": "TradingKey",
-    "url": "https://www.tradingkey.com/news/market-movers/262353238-market-movers-meta-20261217",
-    "impacto": "positivo"
    }
   ],
   "GOOGL": [
+   {
+    "fecha": "2026-12-21",
+    "titulo": "El regulador de competencia de Italia investiga si Google informó bien a los consumidores sobre sus planes de IA y sus nuevos límites de uso.",
+    "fuente": "Reuters vía Euronext",
+    "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-21",
     "hora": "2026-12-21T17:00:00-05:00",
@@ -69,6 +77,13 @@
     "impacto": "neutro"
    },
    {
+    "fecha": "2026-12-21",
+    "titulo": "El regulador de competencia de Italia investiga los cambios a las suscripciones de Xbox Game Pass, que agregan límites de horas al juego en la nube.",
+    "fuente": "Reuters vía Euronext",
+    "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
+    "impacto": "negativo"
+   },
+   {
     "fecha": "2026-12-17",
     "titulo": "Subió 4,3% por compras de institucionales, avances de Azure y Copilot, alzas de precio objetivo y tasas de bonos más bajas.",
     "fuente": "TradingKey",
@@ -85,6 +100,13 @@
   ],
   "AMZN": [
    {
+    "fecha": "2026-12-21",
+    "titulo": "Una jueza federal frenó, mientras dura el juicio, la ley de Nueva York que exige causa justificada para desactivar repartidores de Amazon, Uber e Instacart; iba a regir desde el 17 de enero.",
+    "fuente": "Insurance Journal",
+    "url": "https://www.insurancejournal.com/news/east/2026/12/23/896888.htm",
+    "impacto": "positivo"
+   },
+   {
     "fecha": "2026-12-22",
     "hora": "2026-12-22T02:59:10+00:00",
     "titulo": "Se alió con el asistente de IA Instinct para mostrar en sus conversaciones recomendaciones de Alexa for Shopping; la compra se hace en Amazon.",
@@ -98,13 +120,6 @@
     "fuente": "FinanceFeeds",
     "url": "https://financefeeds.com/amzn-stock-up-1-9-amazon-signs-20-year-nuclear-deal",
     "impacto": "neutro"
-   },
-   {
-    "fecha": "2026-12-19",
-    "titulo": "Un tribunal de apelaciones de EE.UU. anuló la indemnización de $525 millones contra AWS en el caso de patentes de Kove; habrá un nuevo juicio por daños.",
-    "fuente": "ad-hoc-news",
-    "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/amazon-shares-advance-2-5-prozent-as-appeals-court-vacates-525-million-aws-verdict/70690325",
-    "impacto": "positivo"
    },
    {
     "fecha": "2026-12-17",
