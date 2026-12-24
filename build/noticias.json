@@ -1,8 +1,16 @@
 {
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-24",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-24",
+    "hora": "2026-12-24T12:19:00-05:00",
+    "titulo": "Un tribunal holandés le ordenó dejar de vender sus lentes inteligentes en Países Bajos por privacidad; desde el 18 de enero arriesga €100.000 por día, con tope de €10 millones. Meta apelará.",
+    "fuente": "Benzinga",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64436877/meta-stock-continues-to-climb-despite-dutch-smart-glasses-ruling",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-23",
     "hora": "2026-12-23T06:07:00-08:00",
@@ -25,17 +33,16 @@
     "fuente": "Benzinga",
     "url": "https://www.benzinga.com/markets/tech/26/12/64352097/whats-going-on-with-meta-platforms-stock-monday-4",
     "impacto": "positivo"
-   },
-   {
-    "fecha": "2026-12-18",
-    "hora": "2026-12-18T13:10:00+00:00",
-    "titulo": "Perdió en el Tribunal Superior británico: el regulador Ofcom puede calcular multas de hasta 10% sobre sus ingresos mundiales.",
-    "fuente": "The Next Web",
-    "url": "https://thenextweb.com/news/meta-ofcom-ruling-online-safety-act-fines-worldwide-revenue",
-    "impacto": "negativo"
    }
   ],
   "GOOGL": [
+   {
+    "fecha": "2026-12-22",
+    "titulo": "El personal del regulador de California propuso multar a Waymo con $2,5 millones por 387 presuntas infracciones ligadas a viajes de menores; aún falta la decisión de los comisionados.",
+    "fuente": "CPUC (regulador de California)",
+    "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-21",
     "titulo": "El regulador de competencia de Italia investiga si Google informó bien a los consumidores sobre sus planes de IA y sus nuevos límites de uso.",
@@ -57,17 +64,17 @@
     "fuente": "StockStory",
     "url": "https://stockstory.org/us/stocks/nasdaq/googl/news/why-up-down/why-alphabet-stock-is-trading-up-today-2",
     "impacto": "positivo"
-   },
-   {
-    "fecha": "2026-12-16",
-    "hora": "2026-12-16T22:15:00+00:00",
-    "titulo": "Google acordó pagar $1.000 millones a la FTC, un récord en privacidad infantil, por activar Gemini a menores de 13 años sin permiso claro de los padres.",
-    "fuente": "The National News Desk (KUTV)",
-    "url": "https://kutv.com/news/nation-world/google-settles-with-ftc-for-1b-allows-parents-schools-opt-out-of-ai-mode-for-children-gemini-chatbot-coppa-rrt",
-    "impacto": "negativo"
    }
   ],
   "MSFT": [
+   {
+    "fecha": "2026-12-24",
+    "hora": "2026-12-24T11:33:00-08:00",
+    "titulo": "Subió 1,4%, hasta $466,63, en una sesión corta de Nochebuena; el alza de tecnología siguió a la extensión por seis meses de la tregua comercial entre EE.UU. y China.",
+    "fuente": "Kalkine Media",
+    "url": "https://kalkine.com/news/technology/microsoft-nasdaqmsft-shares-close-higher-as-chip-rally-and-trade-truce-extension-lift-tech",
+    "impacto": "positivo"
+   },
    {
     "fecha": "2026-12-22",
     "hora": "2026-12-22T08:08:00+00:00",
@@ -89,22 +96,15 @@
     "fuente": "TradingKey",
     "url": "https://www.tradingkey.com/news/market-movers/262353239-market-movers-msft-20261217",
     "impacto": "positivo"
-   },
-   {
-    "fecha": "2026-12-15",
-    "titulo": "Tocó su mínimo en 19 semanas ($427,94), con una caída de 17% en cuatro semanas.",
-    "fuente": "Trading Economics",
-    "url": "https://tradingeconomics.com/msft:us/news/609876",
-    "impacto": "negativo"
    }
   ],
   "AMZN": [
    {
-    "fecha": "2026-12-21",
-    "titulo": "Una jueza federal frenó, mientras dura el juicio, la ley de Nueva York que exige causa justificada para desactivar repartidores de Amazon, Uber e Instacart; iba a regir desde el 17 de enero.",
-    "fuente": "Insurance Journal",
-    "url": "https://www.insurancejournal.com/news/east/2026/12/23/896888.htm",
-    "impacto": "positivo"
+    "fecha": "2026-12-22",
+    "titulo": "El regulador de seguridad de productos de EE.UU. (CPSC) le dio hasta el 31 de diciembre para apelar; si no lo hace, desde el 1 de enero rige la orden de retirar más de 400.000 productos peligrosos.",
+    "fuente": "Settlement Insight",
+    "url": "https://settlementinsight.com/news/amazon-recall-order-stay-pending-appeal-december-22-2026",
+    "impacto": "negativo"
    },
    {
     "fecha": "2026-12-22",
@@ -116,17 +116,17 @@
    },
    {
     "fecha": "2026-12-21",
+    "titulo": "Una jueza federal frenó, mientras dura el juicio, la ley de Nueva York que exige causa justificada para desactivar repartidores de Amazon, Uber e Instacart; iba a regir desde el 17 de enero.",
+    "fuente": "Insurance Journal",
+    "url": "https://www.insurancejournal.com/news/east/2026/12/23/896888.htm",
+    "impacto": "positivo"
+   },
+   {
+    "fecha": "2026-12-21",
     "titulo": "Firmó un acuerdo de 20 años para comprar la electricidad de dos reactores nucleares de Vistra (1.872 MW) desde 2027; no se informó el precio.",
     "fuente": "FinanceFeeds",
     "url": "https://financefeeds.com/amzn-stock-up-1-9-amazon-signs-20-year-nuclear-deal",
     "impacto": "neutro"
-   },
-   {
-    "fecha": "2026-12-17",
-    "titulo": "El Concejo de Nueva York aprobó una ley que exige licencia a las empresas de reparto y limita el uso de contratistas externos de Amazon.",
-    "fuente": "Concejo de Nueva York",
-    "url": "https://council.nyc.gov/press/2026/12/17/3448/",
-    "impacto": "negativo"
    }
   ]
  }
