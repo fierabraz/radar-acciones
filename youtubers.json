@@ -2,6 +2,93 @@
   "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. Oscar (21 dic 2026): solo los canales de los videos que mandó (Invertir desde Cero y Arte de Invertir). estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar (vacía si el canal no da una). precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas, crec_bpa (% al año), margen, per: lo que plantea el video (opcional). minuto y seg: dónde lo dice. cita: resumen corto. aviso: cómo se obtuvo el dato. Si Oscar pega la transcripción, reemplazar con lo que diga el video. canales: channel_id para el feed RSS (build/youtubers_rss.py) y desde = primera fecha seguida. descripcion: texto del feed. revisado: última revisión del feed. estado omitido (+ motivo): video que no habla de acciones ni de las 4 empresas; se lista en una línea.",
   "videos": [
     {
+      "id": "MMHMPmEDy2E",
+      "canal": "Invertir desde Cero",
+      "titulo": "Bill Ackman predice para 2027 el MAYOR RALLY en BOLSA de la historia | Sus 4 ACCIONES favoritas",
+      "fecha": "2026-12-27",
+      "publicado": "2026-12-27T16:00:35+00:00",
+      "tipo": "",
+      "url": "https://www.youtube.com/watch?v=MMHMPmEDy2E",
+      "estado": "listo",
+      "descripcion": "🟢 Te regalo nuestro CURSO GRATUITO DE INICIACIÓN A BOLSA 2026👉https://w.app/CURSOBolsaGRATIS\n\nBill Ackman vuelve a lanzar la misma señal que anticipó cuatro grandes rally en bolsa. ¿Estamos ante el inicio de un gran rally en 2027?\n\nEn este vídeo analizamos por qué uno de los inversores más reconocidos de Wall Street considera que las acciones están «ridículamente baratas», qué está pasando con el S&P 500 y el Nasdaq y cuáles son sus 4 acciones favoritas de cara a 2027.",
+      "opiniones": [
+        {
+          "ticker": "MSFT",
+          "postura": "",
+          "per": 22,
+          "minuto": "10:39",
+          "seg": 639,
+          "cita": "Mayor posición de Ackman (15%). La compró a 19 veces utilidades y hoy está a 22, según él; espera cerca de 20% anual. Azure crece cerca de 48%. El canal no da postura propia."
+        },
+        {
+          "ticker": "META",
+          "postura": "",
+          "per": 22,
+          "crec_bpa": 22,
+          "minuto": "11:45",
+          "seg": 705,
+          "cita": "11% de la cartera de Ackman. Cotiza a 22 veces utilidades; él espera que la utilidad por acción crezca 22% al año y un múltiplo cercano a 25, con más de 24% anual en 5 años. El canal no da postura propia."
+        },
+        {
+          "ticker": "AMZN",
+          "postura": "",
+          "crec_bpa": 20,
+          "minuto": "12:30",
+          "seg": 750,
+          "cita": "11% de la cartera de Ackman. AWS crece 39%; él cree que las utilidades pueden crecer más de 20% al año, con más de 22% anual en 5 años. El canal no da postura propia."
+        }
+      ],
+      "resumen": "Repasa las cuatro veces en que Bill Ackman dijo que la bolsa estaba barata cerca de un mínimo (2020, 2022, 2025 y marzo de 2026) y su nuevo mensaje de que las acciones que conoce están \"ridículamente baratas\". Luego revisa sus cuatro mayores posiciones: Microsoft, Uber, Meta y Amazon.",
+      "aviso": "Leído de la transcripción del video (subtítulos automáticos) el 28 dic 2026. Los crecimientos y retornos son los que el video atribuye a Ackman, que es dueño de estas acciones; no los verificamos. El canal no da postura propia ni precios objetivo.",
+      "mercado": [
+        "Tras los cuatro avisos anteriores de Ackman, el S&P 500 subió 37% en promedio en 12 meses, según el canal (min 5:36).",
+        "El S&P 500 marcó su máximo el 6 de octubre y desde entonces llegó a caer 12%; el Nasdaq, 20% (min 7:12).",
+        "S&P 500 a unas 18 veces utilidades esperadas vs. 19 de media en 10 años; Nasdaq 100 a 19–20 veces vs. 24 de media en 5 años (min 8:20).",
+        "Recuerda que Ackman también se equivocó (Valeant, Herbalife y Netflix) y que no hay que copiarlo (min 13:04)."
+      ]
+    },
+    {
+      "id": "dpd7-o5-Sfc",
+      "canal": "Arte de Invertir",
+      "titulo": "💥Se ACERCA una CRISIS INVERSA y será PEOR que 2008 |👉Último AVISO de Ray Dalio",
+      "fecha": "2026-12-27",
+      "publicado": "2026-12-27T17:15:12+00:00",
+      "tipo": "",
+      "url": "https://www.youtube.com/watch?v=dpd7-o5-Sfc",
+      "estado": "listo",
+      "descripcion": "EVENTO ESPECIAL 10 DE ENERO ►https://www.youtube.com/live/3uGrMaUSMSI?si=kTGvDswwOhUIUBcc",
+      "opiniones": [
+        {
+          "ticker": "AMZN",
+          "postura": "",
+          "minuto": "17:15",
+          "seg": 1035,
+          "cita": "Solo menciona que Ray Dalio vendió sus acciones de Amazon, Nvidia y Apple y compró petróleo y energía (Shell). Sin postura ni precio objetivo."
+        }
+      ],
+      "resumen": "Alejandro Estebaranz plantea una \"crisis inversa\": en vez de caer los precios, pierde valor el dinero por la deuda y la inflación. Dice que el riesgo está en bonos y depósitos, no en las acciones, y pone como ejemplos Shell, Valeura Energy y la inmobiliaria logística WDP. No analiza a tus empresas; solo nombra a Amazon.",
+      "aviso": "Leído de la transcripción del video (subtítulos automáticos) el 28 dic 2026. Son opiniones y cifras del canal; no las verificamos. El video también promociona un evento propio del 10 de enero.",
+      "mercado": [
+        "Ve el peligro en la renta fija: los bonos de EE.UU. a 20 años perdieron 40% en 5 años, según el canal (min 4:20).",
+        "Cita a Ray Dalio: si los gobiernos no bajan el déficit de 3%, habría una crisis grave en menos de 3 años (min 8:02).",
+        "Con inflación favorece energía, bancos, aseguradoras e inmobiliarias; ve peor al comercio minorista y los semiconductores (min 13:31).",
+        "Las acciones fuera de EE.UU. están a unas 11 veces utilidades, más baratas que las estadounidenses (min 25:34)."
+      ]
+    },
+    {
+      "id": "3uGrMaUSMSI",
+      "canal": "Arte de Invertir",
+      "titulo": "💥 Si SOLO pudiera HACER una INVERSIÓN para 2027 sería ESTA (No durará mucho Tiempo…)",
+      "fecha": "2026-12-27",
+      "publicado": "2026-12-27T09:41:11+00:00",
+      "tipo": "En vivo",
+      "url": "https://www.youtube.com/watch?v=3uGrMaUSMSI",
+      "estado": "pendiente",
+      "pendiente": "Evento en vivo anunciado para el 10 de enero de 2027: aún no se emite, así que no hay contenido que resumir.",
+      "descripcion": "📊 Prepárate para el MEJOR DIRECTO de inversión en 2027. Aprende como generar ALTA RENTABILIDAD con BAJO RIESGO.\n\n\nDisclaimer: El presente vídeo no representa una recomendación de Compra o Venta. Cada inversor debe realizar su análisis antes de invertir.",
+      "opiniones": []
+    },
+    {
       "id": "oIa9kTzNqOc",
       "canal": "Invertir desde Cero",
       "titulo": "No inviertas en ETFs o fondos indexados sin saber esto.",
@@ -195,5 +282,5 @@
       "desde": "2026-12-20"
     }
   ],
-  "revisado": "2026-12-24T22:51+00:00"
+  "revisado": "2026-12-28T22:51+00:00"
 }

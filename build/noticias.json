@@ -1,8 +1,16 @@
 {
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-28",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-28",
+    "hora": "2026-12-28T13:20:00-05:00",
+    "titulo": "Bajaba cerca de 0,9% a media jornada (cerró con −1,1%) en una caída de las tecnológicas, por dudas sobre el retorno del gasto en IA y la nueva ley de EE.UU. que limita la venta de chips avanzados a China.",
+    "fuente": "Benzinga",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64460635/why-is-meta-stock-falling-today-tech-weakness-weighs-on-shares",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-24",
     "hora": "2026-12-24T12:19:00-05:00",
@@ -25,17 +33,24 @@
     "fuente": "Reuters vía The Kathmandu Post",
     "url": "https://kathmandupost.com/world/2026/12/22/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-21",
-    "hora": "2026-12-21T12:58:00-05:00",
-    "titulo": "Subía 2,6% a media jornada (cerró con +1,4%): los inversores sopesaron el crecimiento de su app de IA Muse, mientras RBC advirtió que el gasto en IA puede aumentar el consumo de caja.",
-    "fuente": "Benzinga",
-    "url": "https://www.benzinga.com/markets/tech/26/12/64352097/whats-going-on-with-meta-platforms-stock-monday-4",
-    "impacto": "positivo"
    }
   ],
   "GOOGL": [
+   {
+    "fecha": "2026-12-28",
+    "titulo": "Cayó 0,9% y estuvo entre las grandes tecnológicas que bajaron en Wall Street, en una jornada marcada por los ataques de EE.UU. en Cuba.",
+    "fuente": "The Business Journal",
+    "url": "https://thebusinessjournal.com/wall-street-stocks-cuba-strikes/",
+    "impacto": "negativo"
+   },
+   {
+    "fecha": "2026-12-27",
+    "hora": "2026-12-27T16:34:00-05:00",
+    "titulo": "Google DeepMind empezó a poner límites a sus modelos Gemini más nuevos para que no se usen para romper sistemas de cifrado.",
+    "fuente": "Reuters vía MarketScreener",
+    "url": "https://www.marketscreener.com/news/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks-ce7959dbdc8afe22",
+    "impacto": "neutro"
+   },
    {
     "fecha": "2026-12-22",
     "titulo": "El personal del regulador de California propuso multar a Waymo con $2,5 millones por 387 presuntas infracciones ligadas a viajes de menores; aún falta la decisión de los comisionados.",
@@ -49,24 +64,17 @@
     "fuente": "Reuters vía Euronext",
     "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-21",
-    "hora": "2026-12-21T17:00:00-05:00",
-    "titulo": "Subió 2,7%, hasta $290,16, por las buenas primeras reseñas de su modelo de IA Gemini Helium, lanzado el 18 de diciembre.",
-    "fuente": "The Motley Fool",
-    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/",
-    "impacto": "positivo"
-   },
-   {
-    "fecha": "2026-12-17",
-    "titulo": "Subió cerca de 4,7% en un rebote amplio de acciones de tecnología e IA después de un mes de fuertes caídas.",
-    "fuente": "StockStory",
-    "url": "https://stockstory.org/us/stocks/nasdaq/googl/news/why-up-down/why-alphabet-stock-is-trading-up-today-2",
-    "impacto": "positivo"
    }
   ],
   "MSFT": [
+   {
+    "fecha": "2026-12-28",
+    "hora": "2026-12-28T06:12:00-08:00",
+    "titulo": "OpenAI, respaldada por Microsoft, no cumplió sus metas internas del cuarto trimestre y gastó $13.500 millones de caja en tres meses, según el Financial Times.",
+    "fuente": "24/7 Wall St. vía Yahoo Finance",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-24",
     "hora": "2026-12-24T11:33:00-08:00",
@@ -89,13 +97,6 @@
     "fuente": "Reuters vía Euronext",
     "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-17",
-    "titulo": "Subió 4,3% por compras de institucionales, avances de Azure y Copilot, alzas de precio objetivo y tasas de bonos más bajas.",
-    "fuente": "TradingKey",
-    "url": "https://www.tradingkey.com/news/market-movers/262353239-market-movers-msft-20261217",
-    "impacto": "positivo"
    }
   ],
   "AMZN": [
