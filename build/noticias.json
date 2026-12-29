@@ -1,8 +1,15 @@
 {
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-29",
+    "titulo": "Mark Zuckerberg aceptó declarar sobre inteligencia artificial ante un comité de la Cámara de Representantes de EE.UU. el 9 de febrero, junto con los jefes de Google, OpenAI, Anthropic y Elon Musk.",
+    "fuente": "Quartz",
+    "url": "https://qz.com/musk-zuckerberg-altman-testify-congress-ai-hearing-122926",
+    "impacto": "neutro"
+   },
    {
     "fecha": "2026-12-28",
     "hora": "2026-12-28T13:20:00-05:00",
@@ -26,16 +33,17 @@
     "fuente": "TIKR vía Yahoo Finance",
     "url": "https://finance.yahoo.com/markets/stocks/articles/meta-near-high-keybanc-sees-140720639.html",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-22",
-    "titulo": "El regulador de competencia de India examinará una denuncia de que Meta bloquea en WhatsApp a los agentes de IA rivales; el Reino Unido y la UE ya investigan lo mismo.",
-    "fuente": "Reuters vía The Kathmandu Post",
-    "url": "https://kathmandupost.com/world/2026/12/22/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents",
-    "impacto": "negativo"
    }
   ],
   "GOOGL": [
+   {
+    "fecha": "2026-12-29",
+    "hora": "2026-12-29T09:24:00-05:00",
+    "titulo": "Informó que un intruso copió código de dos modelos de IA Gemini 4 el 24 y 25 de diciembre; dice que no hay señales de acceso a datos de clientes o usuarios. La acción cerró con −1,6%.",
+    "fuente": "StockTitan",
+    "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-28",
     "titulo": "Cayó 0,9% y estuvo entre las grandes tecnológicas que bajaron en Wall Street, en una jornada marcada por los ataques de EE.UU. en Cuba.",
@@ -57,13 +65,6 @@
     "fuente": "CPUC (regulador de California)",
     "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-21",
-    "titulo": "El regulador de competencia de Italia investiga si Google informó bien a los consumidores sobre sus planes de IA y sus nuevos límites de uso.",
-    "fuente": "Reuters vía Euronext",
-    "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
-    "impacto": "negativo"
    }
   ],
   "MSFT": [
@@ -74,6 +75,13 @@
     "fuente": "24/7 Wall St. vía Yahoo Finance",
     "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html",
     "impacto": "negativo"
+   },
+   {
+    "fecha": "2026-12-28",
+    "titulo": "Su CEO, Satya Nadella, dijo que a veces se pregunta si la IA dejará a la gente en mejor situación; la acción bajaba levemente esa tarde.",
+    "fuente": "TipRanks",
+    "url": "https://www.tipranks.com/news/nadella-publicly-doubts-basic-ai-premise-microsoft-stock-nasdaqmsft-slips",
+    "impacto": "neutro"
    },
    {
     "fecha": "2026-12-24",
@@ -90,16 +98,17 @@
     "fuente": "The Motley Fool",
     "url": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/",
     "impacto": "neutro"
-   },
-   {
-    "fecha": "2026-12-21",
-    "titulo": "El regulador de competencia de Italia investiga los cambios a las suscripciones de Xbox Game Pass, que agregan límites de horas al juego en la nube.",
-    "fuente": "Reuters vía Euronext",
-    "url": "https://live.euronext.com/en/financial-news/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming",
-    "impacto": "negativo"
    }
   ],
   "AMZN": [
+   {
+    "fecha": "2026-12-22",
+    "hora": "2026-12-22T18:56:00+00:00",
+    "titulo": "Un inversionista la demandó en Delaware para obtener documentos sobre las trabas para cancelar Prime; alega que Jeff Bezos vendió casi $37.000 millones en acciones a precios inflados por esas prácticas.",
+    "fuente": "Bloomberg Law",
+    "url": "https://news.bloomberglaw.com/esg/amazon-sued-over-bezos-stock-sales-2-5-billion-ftc-settlement",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-22",
     "titulo": "El regulador de seguridad de productos de EE.UU. (CPSC) le dio hasta el 31 de diciembre para apelar; si no lo hace, desde el 1 de enero rige la orden de retirar más de 400.000 productos peligrosos.",
@@ -121,13 +130,6 @@
     "fuente": "Insurance Journal",
     "url": "https://www.insurancejournal.com/news/east/2026/12/23/896888.htm",
     "impacto": "positivo"
-   },
-   {
-    "fecha": "2026-12-21",
-    "titulo": "Firmó un acuerdo de 20 años para comprar la electricidad de dos reactores nucleares de Vistra (1.872 MW) desde 2027; no se informó el precio.",
-    "fuente": "FinanceFeeds",
-    "url": "https://financefeeds.com/amzn-stock-up-1-9-amazon-signs-20-year-nuclear-deal",
-    "impacto": "neutro"
    }
   ]
  }
