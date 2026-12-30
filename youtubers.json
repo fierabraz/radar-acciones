@@ -2,6 +2,19 @@
   "nota": "Estimaciones de canales de YouTube para la pestaña Youtubers, a mano por Claude. Solo se comparan con el panel de Estimaciones; no cambian nada de la planilla. Oscar (21 dic 2026): solo los canales de los videos que mandó (Invertir desde Cero y Arte de Invertir). estado: listo | pendiente. postura: comprar, acumular, mantener, esperar, neutral, vender o evitar (vacía si el canal no da una). precio_objetivo en US$ y anio_objetivo = año en que el canal espera ese precio. crec_ventas, crec_bpa (% al año), margen, per: lo que plantea el video (opcional). minuto y seg: dónde lo dice. cita: resumen corto. aviso: cómo se obtuvo el dato. Si Oscar pega la transcripción, reemplazar con lo que diga el video. canales: channel_id para el feed RSS (build/youtubers_rss.py) y desde = primera fecha seguida. descripcion: texto del feed. revisado: última revisión del feed. estado omitido (+ motivo): video que no habla de acciones ni de las 4 empresas; se lista en una línea.",
   "videos": [
     {
+      "id": "Ep7mYdytz1w",
+      "canal": "Invertir desde Cero",
+      "titulo": "La \"locura\" de Warren Buffett",
+      "fecha": "2026-12-30",
+      "publicado": "2026-12-30T16:39:31+00:00",
+      "tipo": "",
+      "url": "https://www.youtube.com/watch?v=Ep7mYdytz1w",
+      "estado": "omitido",
+      "descripcion": "Entender el coste de oportunidad es vital para no perder dinero. \n\nA través del ejemplo real de la vivienda que compró Warren Buffett en 1958 por 31.500 dólares, te explico este importante concepto.\n\n#warrenbuffett #costedeoportunidad #inversión #finanzas #dinero",
+      "opiniones": [],
+      "motivo": "Video de finanzas personales sobre el costo de oportunidad (la casa que compró Buffett en 1958): según su descripción, no habla de tus empresas."
+    },
+    {
       "id": "MMHMPmEDy2E",
       "canal": "Invertir desde Cero",
       "titulo": "Bill Ackman predice para 2027 el MAYOR RALLY en BOLSA de la historia | Sus 4 ACCIONES favoritas",
@@ -282,5 +295,5 @@
       "desde": "2026-12-20"
     }
   ],
-  "revisado": "2026-12-29T22:53+00:00"
+  "revisado": "2026-12-30T22:51+00:00"
 }
