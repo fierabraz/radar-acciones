@@ -1,8 +1,15 @@
 {
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-30",
+    "titulo": "Un juez rechazó frenar la ley de California que desde el 1 de enero prohíbe el contenido personalizado y la reproducción automática a menores de 16 años; las multas llegan a $50.000 por menor. Meta planea apelar.",
+    "fuente": "StockAnalysis",
+    "url": "https://stockanalysis.com/news/judge-refuses-block-california-ab-1709/",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-30",
     "hora": "2026-12-30T13:14:00-05:00",
@@ -10,13 +17,6 @@
     "fuente": "Benzinga",
     "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64513204/meta-stock-slips-for-3rd-straight-day-whats-going-on",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-29",
-    "titulo": "Mark Zuckerberg aceptó declarar sobre inteligencia artificial ante un comité de la Cámara de Representantes de EE.UU. el 9 de febrero, junto con los jefes de Google, OpenAI, Anthropic y Elon Musk.",
-    "fuente": "Quartz",
-    "url": "https://qz.com/musk-zuckerberg-altman-testify-congress-ai-hearing-122926",
-    "impacto": "neutro"
    },
    {
     "fecha": "2026-12-28",
@@ -36,6 +36,13 @@
    }
   ],
   "GOOGL": [
+   {
+    "fecha": "2026-12-30",
+    "titulo": "Un juez rechazó frenar la ley de California que desde el 1 de enero prohíbe el contenido personalizado y la reproducción automática a menores de 16 años; afecta a YouTube y las multas llegan a $50.000 por menor. Google planea apelar.",
+    "fuente": "StockAnalysis",
+    "url": "https://stockanalysis.com/news/judge-refuses-block-california-ab-1709/",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-30",
     "hora": "2026-12-30T06:45:00-05:00",
@@ -58,17 +65,17 @@
     "fuente": "The Business Journal",
     "url": "https://thebusinessjournal.com/wall-street-stocks-cuba-strikes/",
     "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-27",
-    "hora": "2026-12-27T16:34:00-05:00",
-    "titulo": "Google DeepMind empezó a poner límites a sus modelos Gemini más nuevos para que no se usen para romper sistemas de cifrado.",
-    "fuente": "Reuters vía MarketScreener",
-    "url": "https://www.marketscreener.com/news/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks-ce7959dbdc8afe22",
-    "impacto": "neutro"
    }
   ],
   "MSFT": [
+   {
+    "fecha": "2026-12-31",
+    "hora": "2026-12-31T12:56:00-05:00",
+    "titulo": "Cayó en la última sesión de 2026 (cerró con −1,1%), con la tecnología entre los sectores más débiles del mercado; está cerca de 18% bajo su máximo del 4 de noviembre.",
+    "fuente": "Benzinga",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64537922/microsoft-stock-is-set-to-end-2026-lower-whats-going-on",
+    "impacto": "negativo"
+   },
    {
     "fecha": "2026-12-30",
     "hora": "2026-12-30T03:23:00-05:00",
@@ -86,13 +93,6 @@
     "impacto": "negativo"
    },
    {
-    "fecha": "2026-12-28",
-    "titulo": "Su CEO, Satya Nadella, dijo que a veces se pregunta si la IA dejará a la gente en mejor situación; la acción bajaba levemente esa tarde.",
-    "fuente": "TipRanks",
-    "url": "https://www.tipranks.com/news/nadella-publicly-doubts-basic-ai-premise-microsoft-stock-nasdaqmsft-slips",
-    "impacto": "neutro"
-   },
-   {
     "fecha": "2026-12-24",
     "hora": "2026-12-24T11:33:00-08:00",
     "titulo": "Subió 1,4%, hasta $466,63, en una sesión corta de Nochebuena; el alza de tecnología siguió a la extensión por seis meses de la tregua comercial entre EE.UU. y China.",
@@ -102,6 +102,14 @@
    }
   ],
   "AMZN": [
+   {
+    "fecha": "2026-12-31",
+    "hora": "2026-12-31T09:07:00-05:00",
+    "titulo": "Sus acciones de Anthropic valían cerca de $297.000 millones al cierre del 30 de diciembre, alrededor de 10% del valor de Amazon; es una ganancia en papel y hay restricciones para venderlas.",
+    "fuente": "24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2026/12/31/amazon-is-sitting-on-a-297-billion-anthropic-jackpot/",
+    "impacto": "neutro"
+   },
    {
     "fecha": "2026-12-30",
     "hora": "2026-12-30T06:30:00+00:00",
@@ -117,14 +125,6 @@
     "fuente": "Mezha, citando a The Register",
     "url": "https://mezha.net/eng/news/mezha-26addb8a37dcc6f4e8655805_aws_adds_future",
     "impacto": "neutro"
-   },
-   {
-    "fecha": "2026-12-22",
-    "hora": "2026-12-22T18:56:00+00:00",
-    "titulo": "Un inversionista la demandó en Delaware para obtener documentos sobre las trabas para cancelar Prime; alega que Jeff Bezos vendió casi $37.000 millones en acciones a precios inflados por esas prácticas.",
-    "fuente": "Bloomberg Law",
-    "url": "https://news.bloomberglaw.com/esg/amazon-sued-over-bezos-stock-sales-2-5-billion-ftc-settlement",
-    "impacto": "negativo"
    },
    {
     "fecha": "2026-12-22",

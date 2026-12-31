@@ -2,47 +2,47 @@
  "rows": [
   {
    "ticker": "META",
-   "precio": 722.07,
-   "fecha_precio": "2026-12-29",
+   "precio": 705.19,
+   "fecha_precio": "2026-12-30",
    "objetivo_mediano": 850,
    "compra": 32,
    "mantener": 3,
    "venta": 0,
-   "cambio_1m_pct": 14.6,
-   "cambio_6m_pct": 29.1
+   "cambio_1m_pct": 11.9,
+   "cambio_6m_pct": 25.9
   },
   {
    "ticker": "GOOGL",
-   "precio": 285.55,
-   "fecha_precio": "2026-12-29",
+   "precio": 282.05,
+   "fecha_precio": "2026-12-30",
    "objetivo_mediano": 385,
    "compra": 27,
    "mantener": 5,
    "venta": 0,
-   "cambio_1m_pct": 2.6,
-   "cambio_6m_pct": -16.4
+   "cambio_1m_pct": 1.3,
+   "cambio_6m_pct": -20.2
   },
   {
    "ticker": "MSFT",
-   "precio": 461.84,
-   "fecha_precio": "2026-12-29",
+   "precio": 462.17,
+   "fecha_precio": "2026-12-30",
    "objetivo_mediano": 630,
    "compra": 31,
    "mantener": 1,
    "venta": 0,
-   "cambio_1m_pct": -6.5,
-   "cambio_6m_pct": 22.8
+   "cambio_1m_pct": -6.4,
+   "cambio_6m_pct": 25.1
   },
   {
    "ticker": "AMZN",
-   "precio": 273.99,
-   "fecha_precio": "2026-12-29",
+   "precio": 271.84,
+   "fecha_precio": "2026-12-30",
    "objetivo_mediano": 330,
    "compra": 32,
    "mantener": 1,
    "venta": 0,
-   "cambio_1m_pct": 6.8,
-   "cambio_6m_pct": 17.0
+   "cambio_1m_pct": 5.9,
+   "cambio_6m_pct": 14.5
   }
  ]
 }
