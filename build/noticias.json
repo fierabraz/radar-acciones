@@ -1,8 +1,15 @@
 {
- "actualizado": "2026-12-31",
+ "actualizado": "2027-01-01",
  "nota": "Titulares recientes resumidos por Claude; abre el enlace para leer la nota completa. impacto: positivo, negativo o neutro para el precio (lo usan las alertas de Estimaciones).",
  "noticias": {
   "META": [
+   {
+    "fecha": "2026-12-31",
+    "titulo": "Acordó pagar $150 millones a Texas en ocho cuotas anuales para cerrar la demanda de privacidad por el caso Cambridge Analytica; no admite culpa y falta la aprobación final del tribunal.",
+    "fuente": "Inferse, que cita a Bloomberg Law y AFP",
+    "url": "https://inferse.com/871693/meta-texas-cambridge-analytica-privacy-settlement",
+    "impacto": "neutro"
+   },
    {
     "fecha": "2026-12-30",
     "titulo": "Un juez rechazó frenar la ley de California que desde el 1 de enero prohíbe el contenido personalizado y la reproducción automática a menores de 16 años; las multas llegan a $50.000 por menor. Meta planea apelar.",
@@ -24,14 +31,6 @@
     "titulo": "Bajaba cerca de 0,9% a media jornada (cerró con −1,1%) en una caída de las tecnológicas, por dudas sobre el retorno del gasto en IA y la nueva ley de EE.UU. que limita la venta de chips avanzados a China.",
     "fuente": "Benzinga",
     "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64460635/why-is-meta-stock-falling-today-tech-weakness-weighs-on-shares",
-    "impacto": "negativo"
-   },
-   {
-    "fecha": "2026-12-24",
-    "hora": "2026-12-24T12:19:00-05:00",
-    "titulo": "Un tribunal holandés le ordenó dejar de vender sus lentes inteligentes en Países Bajos por privacidad; desde el 18 de enero arriesga €100.000 por día, con tope de €10 millones. Meta apelará.",
-    "fuente": "Benzinga",
-    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64436877/meta-stock-continues-to-climb-despite-dutch-smart-glasses-ruling",
     "impacto": "negativo"
    }
   ],
@@ -103,6 +102,14 @@
   ],
   "AMZN": [
    {
+    "fecha": "2027-01-01",
+    "hora": "2027-01-01T09:12:00-05:00",
+    "titulo": "Subió 17,0% en 2026, la única de las cuatro que superó al Nasdaq-100 (+7,8%); Meta subió 6,5%, Microsoft bajó 5,4% y Alphabet bajó 10,1%.",
+    "fuente": "24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2027/01/01/amazon-was-the-only-hyperscaler-stock-to-beat-the-nasdaq-100-in-2026/",
+    "impacto": "neutro"
+   },
+   {
     "fecha": "2026-12-31",
     "hora": "2026-12-31T09:07:00-05:00",
     "titulo": "Sus acciones de Anthropic valían cerca de $297.000 millones al cierre del 30 de diciembre, alrededor de 10% del valor de Amazon; es una ganancia en papel y hay restricciones para venderlas.",
@@ -125,13 +132,6 @@
     "fuente": "Mezha, citando a The Register",
     "url": "https://mezha.net/eng/news/mezha-26addb8a37dcc6f4e8655805_aws_adds_future",
     "impacto": "neutro"
-   },
-   {
-    "fecha": "2026-12-22",
-    "titulo": "El regulador de seguridad de productos de EE.UU. (CPSC) le dio hasta el 31 de diciembre para apelar; si no lo hace, desde el 1 de enero rige la orden de retirar más de 400.000 productos peligrosos.",
-    "fuente": "Settlement Insight",
-    "url": "https://settlementinsight.com/news/amazon-recall-order-stay-pending-appeal-december-22-2026",
-    "impacto": "negativo"
    }
   ]
  }
